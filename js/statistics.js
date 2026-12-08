@@ -19,7 +19,7 @@
       ? Math.round((savings.length / total) * 100)
       : 0;
 
-    const score = Math.floor(saved / 10);
+    const score = savings.length * 10;
 
     const monthlySavings = savings
       .filter(item => {
@@ -36,6 +36,7 @@
       saved,
       total,
       successful: savings.length,
+      savingOperations: savings.length,
       unsuccessful: purchases.length,
       successRate,
       score,
