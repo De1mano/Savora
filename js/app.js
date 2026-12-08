@@ -8,6 +8,7 @@
   let calendarMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   const money = value => SavoraStats.formatMoney(Number(value || 0));
+  const compactNumber = value => { const n=Number(value)||0; if(n>=1000000)return (n/1000000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" млн"; if(n>=10000)return (n/1000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" тыс."; return new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0}).format(n); };
   const header = (title, subtitle) => `<header class="header"><div><h1 class="page-heading">${title}</h1><p class="page-subtitle">${subtitle}</p></div><span class="header-spark">✦</span></header>`;
 
   function navigation() {
@@ -122,8 +123,9 @@
   }
 
   function bindDreamImageButtons(){
-    app.querySelectorAll("[data-emoji]").forEach(b=>{b.onclick=null;b.addEventListener("click",function onAvatar(){if(this.dataset.plusImage){showNotice("Иллюстрация SAVORA PLUS","Этот вариант будет доступен в PLUS. Сейчас можно выбрать любую открытую иллюстрацию.");return;}selectedEmoji=this.dataset.emoji;app.querySelectorAll("[data-emoji]").forEach(x=>x.classList.toggle("selected",x===this));},{once:true});});
+    app.querySelectorAll("[data-emoji]").forEach(b=>{b.onclick=()=>{if(b.dataset.plusImage){showNotice("Иллюстрация SAVORA PLUS","Этот вариант будет доступен в PLUS. Сейчас можно выбрать любую открытую иллюстрацию.");return;}selectedEmoji=b.dataset.emoji;app.querySelectorAll("[data-emoji]").forEach(x=>x.classList.toggle("selected",x===b));};});
   }
+
   function showNotice(title,message){
     const modal=document.createElement("div");modal.className="savora-modal-backdrop";modal.innerHTML='<section class="savora-modal"><button class="modal-close" aria-label="Закрыть">×</button><div class="modal-spark">✦</div><h2>'+esc(title)+'</h2><p>'+esc(message)+'</p><button class="btn btn-primary modal-ok">Понятно</button></section>';document.body.appendChild(modal);
     modal.querySelectorAll(".modal-close,.modal-ok").forEach(b=>b.onclick=()=>modal.remove());modal.onclick=e=>{if(e.target===modal)modal.remove();};
@@ -135,8 +137,12 @@
   function showDayDetails(day){
     const data=SavoraStore.getData(), all=[...data.purchases.map(x=>({...x,type:"purchase",amount:Number(x.price||0)})),...data.savings.map(x=>({...x,type:"saving",amount:Number(x.amount||0)}))];
     const items=all.filter(x=>new Date(x.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})===day);
-    const modal=document.createElement("div");modal.className="savora-modal-backdrop";modal.innerHTML='<section class="savora-modal day-modal"><button class="modal-close">×</button><span class="plan-kicker">ДЕТАЛИ ДНЯ</span><h2>'+esc(day)+'</h2>'+(items.length?items.map(x=>'<div class="ledger-row"><span>'+esc(x.name)+'</span><b class="'+(x.type==="saving"?"green":"red")+'">'+(x.type==="saving"?"+":"−")+money(x.amount)+'</b></div>').join("")+'<button class="btn btn-primary modal-ok">Закрыть</button></section>';document.body.appendChild(modal);modal.querySelectorAll(".modal-close,.modal-ok").forEach(b=>b.onclick=()=>modal.remove());modal.onclick=e=>{if(e.target===modal)modal.remove();};
+    const modal=document.createElement("div");modal.className="savora-modal-backdrop";
+    const rows=items.map(x=>'<div class="ledger-row"><span>'+esc(x.name)+'</span><b class="'+(x.type==="saving"?"green":"red")+'">'+(x.type==="saving"?"+":"−")+money(x.amount)+'</b></div>').join("");
+    modal.innerHTML='<section class="savora-modal day-modal"><button class="modal-close">×</button><span class="plan-kicker">ДЕТАЛИ ДНЯ</span><h2>'+esc(day)+'</h2>'+(rows||'<p class="helper-text">Нет операций за этот день.</p>')+'<button class="btn btn-primary modal-ok">Закрыть</button></section>';
+    document.body.appendChild(modal);modal.querySelectorAll(".modal-close,.modal-ok").forEach(b=>b.onclick=()=>modal.remove());modal.onclick=e=>{if(e.target===modal)modal.remove();};
   }
+
   function bindEvents() {
     const dateButton=document.getElementById("open-calendar"); if(dateButton){const hidden=document.getElementById("dream-deadline");if(hidden&&hidden.value)selectedDeadline=hidden.value;dateButton.addEventListener("click",openCalendar);}
     app.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>SavoraNavigation.setPage(b.dataset.page)));
