@@ -38,9 +38,11 @@
     SavoraStore.update(data => {
       const dream = data.dreams.find(item => item.id === id);
       if (!dream) throw new Error("Мечта не найдена.");
-      dream.current = Math.min(Number(dream.target), Number(dream.current || 0) + value);
+      const added = Math.min(value, Math.max(0, Number(dream.target) - Number(dream.current || 0)));
+      if (added <= 0) throw new Error("Цель уже накоплена.");
+      dream.current = Number(dream.current || 0) + added;
       dream.history = Array.isArray(dream.history) ? dream.history : [];
-      dream.history.unshift({ id: "deposit-" + Date.now(), amount: value, createdAt: new Date().toISOString(), type: "deposit" });
+      dream.history.unshift({ id: "deposit-" + Date.now(), amount: added, createdAt: new Date().toISOString(), type: "deposit" });
     });
     return true;
   }
