@@ -1,11 +1,11 @@
 (function () {
   const catalog = {
-    travel: { title: "Путешествия", emoji: "✈️", items: [{name:"Самолёт",emoji:"✈️"},{name:"Море",emoji:"🏝️"},{name:"Круиз",emoji:"🛳️"},{name:"Горы",emoji:"🏔️"}] },
-    transport: { title: "Транспорт", emoji: "🚗", items: [{name:"Автомобиль",emoji:"🚗"},{name:"Мотоцикл",emoji:"🏍️"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"}] },
-    technology: { title: "Технологии", emoji: "💻", items: [{name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Наушники",emoji:"🎧"},{name:"Камера",emoji:"📷"}] },
-    accessories: { title: "Аксессуары", emoji: "👜", items: [{name:"Сумка",emoji:"👜"},{name:"Часы",emoji:"⌚"},{name:"Украшение",emoji:"💍"},{name:"Очки",emoji:"🕶️"}] },
-    home: { title: "Для дома", emoji: "🏡", items: [{name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Дом мечты",emoji:"🏡"}] },
-    recreation: { title: "Отдых", emoji: "🎮", items: [{name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Хобби",emoji:"🎨"}] }
+    travel: { title: "Путешествия", emoji: "✈️", items: [{name:"Самолёт",emoji:"✈️"},{name:"Море",emoji:"🏝️"},{name:"Круиз",emoji:"🛳️"},{name:"Горы",emoji:"🏔️"},{name:"Европа",emoji:"🏛️"},{name:"Северное сияние",emoji:"🌌"},{name:"Пляжная вилла",emoji:"🏖️"},{name:"Япония",emoji:"🗾"},{name:"Париж",emoji:"🗼"},{name:"Сафари",emoji:"🦒"},{name:"Премиум-курорт",emoji:"🏝️",plus:true}] },
+    transport: { title: "Транспорт", emoji: "🚗", items: [{name:"Автомобиль",emoji:"🚗"},{name:"Мотоцикл",emoji:"🏍️"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"},{name:"Электромобиль",emoji:"🚙"},{name:"Скутер",emoji:"🛵"},{name:"Кемпер",emoji:"🚐"},{name:"Спорткар",emoji:"🏎️",plus:true}] },
+    technology: { title: "Технологии", emoji: "💻", items: [{name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Наушники",emoji:"🎧"},{name:"Камера",emoji:"📷"},{name:"Планшет",emoji:"📲"},{name:"Игровой ПК",emoji:"🖥️"},{name:"Умные часы",emoji:"⌚"},{name:"Домашний кинотеатр",emoji:"📽️",plus:true}] },
+    accessories: { title: "Аксессуары", emoji: "👜", items: [{name:"Сумка",emoji:"👜"},{name:"Часы",emoji:"⌚"},{name:"Украшение",emoji:"💍"},{name:"Очки",emoji:"🕶️"},{name:"Рюкзак",emoji:"🎒"},{name:"Кольцо",emoji:"💍"},{name:"Чемодан",emoji:"🧳"},{name:"Дизайнерская сумка",emoji:"👜",plus:true}] },
+    home: { title: "Для дома", emoji: "🏡", items: [{name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Дом мечты",emoji:"🏡"},{name:"Квартира",emoji:"🏢"},{name:"Сад",emoji:"🌳"},{name:"Рабочее место",emoji:"🪑"},{name:"Загородный дом",emoji:"🏡",plus:true}] },
+    recreation: { title: "Отдых", emoji: "🎮", items: [{name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Хобби",emoji:"🎨"},{name:"Концерт",emoji:"🎤"},{name:"Фитнес",emoji:"🏋️"},{name:"Фотография",emoji:"📸"},{name:"Премиум-игровая зона",emoji:"🎮",plus:true}] }
   };
   function calculateDaily(target, current, deadline) {
     const remaining = Math.max(0, Number(target) - Number(current));
@@ -22,6 +22,16 @@
     });
     return true;
   }
+  function updateDream(id, changes) {
+    const allowed = {};
+    ["name","category","emoji","target","deadline"].forEach(key => { if (changes[key] !== undefined) allowed[key] = changes[key]; });
+    if (allowed.name !== undefined && !String(allowed.name).trim()) throw new Error("Название не может быть пустым.");
+    if (allowed.target !== undefined && (!Number.isFinite(Number(allowed.target)) || Number(allowed.target) <= 0)) throw new Error("Проверь целевую сумму.");
+    if (allowed.target !== undefined) allowed.target = Number(allowed.target);
+    if (allowed.deadline !== undefined && (!allowed.deadline || new Date(allowed.deadline + "T23:59:59") <= new Date())) throw new Error("Выбери будущую дату.");
+    if (!SavoraStore.updateDream(id, allowed)) throw new Error("Мечта не найдена.");
+    return true;
+  }
   function addMoney(id, amount) {
     const value = Number(amount);
     if (!Number.isFinite(value) || value <= 0) throw new Error("Введи корректную сумму.");
@@ -29,9 +39,11 @@
       const dream = data.dreams.find(item => item.id === id);
       if (!dream) throw new Error("Мечта не найдена.");
       dream.current = Math.min(Number(dream.target), Number(dream.current || 0) + value);
+      dream.history = Array.isArray(dream.history) ? dream.history : [];
+      dream.history.unshift({ id: "deposit-" + Date.now(), amount: value, createdAt: new Date().toISOString(), type: "deposit" });
     });
     return true;
   }
   function deleteDream(id) { SavoraStore.deleteDream(id); return true; }
-  window.SavoraDreams = { getCatalog: () => catalog, calculateDaily, addDream, addMoney, deleteDream };
+  window.SavoraDreams = { getCatalog: () => catalog, calculateDaily, addDream, updateDream, addMoney, deleteDream };
 })();
