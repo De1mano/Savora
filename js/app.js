@@ -2,6 +2,8 @@
   const app = document.getElementById("app");
   let selectedCategory = "travel";
   let selectedEmoji = "✈️";
+  let selectedDeadline = "";
+  let calendarMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   const money = value => SavoraStats.formatMoney(Number(value || 0));
   const header = (title, subtitle) => `<header class="header"><div><h1 class="page-heading">${title}</h1><p class="page-subtitle">${subtitle}</p></div><span class="header-spark">✦</span></header>`;
@@ -39,7 +41,7 @@
     return `<main class="page">${header("Мои мечты ♡","Большие цели начинаются с небольших решений.")}
       <section class="card"><h2>Создать мечту</h2><p class="form-hint">1. Выбери категорию</p><div class="dream-category-grid">${cats.map(([key,c])=>`<button type="button" class="category-option ${selectedCategory===key?"selected":""}" data-category="${key}"><span class="category-emoji">${c.emoji}</span><b>${c.title}</b></button>`).join("")}</div>
       <p class="form-hint">2. Выбери иллюстрацию</p><div class="dream-carousel">${current.items.map(item=>`<button type="button" class="dream-option ${selectedEmoji===item.emoji?"selected":""}" data-emoji="${item.emoji}"><span class="category-emoji">${item.emoji}</span><span>${item.name}</span></button>`).join("")}</div>
-      <form id="dream-form"><label class="form-label">Название мечты</label><input class="input-field" name="name" placeholder="Например, отпуск в Италии" required maxlength="80"><label class="form-label">Сколько нужно накопить, ₽</label><input class="input-field" name="target" type="number" min="1" placeholder="150000" required><label class="form-label">Желаемая дата</label><input class="input-field" name="deadline" type="date" min="${new Date(Date.now()+86400000).toISOString().slice(0,10)}" required><p class="helper-text">Мы рассчитаем ориентир, сколько откладывать каждый день.</p><button class="btn btn-primary" type="submit">Создать мечту</button></form></section>
+      <form id="dream-form"><label class="form-label">Название мечты</label><input class="input-field" name="name" placeholder="Например, отпуск в Италии" required maxlength="80"><label class="form-label">Сколько нужно накопить, ₽</label><input class="input-field" name="target" type="number" min="1" placeholder="150000" required><label class="form-label">Желаемая дата</label><input type="hidden" name="deadline" id="dream-deadline" required><button class="date-trigger" type="button" id="open-calendar"><span>◷</span><span id="deadline-label">Выбери дату достижения</span><span class="date-chevron">⌄</span></button><p class="helper-text">Мы рассчитаем ориентир, сколько откладывать каждый день.</p><button class="btn btn-primary" type="submit">Создать мечту</button></form></section>
       <h2 class="section-title">Мои цели</h2>${dreams.length?dreams.map(d=>{const pct=Math.min(100,d.current/d.target*100),daily=SavoraDreams.calculateDaily(d.target,d.current,d.deadline);return `<section class="card dream-list-card"><div class="dream-list-head"><span class="dream-image">${esc(d.emoji)}</span><div><strong>${esc(d.name)}</strong><p class="helper-text">${esc((catalog[d.category]||{}).title||d.category)}</p></div></div><div class="progress-label"><span>${money(d.current)} из ${money(d.target)}</span><b>${Math.round(pct)}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><p class="daily-tip">Ориентир: <b>${money(daily)} в день</b></p><form class="dream-money-form" data-dream-id="${d.id}"><label class="form-label">Добавить накопления, ₽</label><input class="input-field" name="amount" type="number" min="1" placeholder="1000" required><button class="btn btn-secondary" type="submit">Я отложил деньги</button></form><button class="delete-link" data-delete-dream="${d.id}">Удалить мечту</button></section>`;}).join(""):`<div class="empty-state">Здесь появятся твои цели и прогресс накоплений.</div>`}
     </main>`;
   }
@@ -60,7 +62,39 @@
     app.innerHTML=(pages[SavoraNavigation.getPage()]||homePage)()+navigation();
     bindEvents();
   }
+
+  function dateLabel(value) {
+    return value ? new Date(value+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}) : "Выбери дату достижения";
+  }
+  function calendarHTML() {
+    const y=calendarMonth.getFullYear(), m=calendarMonth.getMonth(), first=new Date(y,m,1), count=new Date(y,m+1,0).getDate(), offset=(first.getDay()+6)%7;
+    let cells="";
+    for(let i=0;i<offset;i++) cells+='<span class="calendar-empty"></span>';
+    const today=new Date(); today.setHours(0,0,0,0);
+    for(let d=1;d<=count;d++){
+      const date=new Date(y,m,d), value=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+      cells+='<button type="button" class="calendar-day '+(value===selectedDeadline?'selected':'')+'" data-date="'+value+'" '+(date<=today?'disabled':'')+'>'+d+'</button>';
+    }
+    return '<div class="calendar-backdrop" id="calendar-backdrop"><section class="calendar-sheet"><div class="calendar-grabber"></div><div class="calendar-top"><div><small>ПЛАНИРУЙ СВОЮ МЕЧТУ</small><h2>Когда хочешь её исполнить?</h2></div><button type="button" class="calendar-close" data-close-calendar>×</button></div><div class="quick-dates"><button type="button" data-months="1">1 месяц</button><button type="button" data-months="3">3 месяца</button><button type="button" data-months="6">6 месяцев</button><button type="button" data-months="12">12 месяцев</button></div><div class="calendar-month"><button type="button" data-prev>‹</button><strong>'+calendarMonth.toLocaleDateString("ru-RU",{month:"long",year:"numeric"})+'</strong><button type="button" data-next>›</button></div><div class="calendar-weekdays"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div><div class="calendar-grid">'+cells+'</div><div class="calendar-footer"><span>'+(selectedDeadline?dateLabel(selectedDeadline):"Дата не выбрана")+'</span><button type="button" class="btn btn-primary" id="confirm-calendar" '+(selectedDeadline?'':'disabled')+'>Подтвердить</button></div></section></div>';
+  }
+  function openCalendar() {
+    if(!selectedDeadline){const d=new Date();d.setMonth(d.getMonth()+3);selectedDeadline=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+    const d=new Date(selectedDeadline+"T12:00:00");calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);
+    document.body.insertAdjacentHTML("beforeend",calendarHTML());wireCalendar();
+  }
+  function wireCalendar(){
+    const modal=document.getElementById("calendar-backdrop");if(!modal)return;
+    modal.querySelector("[data-close-calendar]").onclick=()=>modal.remove();
+    modal.onclick=e=>{if(e.target===modal)modal.remove();};
+    modal.querySelector("[data-prev]").onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);modal.outerHTML=calendarHTML();wireCalendar();};
+    modal.querySelector("[data-next]").onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);modal.outerHTML=calendarHTML();wireCalendar();};
+    modal.querySelectorAll("[data-months]").forEach(b=>b.onclick=()=>{const d=new Date();d.setMonth(d.getMonth()+Number(b.dataset.months));selectedDeadline=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);modal.outerHTML=calendarHTML();wireCalendar();});
+    modal.querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>{selectedDeadline=b.dataset.date;modal.outerHTML=calendarHTML();wireCalendar();});
+    const confirm=modal.querySelector("#confirm-calendar");if(confirm)confirm.onclick=()=>{document.getElementById("dream-deadline").value=selectedDeadline;document.getElementById("deadline-label").textContent=dateLabel(selectedDeadline);modal.remove();};
+  }
+
   function bindEvents() {
+    const dateButton=document.getElementById("open-calendar"); if(dateButton)dateButton.addEventListener("click",openCalendar);
     app.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>SavoraNavigation.setPage(b.dataset.page)));
     app.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{selectedCategory=b.dataset.category;selectedEmoji=(SavoraDreams.getCatalog()[selectedCategory].items[0]||{}).emoji||"✨";render();}));
     app.querySelectorAll("[data-emoji]").forEach(b=>b.addEventListener("click",()=>{selectedEmoji=b.dataset.emoji;render();}));
@@ -69,7 +103,7 @@
     const saving=document.getElementById("saving-form");
     if(saving)saving.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(saving);if(SavoraPurchases.refusePurchase(f.get("name"),Number(f.get("price"))))render();});
     const dream=document.getElementById("dream-form");
-    if(dream)dream.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(dream);try{SavoraDreams.addDream(f.get("name"),selectedCategory,Number(f.get("target")),f.get("deadline"),selectedEmoji);selectedEmoji=(SavoraDreams.getCatalog()[selectedCategory].items[0]||{}).emoji;render();}catch(err){alert(err.message);}});
+    if(dream)dream.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(dream);try{SavoraDreams.addDream(f.get("name"),selectedCategory,Number(f.get("target")),f.get("deadline"),selectedEmoji);selectedEmoji=(SavoraDreams.getCatalog()[selectedCategory].items[0]||{}).emoji;selectedDeadline="";render();}catch(err){alert(err.message);}});
     app.querySelectorAll(".dream-money-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();try{SavoraDreams.addMoney(form.dataset.dreamId,new FormData(form).get("amount"));render();}catch(err){alert(err.message);}}));
     app.querySelectorAll("[data-delete-dream]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Удалить эту мечту?")){SavoraDreams.deleteDream(b.dataset.deleteDream);render();}}));
     app.querySelectorAll("[data-delete-purchase]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Удалить эту покупку?")){SavoraStore.deletePurchase(b.dataset.deletePurchase);render();}}));
