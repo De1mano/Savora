@@ -100,7 +100,7 @@
   }
 
   function bindDreamImageButtons(){
-    app.querySelectorAll("[data-emoji]").forEach(b=>{b.onclick=()=>{if(b.dataset.plusImage)return;selectedEmoji=b.dataset.emoji;app.querySelectorAll("[data-emoji]").forEach(x=>x.classList.toggle("selected",x.dataset.emoji===selectedEmoji));};});
+    app.querySelectorAll("[data-emoji]").forEach(b=>{b.onclick=()=>{if(b.dataset.plusImage){showNotice("Иллюстрация SAVORA PLUS","Эта иллюстрация доступна в PLUS. В бесплатной версии можно выбрать другие изображения. Оплата PLUS появится после подключения платёжной системы.");return;}selectedEmoji=b.dataset.emoji;app.querySelectorAll("[data-emoji]").forEach(x=>x.classList.toggle("selected",x.dataset.emoji===selectedEmoji));};});
   }
   function showNotice(title,message){
     const modal=document.createElement("div");modal.className="savora-modal-backdrop";modal.innerHTML='<section class="savora-modal"><button class="modal-close" aria-label="Закрыть">×</button><div class="modal-spark">✦</div><h2>'+esc(title)+'</h2><p>'+esc(message)+'</p><button class="btn btn-primary modal-ok">Понятно</button></section>';document.body.appendChild(modal);
@@ -130,9 +130,9 @@
     }));
     bindDreamImageButtons();
     app.querySelectorAll("[data-open-dream]").forEach(b=>b.addEventListener("click",()=>{openedDreamId=b.dataset.openDream;SavoraNavigation.setPage("dreamDetail");}));
-    app.querySelectorAll("[data-edit-dream]").forEach(b=>b.addEventListener("click",()=>{editingDreamId=b.dataset.editDream;SavoraNavigation.setPage("dreams");}));
+    app.querySelectorAll("[data-edit-dream]").forEach(b=>b.addEventListener("click",()=>{editingDreamId=b.dataset.editDream;const d=SavoraStore.getData().dreams.find(x=>x.id===editingDreamId);if(d){selectedCategory=d.category;selectedEmoji=d.emoji;selectedDeadline=d.deadline;}SavoraNavigation.setPage("dreams");}));
     const cancelEdit=document.getElementById("cancel-edit");if(cancelEdit)cancelEdit.onclick=()=>{editingDreamId=null;render();};
-    app.querySelectorAll("[data-plus-image]").forEach(b=>b.addEventListener("click",()=>showNotice("Иллюстрация SAVORA PLUS","Эта иллюстрация доступна в PLUS. В бесплатной версии можно выбрать другие изображения. Оформление подписки появится после подключения оплаты.")));
+
     app.querySelectorAll("[data-history-day]").forEach(b=>b.addEventListener("click",()=>showDayDetails(b.dataset.historyDay)));
     const purchase=document.getElementById("purchase-form");
     if(purchase)purchase.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(purchase);if(SavoraPurchases.addPurchase(f.get("name"),Number(f.get("price"))))render();});
