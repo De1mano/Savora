@@ -13,7 +13,7 @@
   }
 
   function setPage(page) {
-    if (!pages.some(item => item.id === page) && page !== "plans") return;
+    if (!pages.some(item => item.id === page) && !["plans","history","dreamDetail"].includes(page)) return;
 
     currentPage = page;
     window.dispatchEvent(new Event("savora:navigate"));
