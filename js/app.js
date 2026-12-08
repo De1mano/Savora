@@ -1,450 +1,79 @@
 (function () {
   const app = document.getElementById("app");
-
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
-  }
-
-  function money(value) {
-    return SavoraStats.formatMoney(Number(value || 0));
-  }
-
-  function header(title, subtitle = "") {
-    return `
-      <header class="header">
-        <div>
-          <h1 class="page-heading">${title}</h1>
-          ${subtitle ? `<p class="muted">${subtitle}</p>` : ""}
-        </div>
-        <div style="font-size:27px;color:var(--primary)">✦</div>
-      </header>
-    `;
-  }
+  let selectedCategory = "travel";
+  let selectedEmoji = "✈️";
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  const money = value => SavoraStats.formatMoney(Number(value || 0));
+  const header = (title, subtitle) => `<header class="header"><div><h1 class="page-heading">${title}</h1><p class="page-subtitle">${subtitle}</p></div><span class="header-spark">✦</span></header>`;
 
   function navigation() {
-    return `
-      <nav class="bottom-nav">
-        ${SavoraNavigation.getPages().map(page => `
-          <button class="nav-item ${
-            SavoraNavigation.getPage() === page.id ? "active" : ""
-          }" data-page="${page.id}">
-            <span class="nav-icon">${page.icon}</span>
-            <span>${page.label}</span>
-          </button>
-        `).join("")}
-      </nav>
-    `;
+    return `<nav class="bottom-nav">${SavoraNavigation.getPages().map(p => `<button class="nav-item ${SavoraNavigation.getPage()===p.id?"active":""}" data-page="${p.id}"><span class="nav-icon">${p.icon}</span><span>${p.label}</span></button>`).join("")}</nav>`;
   }
 
   function homePage() {
-    const stats = SavoraStats.getStats();
-    const dreams = SavoraStore.getData().dreams;
-
-    const firstDream = dreams[0];
-
-    return `
-      <main class="page">
-        ${header("Привет! 👋", "Каждая разумная покупка приближает тебя к мечте.")}
-
-        <section class="stats-hero">
-          <div class="stats-caption">Твои достижения</div>
-          <div class="score-circle">
-            <span class="score-number">${stats.score}</span>
-            <span class="score-label">очков SAVORA</span>
-          </div>
-          <p style="font-size:13px;opacity:.9">
-            Ты уже сохранил ${money(stats.saved)}
-          </p>
-        </section>
-
-        <section class="metrics-card" style="margin-top:18px">
-          <div class="metric">
-            <span class="metric-label">🟢 Сэкономлено</span>
-            <span class="metric-value green">${money(stats.saved)}</span>
-          </div>
-          <div class="metric">
-            <span class="metric-label">🔴 Потрачено</span>
-            <span class="metric-value red">${money(stats.spent)}</span>
-          </div>
-          <div class="metric">
-            <span class="metric-label">Всего решений</span>
-            <span class="metric-value">${stats.total}</span>
-          </div>
-          <div class="metric">
-            <span class="metric-label">Успешность</span>
-            <span class="metric-value">${stats.successRate}%</span>
-          </div>
-        </section>
-
-        <section style="margin-top:25px">
-          <div class="header">
-            <h2 style="font-size:19px">Твоя мечта</h2>
-            <button class="btn btn-secondary" data-page="dreams">Все мечты</button>
-          </div>
-
-          ${firstDream ? `
-            <div class="card dream-card">
-              <div class="dream-image">${escapeHTML(firstDream.category === "Путешествия" ? "✈️" : firstDream.category === "Автомобиль" ? "🚗" : firstDream.category === "Дом" ? "🏡" : firstDream.category === "Техника" ? "💻" : firstDream.category === "Отдых" ? "🏖️" : "💜")}</div>
-              <div style="flex:1;min-width:0">
-                <strong>${escapeHTML(firstDream.name)}</strong>
-                <p class="muted" style="font-size:12px;margin-top:5px">
-                  ${money(firstDream.saved)} из ${money(firstDream.price)}
-                </p>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width:${Math.min(100, firstDream.saved / firstDream.price * 100)}%"></div>
-                </div>
-              </div>
-            </div>
-          ` : `
-            <div class="card" style="text-align:center">
-              <div style="font-size:38px;margin-bottom:10px">🌟</div>
-              <strong>У тебя пока нет мечты</strong>
-              <p class="muted" style="margin:8px 0 16px;font-size:13px">
-                Выбери цель, ради которой хочется экономить.
-              </p>
-              <button class="btn btn-primary" data-page="dreams">Создать мечту</button>
-            </div>
-          `}
-        </section>
-
-        <section style="margin-top:25px">
-          <h2 style="font-size:19px;margin-bottom:14px">Быстрые действия</h2>
-          <div class="action-row">
-            <button class="round-action" data-page="purchases">
-              <span class="round-action-icon">＋</span>
-              Добавить покупку
-            </button>
-            <button class="round-action" data-page="dreams">
-              <span class="round-action-icon">♡</span>
-              Моя мечта
-            </button>
-            <button class="round-action" data-page="statistics">
-              <span class="round-action-icon">◉</span>
-              Статистика
-            </button>
-          </div>
-        </section>
-      </main>
-    `;
+    const s = SavoraStats.getStats(), dreams = SavoraStore.getData().dreams, dream = dreams[0];
+    return `<main class="page">
+      ${header("Привет! 👋","Каждая разумная покупка приближает тебя к мечте.")}
+      <section class="stats-hero"><div class="stats-caption">Твой прогресс SAVORA</div><div class="score-circle"><span class="score-number">${s.score}</span><span class="score-label">баллов прогресса</span></div><p class="hero-note">Ты уже сохранил ${money(s.saved)}</p></section>
+      <section class="metrics-card"><div class="metric"><span class="metric-label">🟢 Сэкономлено</span><span class="metric-value green">${money(s.saved)}</span></div><div class="metric"><span class="metric-label">🔴 Потрачено</span><span class="metric-value red">${money(s.spent)}</span></div><div class="metric"><span class="metric-label">Всего решений</span><span class="metric-value">${s.total}</span></div><div class="metric"><span class="metric-label">Успешность</span><span class="metric-value">${s.successRate}%</span></div></section>
+      <section class="home-section"><div class="section-heading"><h2>Твоя мечта</h2><button class="text-button" data-page="dreams">Все мечты</button></div>
+      ${dream ? `<div class="card dream-preview"><div class="dream-image">${esc(dream.emoji)}</div><div class="dream-preview-info"><strong>${esc(dream.name)}</strong><p>${money(dream.current)} из ${money(dream.target)}</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,dream.current/dream.target*100)}%"></div></div></div></div>` : `<div class="empty-state"><span class="empty-icon">🌟</span><strong>Пока нет мечты</strong><p>Создай цель, ради которой хочется откладывать.</p><button class="btn btn-primary" data-page="dreams">Создать мечту</button></div>`}
+      </section>
+      <section class="home-section"><h2>Быстрые действия</h2><div class="action-row"><button class="action-tile" data-page="purchases"><span>＋</span>Добавить покупку</button><button class="action-tile" data-page="dreams"><span>♡</span>Создать мечту</button><button class="action-tile" data-page="statistics"><span>◉</span>Моя статистика</button></div></section>
+    </main>`;
   }
 
   function purchasesPage() {
-    const data = SavoraStore.getData();
-
-    return `
-      <main class="page">
-        ${header("Покупки 🛍", "Контролируй свои решения.")}
-
-        <div class="card">
-          <h3 style="margin-bottom:15px">Добавить покупку</h3>
-          <form id="purchase-form">
-            <div class="field">
-              <label for="purchase-name">Название товара</label>
-              <input id="purchase-name" name="name" placeholder="Например, наушники" required maxlength="100">
-            </div>
-            <div class="field">
-              <label for="purchase-price">Стоимость, ₽</label>
-              <input id="purchase-price" name="price" type="number" min="1" step="1" placeholder="5000" required>
-            </div>
-            <button class="btn btn-primary" type="submit" style="width:100%">Добавить покупку</button>
-          </form>
-        </div>
-
-        <div class="card" style="margin-top:18px">
-          <h3 style="margin-bottom:12px">Отказ от покупки</h3>
-          <form id="saving-form">
-            <div class="field">
-              <label for="saving-name">От чего отказался?</label>
-              <input id="saving-name" name="name" placeholder="Например, лишняя вещь" required maxlength="100">
-            </div>
-            <div class="field">
-              <label for="saving-price">Цена товара, ₽</label>
-              <input id="saving-price" name="price" type="number" min="1" step="1" placeholder="2000" required>
-            </div>
-            <button class="btn btn-secondary" type="submit" style="width:100%">Я отказался от покупки</button>
-            <p class="muted" style="font-size:11px;margin-top:10px">
-              Сумма будет записана как самостоятельно подтверждённая экономия.
-            </p>
-          </form>
-        </div>
-
-        <h2 style="font-size:19px;margin:25px 0 14px">История покупок</h2>
-
-        ${data.purchases.length ? data.purchases.map(item => `
-          <div class="card purchase-item">
-            <div style="min-width:0">
-              <strong>${escapeHTML(item.name)}</strong>
-              <p class="muted" style="font-size:11px;margin-top:5px">
-                ${new Date(item.createdAt).toLocaleDateString("ru-RU")}
-              </p>
-            </div>
-            <div style="text-align:right">
-              <div class="purchase-price">${money(item.price)}</div>
-              <button data-delete-purchase="${item.id}" style="background:none;color:var(--danger);font-size:12px;margin-top:6px">Удалить</button>
-            </div>
-          </div>
-        `).join("") : `
-          <div class="card muted" style="text-align:center">
-            Здесь пока пусто. Добавь первую покупку.
-          </div>
-        `}
-      </main>
-    `;
+    const d=SavoraStore.getData();
+    return `<main class="page">${header("Покупки 🛍","Фиксируй решения честно — без осуждения.") }
+      <section class="card"><h2>Я купил</h2><form id="purchase-form"><label class="form-label">Название товара</label><input class="input-field" name="name" placeholder="Например, наушники" required maxlength="100"><label class="form-label">Стоимость, ₽</label><input class="input-field" name="price" type="number" min="1" placeholder="5000" required><button class="btn btn-primary" type="submit">Добавить покупку</button></form></section>
+      <section class="card"><h2>Я решил не покупать</h2><form id="saving-form"><label class="form-label">От чего отказался?</label><input class="input-field" name="name" placeholder="Например, лишняя вещь" required maxlength="100"><label class="form-label">Цена товара, ₽</label><input class="input-field" name="price" type="number" min="1" placeholder="2000" required><button class="btn btn-secondary" type="submit">Подтвердить отказ</button><p class="helper-text">Экономия учитывается только после твоего подтверждения.</p></form></section>
+      <h2 class="section-title">История покупок</h2>${d.purchases.length?d.purchases.map(p=>`<div class="card history-row"><div><strong>${esc(p.name)}</strong><p class="helper-text">${new Date(p.createdAt).toLocaleDateString("ru-RU")}</p></div><div class="history-actions"><b class="red">${money(p.price)}</b><button class="delete-link" data-delete-purchase="${p.id}">Удалить</button></div></div>`).join(""):`<div class="empty-state">Пока нет записей о покупках.</div>`}
+    </main>`;
   }
 
   function dreamsPage() {
-    const dreams = SavoraStore.getData().dreams;
-
-    return `
-      <main class="page">
-        ${header("Мои мечты ♡", "Накопления должны иметь смысл.")}
-
-        <div class="card">
-          <h3 style="margin-bottom:15px">Создать мечту</h3>
-          <form id="dream-form">
-            <div class="field">
-              <label for="dream-category">Категория</label>
-              <select id="dream-category" name="category">
-                <option value="Отдых">🏖️ Отдых</option>
-                <option value="Путешествия">✈️ Путешествия</option>
-                <option value="Автомобиль">🚗 Автомобиль</option>
-                <option value="Техника">💻 Компьютер и техника</option>
-                <option value="Дом">🏡 Дом</option>
-                <option value="Аксессуары">👜 Аксессуары</option>
-                <option value="Другое">💜 Другое</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dream-name">Название мечты</label>
-              <input id="dream-name" name="name" placeholder="Например, поездка в Италию" required maxlength="100">
-            </div>
-            <div class="field">
-              <label for="dream-price">Сколько стоит, ₽</label>
-              <input id="dream-price" name="price" type="number" min="1" step="1" placeholder="150000" required>
-            </div>
-            <div class="field">
-              <label for="dream-deadline">Когда хочешь купить?</label>
-              <input id="dream-deadline" name="deadline" type="date" required>
-            </div>
-            <button class="btn btn-primary" type="submit" style="width:100%">Создать мечту</button>
-          </form>
-        </div>
-
-        <h2 style="font-size:19px;margin:25px 0 14px">Мои цели</h2>
-
-        ${dreams.length ? dreams.map(dream => {
-          const percent = Math.min(100, dream.saved / dream.price * 100);
-          const daily = SavoraDreams.calculateDaily(dream);
-
-          return `
-            <div class="card" style="margin-bottom:14px">
-              <div class="dream-card">
-                <div class="dream-image">${escapeHTML(dream.category === "Путешествия" ? "✈️" : dream.category === "Автомобиль" ? "🚗" : dream.category === "Дом" ? "🏡" : dream.category === "Техника" ? "💻" : dream.category === "Отдых" ? "🏖️" : "💜")}</div>
-                <div style="flex:1;min-width:0">
-                  <strong>${escapeHTML(dream.name)}</strong>
-                  <p class="muted" style="font-size:12px;margin-top:5px">${escapeHTML(dream.category)}</p>
-                </div>
-              </div>
-              <div style="display:flex;justify-content:space-between;font-size:12px">
-                <span>Накоплено: ${money(dream.saved)}</span>
-                <strong>${Math.round(percent)}%</strong>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${percent}%"></div>
-              </div>
-              <p style="font-size:13px;margin-bottom:12px">
-                Цель: ${money(dream.price)}
-              </p>
-              <div class="card" style="background:var(--primary-soft);box-shadow:none;padding:13px;margin-bottom:12px">
-                <strong style="color:var(--primary)"> ${money(daily)} в день</strong>
-                <p style="font-size:11px;color:var(--text-secondary);margin-top:4px">Столько нужно откладывать ежедневно</p>
-              </div>
-              <form class="dream-money-form" data-dream-id="${dream.id}">
-                <div class="field">
-                  <label>Добавить накопления, ₽</label>
-                  <input name="amount" type="number" min="1" step="1" placeholder="1000" required>
-                </div>
-                <button class="btn btn-primary" type="submit" style="width:100%">Я отложил деньги</button>
-              </form>
-              <button data-delete-dream="${dream.id}" style="background:none;color:var(--danger);font-size:12px;margin-top:14px">Удалить мечту</button>
-            </div>
-          `;
-        }).join("") : `
-          <div class="card muted" style="text-align:center">
-            Создай первую мечту — SAVORA рассчитает твой путь к ней.
-          </div>
-        `}
-      </main>
-    `;
+    const dreams=SavoraStore.getData().dreams, catalog=SavoraDreams.getCatalog();
+    const cats=Object.entries(catalog);
+    const current=catalog[selectedCategory]||catalog.travel;
+    return `<main class="page">${header("Мои мечты ♡","Большие цели начинаются с небольших решений.")}
+      <section class="card"><h2>Создать мечту</h2><p class="form-hint">1. Выбери категорию</p><div class="dream-category-grid">${cats.map(([key,c])=>`<button type="button" class="category-option ${selectedCategory===key?"selected":""}" data-category="${key}"><span class="category-emoji">${c.emoji}</span><b>${c.title}</b></button>`).join("")}</div>
+      <p class="form-hint">2. Выбери иллюстрацию</p><div class="dream-carousel">${current.items.map(item=>`<button type="button" class="dream-option ${selectedEmoji===item.emoji?"selected":""}" data-emoji="${item.emoji}"><span class="category-emoji">${item.emoji}</span><span>${item.name}</span></button>`).join("")}</div>
+      <form id="dream-form"><label class="form-label">Название мечты</label><input class="input-field" name="name" placeholder="Например, отпуск в Италии" required maxlength="80"><label class="form-label">Сколько нужно накопить, ₽</label><input class="input-field" name="target" type="number" min="1" placeholder="150000" required><label class="form-label">Желаемая дата</label><input class="input-field" name="deadline" type="date" min="${new Date(Date.now()+86400000).toISOString().slice(0,10)}" required><p class="helper-text">Мы рассчитаем ориентир, сколько откладывать каждый день.</p><button class="btn btn-primary" type="submit">Создать мечту</button></form></section>
+      <h2 class="section-title">Мои цели</h2>${dreams.length?dreams.map(d=>{const pct=Math.min(100,d.current/d.target*100),daily=SavoraDreams.calculateDaily(d.target,d.current,d.deadline);return `<section class="card dream-list-card"><div class="dream-list-head"><span class="dream-image">${esc(d.emoji)}</span><div><strong>${esc(d.name)}</strong><p class="helper-text">${esc((catalog[d.category]||{}).title||d.category)}</p></div></div><div class="progress-label"><span>${money(d.current)} из ${money(d.target)}</span><b>${Math.round(pct)}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><p class="daily-tip">Ориентир: <b>${money(daily)} в день</b></p><form class="dream-money-form" data-dream-id="${d.id}"><label class="form-label">Добавить накопления, ₽</label><input class="input-field" name="amount" type="number" min="1" placeholder="1000" required><button class="btn btn-secondary" type="submit">Я отложил деньги</button></form><button class="delete-link" data-delete-dream="${d.id}">Удалить мечту</button></section>`;}).join(""):`<div class="empty-state">Здесь появятся твои цели и прогресс накоплений.</div>`}
+    </main>`;
   }
 
   function statisticsPage() {
-    const stats = SavoraStats.getStats();
-    const progress = Math.min(100, stats.monthlySavings / stats.monthlyGoal * 100);
-
-    return `
-      <main class="page">
-        ${header("Статистика", "Твой путь к разумным покупкам.")}
-
-        <section class="stats-hero">
-          <div class="stats-caption">Твои очки SAVORA</div>
-          <div class="score-circle">
-            <span class="score-number">${stats.score}</span>
-            <span class="score-label">очков</span>
-          </div>
-          <p style="font-size:12px;opacity:.9">Каждое осознанное решение имеет значение</p>
-        </section>
-
-        <section class="metrics-card" style="margin-top:18px">
-          <div class="metric">
-            <span class="metric-label">🟢 Успешная экономия</span>
-            <span class="metric-value green">${stats.successful}</span>
-          </div>
-          <div class="metric">
-            <span class="metric-label">🔴 Покупки</span>
-            <span class="metric-value red">${stats.unsuccessful}</span>
-          </div>
-          <div class="metric">
-            <span class="metric-label">🟣 Всего решений</span>
-            <span class="metric-value">${stats.total}</span>
-          </div>
-          <div class="metric">
-            <span class="metric-label">🟣 Успешность</span>
-            <span class="metric-value">${stats.successRate}%</span>
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:18px">
-          <h3>Сколько ты сэкономил</h3>
-          <div class="metric-value green" style="font-size:30px;margin:12px 0">${money(stats.saved)}</div>
-          <p class="muted" style="font-size:12px">Потрачено: ${money(stats.spent)}</p>
-        </section>
-
-        <section class="card" style="margin-top:18px">
-          <h3>Цель на месяц</h3>
-          <div style="display:flex;justify-content:space-between;margin:14px 0;font-size:13px">
-            <strong>${money(stats.monthlySavings)}</strong>
-            <span class="muted">${money(stats.monthlyGoal)}</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${progress}%"></div>
-          </div>
-          <p class="muted" style="font-size:12px;margin-top:10px">
-            Выполнено ${Math.round(progress)}% цели
-          </p>
-        </section>
-
-        <p class="muted" style="font-size:11px;margin-top:18px;text-align:center">
-          Статистика основана на данных, которые ты самостоятельно добавил в SAVORA.
-        </p>
-      </main>
-    `;
+    const s=SavoraStats.getStats(), progress=Math.min(100,s.monthlySavings/s.monthlyGoal*100);
+    return `<main class="page">${header("Статистика","Честная картина твоих финансовых решений.")}
+      <section class="stats-hero compact-hero"><div class="stats-caption">Твой показатель прогресса</div><div class="score-circle"><span class="score-number">${s.score}</span><span class="score-label">баллов прогресса</span></div><p class="hero-note">Баллы — только индикатор, не валюта и не деньги.</p></section>
+      <section class="metrics-card"><div class="metric"><span class="metric-label">🟢 Успешные отказы</span><span class="metric-value green">${s.successful}</span></div><div class="metric"><span class="metric-label">🔴 Покупки</span><span class="metric-value red">${s.unsuccessful}</span></div><div class="metric"><span class="metric-label">Всего решений</span><span class="metric-value">${s.total}</span></div><div class="metric"><span class="metric-label">Успешность</span><span class="metric-value">${s.successRate}%</span></div></section>
+      <section class="card stat-detail"><h2>Сэкономлено</h2><strong class="big-money green">${money(s.saved)}</strong><p class="helper-text">Потрачено: ${money(s.spent)}</p></section>
+      <section class="card stat-detail"><h2>Цель накоплений на месяц</h2><div class="progress-label"><b>${money(s.monthlySavings)}</b><span>${money(s.monthlyGoal)}</span></div><div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div><p class="helper-text">Выполнено ${Math.round(progress)}% цели</p></section>
+      <p class="helper-text centered">Статистика строится на данных, которые ты самостоятельно вносишь в SAVORA.</p>
+    </main>`;
   }
 
   function render() {
-    const page = SavoraNavigation.getPage();
-
-    const content = {
-      home: homePage,
-      purchases: purchasesPage,
-      dreams: dreamsPage,
-      statistics: statisticsPage
-    };
-
-    app.innerHTML = (content[page] || homePage)() + navigation();
-
+    const pages={home:homePage,purchases:purchasesPage,dreams:dreamsPage,statistics:statisticsPage};
+    app.innerHTML=(pages[SavoraNavigation.getPage()]||homePage)()+navigation();
     bindEvents();
   }
-
   function bindEvents() {
-    app.querySelectorAll("[data-page]").forEach(button => {
-      button.addEventListener("click", () => {
-        SavoraNavigation.setPage(button.dataset.page);
-      });
-    });
-
-    const purchaseForm = document.getElementById("purchase-form");
-
-    if (purchaseForm) {
-      purchaseForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const form = new FormData(purchaseForm);
-
-        if (SavoraPurchases.addPurchase(
-          form.get("name"),
-          Number(form.get("price"))
-        )) render();
-      });
-    }
-
-    const savingForm = document.getElementById("saving-form");
-
-    if (savingForm) {
-      savingForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const form = new FormData(savingForm);
-
-        if (SavoraPurchases.refusePurchase(
-          form.get("name"),
-          Number(form.get("price"))
-        )) render();
-      });
-    }
-
-    const dreamForm = document.getElementById("dream-form");
-
-    if (dreamForm) {
-      dreamForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const form = new FormData(dreamForm);
-
-        if (SavoraDreams.addDream(
-          form.get("name"),
-          form.get("category"),
-          Number(form.get("price")),
-          form.get("deadline")
-        )) render();
-      });
-    }
-
-    app.querySelectorAll(".dream-money-form").forEach(form => {
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-
-        const amount = Number(new FormData(form).get("amount"));
-
-        if (SavoraDreams.addMoney(form.dataset.dreamId, amount)) {
-          render();
-        }
-      });
-    });
-
-    app.querySelectorAll("[data-delete-dream]").forEach(button => {
-      button.addEventListener("click", () => {
-        if (confirm("Удалить эту мечту?")) {
-          SavoraStore.deleteDream(button.dataset.deleteDream);
-          render();
-        }
-      });
-    });
-
-    app.querySelectorAll("[data-delete-purchase]").forEach(button => {
-      button.addEventListener("click", () => {
-        if (confirm("Удалить эту покупку?")) {
-          SavoraStore.deletePurchase(button.dataset.deletePurchase);
-          render();
-        }
-      });
-    });
+    app.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>SavoraNavigation.setPage(b.dataset.page)));
+    app.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{selectedCategory=b.dataset.category;selectedEmoji=(SavoraDreams.getCatalog()[selectedCategory].items[0]||{}).emoji||"✨";render();}));
+    app.querySelectorAll("[data-emoji]").forEach(b=>b.addEventListener("click",()=>{selectedEmoji=b.dataset.emoji;render();}));
+    const purchase=document.getElementById("purchase-form");
+    if(purchase)purchase.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(purchase);if(SavoraPurchases.addPurchase(f.get("name"),Number(f.get("price"))))render();});
+    const saving=document.getElementById("saving-form");
+    if(saving)saving.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(saving);if(SavoraPurchases.refusePurchase(f.get("name"),Number(f.get("price"))))render();});
+    const dream=document.getElementById("dream-form");
+    if(dream)dream.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(dream);try{SavoraDreams.addDream(f.get("name"),selectedCategory,Number(f.get("target")),f.get("deadline"),selectedEmoji);selectedEmoji=(SavoraDreams.getCatalog()[selectedCategory].items[0]||{}).emoji;render();}catch(err){alert(err.message);}});
+    app.querySelectorAll(".dream-money-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();try{SavoraDreams.addMoney(form.dataset.dreamId,new FormData(form).get("amount"));render();}catch(err){alert(err.message);}}));
+    app.querySelectorAll("[data-delete-dream]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Удалить эту мечту?")){SavoraDreams.deleteDream(b.dataset.deleteDream);render();}}));
+    app.querySelectorAll("[data-delete-purchase]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Удалить эту покупку?")){SavoraStore.deletePurchase(b.dataset.deletePurchase);render();}}));
   }
-
-  window.addEventListener("savora:navigate", render);
-
+  window.addEventListener("savora:navigate",render);
   render();
 })();
