@@ -85,3 +85,34 @@ body { background: radial-gradient(ellipse at 8% 4%,rgba(190,135,238,.23),transp
 .analytics-card {margin:15px 0}.decision-bar {height:12px;overflow:hidden;border-radius:99px;background:#f5dfe5;margin:17px 0 13px}.decision-bar span {display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#42c39a,#159b70)}.legend-row,.money-compare {display:flex;justify-content:space-between;gap:12px;margin:10px 0;font-size:12px}.money-compare>div {display:flex;flex-direction:column;gap:7px;min-width:0}.money-compare b {font-size:19px}.money-compare small {color:var(--text-secondary)}
 .plan-card {padding:23px;margin:15px 0;border:1px solid rgba(255,255,255,.9);border-radius:25px;background:rgba(255,255,255,.72);box-shadow:var(--shadow);backdrop-filter:blur(20px)}.plan-card h2 {margin:7px 0;font-size:25px}.plan-price {font-size:27px;font-weight:800;color:var(--text)}.plan-price small {font-size:12px;color:var(--text-secondary);font-weight:500}.plan-card ul {padding-left:19px;color:#665871;font-size:13px;line-height:1.9}.plan-plus {background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(239,220,255,.8));border-color:rgba(167,91,218,.25)}.plan-annual,.plan-status {font-size:11px;color:var(--text-secondary)}.plan-status {display:inline-block;padding:7px 11px;border-radius:99px;background:var(--purple-soft);color:var(--purple);font-weight:800}
 @keyframes calFade {from{opacity:0}to{opacity:1}} @keyframes calUp {from{transform:translateY(25px);opacity:.6}to{transform:translateY(0);opacity:1}}
+
+
+/* SAVORA interaction and detail surfaces */
+.dream-open {width:100%;display:block;text-align:left;color:inherit;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.dream-open:active {transform:scale(.985)}
+.dream-card-link {display:block;margin-top:12px;color:var(--purple);font-size:12px;font-weight:800}
+.dream-option {position:relative}.dream-option.locked-option {background:linear-gradient(145deg,rgba(247,242,250,.92),rgba(225,211,237,.8));filter:saturate(.55)}
+.dream-option.locked-option:after {content:"🔒";position:absolute;top:7px;right:8px;font-size:12px}
+.dream-option small {font-size:9px;color:#8c5aa9;font-weight:800}
+.chart-symbol svg {width:23px;height:23px;display:block;margin:0 auto 4px}
+.savora-modal-backdrop {position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(34,19,45,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.savora-modal {position:relative;width:min(100%,390px);padding:25px 21px 20px;border:1px solid rgba(255,255,255,.95);border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(245,235,252,.96));box-shadow:0 22px 70px rgba(37,17,52,.24),inset 0 1px white;animation:calUp .2s ease}
+.savora-modal h2 {margin:7px 0 9px;font-size:20px}.savora-modal p {color:var(--text-secondary);font-size:13px;line-height:1.55}
+.modal-spark {width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#a94be5,#7815bd);color:white;font-size:22px}
+.modal-close {position:absolute;top:13px;right:14px;width:32px;height:32px;border-radius:50%;background:rgba(132,65,177,.1);color:#7829ae;font-size:22px}
+.modal-actions {display:grid;grid-template-columns:1fr 1fr;gap:9px}.modal-actions .btn {margin-top:12px}
+.dream-detail-hero {margin:17px 0;padding:24px 20px;border:1px solid rgba(255,255,255,.9);border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(238,220,250,.82));box-shadow:0 15px 38px rgba(70,34,99,.1);backdrop-filter:blur(22px);text-align:center}
+.dream-detail-art {width:116px;height:116px;display:grid;place-items:center;margin:0 auto 15px;border-radius:34px;background:linear-gradient(145deg,#fff,#ead9f7);box-shadow:0 12px 28px rgba(110,50,145,.12);font-size:62px}
+.dream-detail-hero h2 {margin:8px 0;font-size:24px}.dream-detail-hero>strong {display:block;margin:12px 0;font-size:25px;color:var(--purple)}.dream-detail-hero>strong small {font-size:13px;color:var(--text-secondary);font-weight:500}
+.dream-detail-hero .progress-track {margin:14px 0 9px}.dream-detail-hero>b {font-size:12px;color:var(--purple)}
+.detail-date {font-size:13px!important;line-height:1.35}
+.ledger-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(120,80,145,.1);font-size:12px}.ledger-row:last-child {border-bottom:0}.ledger-row>span {display:flex;align-items:center;gap:9px;min-width:0}.ledger-row b {white-space:nowrap}
+.ledger-dot {width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#e46a82}.ledger-dot.saving {background:#27ad83}
+.history-summary {display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin:15px 0;border-radius:17px;background:rgba(255,255,255,.72);color:var(--text-secondary);font-size:12px}.history-summary b {font-size:20px;color:var(--purple)}
+.history-page {height:calc(100dvh - 112px);display:flex;flex-direction:column;overflow:hidden}.history-scroll {min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 2px 20px}.history-day {margin:0 0 12px;padding:13px 15px;border:1px solid rgba(255,255,255,.9);border-radius:19px;background:rgba(255,255,255,.65);backdrop-filter:blur(16px)}
+.history-day-title {width:100%;display:flex;justify-content:space-between;padding:0 0 8px;background:transparent;color:var(--text);font-size:12px}.history-day-title span {color:var(--text-secondary)}
+.day-modal {max-height:80dvh;overflow:auto}
+@media (prefers-reduced-motion:reduce) {.dream-open{transition:none}}
+/* Prevent accidental selection without blocking form fields */
+body, #app, #app button, #app h1, #app h2, #app p, #app span, #app b, #app strong, #app small { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+#app input, #app textarea, #app [contenteditable="true"] { -webkit-user-select:text; user-select:text; -webkit-touch-callout:default }
