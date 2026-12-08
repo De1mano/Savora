@@ -99,21 +99,52 @@
     const confirm=modal.querySelector("#confirm-calendar");if(confirm)confirm.onclick=()=>{document.getElementById("dream-deadline").value=selectedDeadline;document.getElementById("deadline-label").textContent=dateLabel(selectedDeadline);modal.remove();};
   }
 
+  function bindDreamImageButtons(){
+    app.querySelectorAll("[data-emoji]").forEach(b=>{b.onclick=()=>{if(b.dataset.plusImage)return;selectedEmoji=b.dataset.emoji;app.querySelectorAll("[data-emoji]").forEach(x=>x.classList.toggle("selected",x.dataset.emoji===selectedEmoji));};});
+  }
+  function showNotice(title,message){
+    const modal=document.createElement("div");modal.className="savora-modal-backdrop";modal.innerHTML='<section class="savora-modal"><button class="modal-close" aria-label="Закрыть">×</button><div class="modal-spark">✦</div><h2>'+esc(title)+'</h2><p>'+esc(message)+'</p><button class="btn btn-primary modal-ok">Понятно</button></section>';document.body.appendChild(modal);
+    modal.querySelectorAll(".modal-close,.modal-ok").forEach(b=>b.onclick=()=>modal.remove());modal.onclick=e=>{if(e.target===modal)modal.remove();};
+  }
+  function showConfirm(title,message,onConfirm){
+    const modal=document.createElement("div");modal.className="savora-modal-backdrop";modal.innerHTML='<section class="savora-modal"><div class="modal-spark">✦</div><h2>'+esc(title)+'</h2><p>'+esc(message)+'</p><div class="modal-actions"><button class="btn btn-secondary modal-cancel">Отмена</button><button class="btn btn-primary modal-yes">Удалить</button></div></section>';document.body.appendChild(modal);
+    modal.querySelector(".modal-cancel").onclick=()=>modal.remove();modal.querySelector(".modal-yes").onclick=()=>{modal.remove();onConfirm();};
+  }
+  function showDayDetails(day){
+    const data=SavoraStore.getData(), all=[...data.purchases.map(x=>({...x,type:"purchase",amount:Number(x.price||0)})),...data.savings.map(x=>({...x,type:"saving",amount:Number(x.amount||0)}))];
+    const items=all.filter(x=>new Date(x.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})===day);
+    const modal=document.createElement("div");modal.className="savora-modal-backdrop";modal.innerHTML='<section class="savora-modal day-modal"><button class="modal-close">×</button><span class="plan-kicker">ДЕТАЛИ ДНЯ</span><h2>'+esc(day)+'</h2>'+items.map(x=>'<div class="ledger-row"><span>'+esc(x.name)+'</span><b class="'+(x.type==="saving"?"green":"red")+'">'+(x.type==="saving"?"+":"−")+money(x.amount)+'</b></div>').join("")+'<button class="btn btn-primary modal-ok">Закрыть</button></section>';document.body.appendChild(modal);modal.querySelectorAll(".modal-close,.modal-ok").forEach(b=>b.onclick=()=>modal.remove());modal.onclick=e=>{if(e.target===modal)modal.remove();};
+  }
   function bindEvents() {
-    const dateButton=document.getElementById("open-calendar"); if(dateButton)dateButton.addEventListener("click",openCalendar);
+    const dateButton=document.getElementById("open-calendar"); if(dateButton){const hidden=document.getElementById("dream-deadline");if(hidden&&hidden.value)selectedDeadline=hidden.value;dateButton.addEventListener("click",openCalendar);}
     app.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>SavoraNavigation.setPage(b.dataset.page)));
-    app.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{selectedCategory=b.dataset.category;selectedEmoji=(SavoraDreams.getCatalog()[selectedCategory].items[0]||{}).emoji||"✨";render();}));
-    app.querySelectorAll("[data-emoji]").forEach(b=>b.addEventListener("click",()=>{selectedEmoji=b.dataset.emoji;render();}));
+    app.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
+      const key=b.dataset.category, form=b.closest("form");
+      if(form && form.dataset.editId) { form.dataset.category=key; }
+      else selectedCategory=key;
+      selectedEmoji=(SavoraDreams.getCatalog()[key].items[0]||{}).emoji||"✨";
+      app.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("selected",x.dataset.category===key));
+      const carousel=document.getElementById("dream-carousel");
+      if(carousel) carousel.innerHTML=SavoraDreams.getCatalog()[key].items.map(item=>'<button type="button" class="dream-option '+(selectedEmoji===item.emoji?'selected':'')+(item.plus?' locked-option':'')+'" data-emoji="'+esc(item.emoji)+'" '+(item.plus?'data-plus-image="true"':'')+'><span class="category-emoji">'+item.emoji+'</span><span>'+esc(item.name)+'</span>'+(item.plus?'<small>✦ PLUS · 🔒</small>':'')+'</button>').join("");
+      bindDreamImageButtons();
+    }));
+    bindDreamImageButtons();
+    app.querySelectorAll("[data-open-dream]").forEach(b=>b.addEventListener("click",()=>{openedDreamId=b.dataset.openDream;SavoraNavigation.setPage("dreamDetail");}));
+    app.querySelectorAll("[data-edit-dream]").forEach(b=>b.addEventListener("click",()=>{editingDreamId=b.dataset.editDream;SavoraNavigation.setPage("dreams");}));
+    const cancelEdit=document.getElementById("cancel-edit");if(cancelEdit)cancelEdit.onclick=()=>{editingDreamId=null;render();};
+    app.querySelectorAll("[data-plus-image]").forEach(b=>b.addEventListener("click",()=>showNotice("Иллюстрация SAVORA PLUS","Эта иллюстрация доступна в PLUS. В бесплатной версии можно выбрать другие изображения. Оформление подписки появится после подключения оплаты.")));
+    app.querySelectorAll("[data-history-day]").forEach(b=>b.addEventListener("click",()=>showDayDetails(b.dataset.historyDay)));
     const purchase=document.getElementById("purchase-form");
     if(purchase)purchase.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(purchase);if(SavoraPurchases.addPurchase(f.get("name"),Number(f.get("price"))))render();});
     const saving=document.getElementById("saving-form");
     if(saving)saving.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(saving);if(SavoraPurchases.refusePurchase(f.get("name"),Number(f.get("price"))))render();});
     const dream=document.getElementById("dream-form");
-    if(dream)dream.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(dream);try{SavoraDreams.addDream(f.get("name"),selectedCategory,Number(f.get("target")),f.get("deadline"),selectedEmoji);selectedEmoji=(SavoraDreams.getCatalog()[selectedCategory].items[0]||{}).emoji;selectedDeadline="";render();}catch(err){alert(err.message);}});
+    if(dream)dream.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(dream),category=dream.dataset.category||selectedCategory;try{if(dream.dataset.editId){SavoraDreams.updateDream(dream.dataset.editId,{name:f.get("name"),category, target:Number(f.get("target")),deadline:f.get("deadline"),emoji:selectedEmoji});editingDreamId=null;openedDreamId=dream.dataset.editId;SavoraNavigation.setPage("dreamDetail");}else{SavoraDreams.addDream(f.get("name"),category,Number(f.get("target")),f.get("deadline"),selectedEmoji);selectedEmoji=(SavoraDreams.getCatalog()[category].items[0]||{}).emoji;selectedDeadline="";render();}}catch(err){showNotice("Не получилось сохранить",err.message);}});
     app.querySelectorAll(".dream-money-form").forEach(form=>form.addEventListener("submit",e=>{e.preventDefault();try{SavoraDreams.addMoney(form.dataset.dreamId,new FormData(form).get("amount"));render();}catch(err){alert(err.message);}}));
-    app.querySelectorAll("[data-delete-dream]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Удалить эту мечту?")){SavoraDreams.deleteDream(b.dataset.deleteDream);render();}}));
+    app.querySelectorAll("[data-delete-dream]").forEach(b=>b.addEventListener("click",()=>{showConfirm("Удалить мечту?","История её пополнений тоже будет удалена.",()=>{SavoraDreams.deleteDream(b.dataset.deleteDream);openedDreamId=null;SavoraNavigation.setPage("dreams");});}));
     app.querySelectorAll("[data-delete-purchase]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Удалить эту покупку?")){SavoraStore.deletePurchase(b.dataset.deletePurchase);render();}}));
   }
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b&&b.dataset.page==="plans")SavoraNavigation.setPage("plans");});
   window.addEventListener("savora:navigate",render);
   render();
 })();
