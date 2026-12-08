@@ -64,12 +64,18 @@
     return `<main class="page">${header("Статистика","Честная картина твоих финансовых решений.")}
       <section class="stats-hero compact-hero"><div class="stats-caption">Твой показатель прогресса</div><div class="score-circle"><span class="score-number">${s.score}</span><span class="score-label">баллов прогресса</span></div><p class="hero-note">Баллы — только индикатор, не валюта и не деньги.</p></section>
       <section class="metrics-card"><div class="metric"><span class="metric-label">🟢 Успешные отказы</span><span class="metric-value green">${s.successful}</span></div><div class="metric"><span class="metric-label">🔴 Покупки</span><span class="metric-value red">${s.unsuccessful}</span></div><div class="metric"><span class="metric-label">Всего решений</span><span class="metric-value">${s.total}</span></div><div class="metric"><span class="metric-label">Успешность</span><span class="metric-value">${s.successRate}%</span></div></section>
-      <section class="card stat-detail"><h2>Сэкономлено</h2><strong class="big-money green">${money(s.saved)}</strong><p class="helper-text">Потрачено: ${money(s.spent)}</p></section>
+      <section class="card stat-detail"><div class="section-heading"><h2>Сэкономлено</h2><button class="text-button" data-page="history">История операций →</button></div><strong class="big-money green">${money(s.saved)}</strong><p class="helper-text">Потрачено: ${money(s.spent)}</p></section>
       <section class="card stat-detail"><h2>Цель накоплений на месяц</h2><div class="progress-label"><b>${money(s.monthlySavings)}</b><span>${money(s.monthlyGoal)}</span></div><div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div><p class="helper-text">Выполнено ${Math.round(progress)}% цели</p></section>
       <p class="helper-text centered">Статистика строится на данных, которые ты самостоятельно вносишь в SAVORA.</p>
     </main>`;
   }
 
+  function historyPage() {
+    const data=SavoraStore.getData();
+    const events=[...data.purchases.map(x=>({...x,type:"purchase",amount:Number(x.price||0)})),...data.savings.map(x=>({...x,type:"saving",amount:Number(x.amount||0)}))].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    const groups={}; events.forEach(x=>{const day=new Date(x.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});(groups[day]||(groups[day]=[])).push(x);});
+    return '<main class="page history-page">' + header("История операций","Покупки и подтверждённая экономия по дням.") + '<button class="text-button" data-page="statistics">← К статистике</button><div class="history-scroll">' + Object.entries(groups).map(([day,items])=>'<section class="history-day"><button class="history-day-title" data-history-day="' + esc(day) + '">' + esc(day) + '</button>' + items.map(x=>'<div class="ledger-row"><span>' + esc(x.name) + '</span><b class="' + (x.type==="saving"?"green":"red") + '">' + (x.type==="saving"?"+":"−") + money(x.amount) + '</b></div>').join("") + '</section>').join("") + '</div></main>';
+  }
   function plansPage() {
     const plus=SavoraStore.getData().settings.plan==="plus";
     return '<main class="page">' + header("Планы SAVORA","Больше возможностей для твоих целей.") +
@@ -78,7 +84,7 @@
       '<p class="helper-text centered">Конфиденциальность и скрытие имени останутся бесплатными.</p></main>';
   }
   function render() {
-    const pages={home:homePage,purchases:purchasesPage,dreams:dreamsPage,statistics:statisticsPage,plans:plansPage,dreamDetail:dreamDetailPage,history:historyPage};
+    const pages={home:homePage,purchases:purchasesPage,dreams:dreamsPage,statistics:statisticsPage,history:historyPage,plans:plansPage,dreamDetail:dreamDetailPage,history:historyPage};
     app.innerHTML=(pages[SavoraNavigation.getPage()]||homePage)()+navigation();
     bindEvents();
   }
