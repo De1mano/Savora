@@ -38,3 +38,16 @@
 .history-actions b { display:block; }
 .purchase-item { display:flex; justify-content:space-between; }
 @media(max-width:370px) { .stats-hero { min-height:300px; } .score-circle { width:165px;height:165px; } .metric-value { font-size:22px; } .metrics-card { padding:18px 14px; } }
+
+
+/* Distinct home dashboard */
+.welcome-panel {position:relative;overflow:hidden;margin:14px 0 22px;padding:27px 22px 23px;border:1px solid rgba(255,255,255,.88);border-radius:29px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(239,222,252,.68));box-shadow:0 18px 42px rgba(83,38,113,.1),inset 0 1px white;backdrop-filter:blur(25px) saturate(160%);-webkit-backdrop-filter:blur(25px) saturate(160%)}
+.welcome-panel:after {content:"";position:absolute;width:190px;height:190px;right:-100px;top:-90px;border-radius:50%;background:linear-gradient(145deg,rgba(177,104,226,.2),rgba(255,255,255,.08))}
+.welcome-orb {width:42px;height:42px;display:grid;place-items:center;margin-bottom:19px;border-radius:15px;background:linear-gradient(145deg,#a94be5,#7815bd);color:white;font-size:22px;box-shadow:0 8px 20px rgba(125,24,183,.22)}
+.welcome-eyebrow {color:#9a6bb8;font-size:9px;font-weight:800;letter-spacing:1.1px}
+.welcome-panel h2 {position:relative;z-index:1;margin:9px 0;font-size:25px;line-height:1.18;letter-spacing:-.8px}
+.welcome-panel p {max-width:290px;margin:0 0 19px;color:#81758d;font-size:13px;line-height:1.55}
+.welcome-cta {padding:12px 16px;border-radius:14px;background:linear-gradient(110deg,#a84ce8,#7610bd);color:#fff;font-size:12px;font-weight:800;box-shadow:0 8px 20px rgba(131,21,209,.2)}
+.home-snapshot {padding:17px;border:1px solid rgba(255,255,255,.85);border-radius:23px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px)}
+.snapshot-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}.snapshot-grid>div {display:flex;flex-direction:column;gap:6px;padding:13px;border-radius:15px;background:rgba(255,255,255,.65)}.snapshot-grid small {color:var(--text-secondary);font-size:11px}.snapshot-grid b {font-size:19px}
+.snapshot-foot {display:flex;justify-content:space-between;gap:8px;margin-top:13px;color:var(--text-secondary);font-size:10px}.snapshot-foot strong {color:var(--purple)}
