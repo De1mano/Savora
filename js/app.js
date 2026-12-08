@@ -9,15 +9,14 @@
   const header = (title, subtitle) => `<header class="header"><div><h1 class="page-heading">${title}</h1><p class="page-subtitle">${subtitle}</p></div><span class="header-spark">✦</span></header>`;
 
   function navigation() {
-    return `<nav class="bottom-nav">${SavoraNavigation.getPages().map(p => `<button class="nav-item ${SavoraNavigation.getPage()===p.id?"active":""}" data-page="${p.id}"><span class="nav-icon">${p.icon}</span><span>${p.label}</span></button>`).join("")}</nav>`;
+    return `<nav class="bottom-nav">${SavoraNavigation.getPages().map(p => `<button class="nav-item ${SavoraNavigation.getPage()===p.id?"active":""}" data-page="${p.id}"><span class="nav-icon">${p.id==="statistics" ? '<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19H21M8 15V11M13 15V7M18 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' : p.icon}</span><span>${p.label}</span></button>`).join("")}</nav>`;
   }
 
   function homePage() {
     const s = SavoraStats.getStats(), dreams = SavoraStore.getData().dreams, dream = dreams[0];
     return `<main class="page">
       ${header("Привет! 👋","Каждая разумная покупка приближает тебя к мечте.")}
-      <section class="stats-hero"><div class="stats-caption">Твой прогресс SAVORA</div><div class="score-circle"><span class="score-number">${s.score}</span><span class="score-label">баллов прогресса</span></div><p class="hero-note">Ты уже сохранил ${money(s.saved)}</p></section>
-      <section class="metrics-card"><div class="metric"><span class="metric-label">🟢 Сэкономлено</span><span class="metric-value green">${money(s.saved)}</span></div><div class="metric"><span class="metric-label">🔴 Потрачено</span><span class="metric-value red">${money(s.spent)}</span></div><div class="metric"><span class="metric-label">Всего решений</span><span class="metric-value">${s.total}</span></div><div class="metric"><span class="metric-label">Успешность</span><span class="metric-value">${s.successRate}%</span></div></section>
+      <button class="plan-entry" data-page="plans"><span>✦</span> SAVORA PLUS <span class="plan-arrow">Узнать больше →</span></button><section class="welcome-panel"><div class="welcome-orb">✦</div><span class="welcome-eyebrow">ТВОЙ ПУТЬ К ОСОЗНАННЫМ ПОКУПКАМ</span><h2>Меньше импульсов.<br>Больше важных целей.</h2><p>Каждое решение — маленький шаг к тому, что действительно хочется.</p><button class="welcome-cta" data-page="purchases">Записать решение →</button></section><section class="home-section home-snapshot"><div class="section-heading"><h2>Твой результат</h2><button class="text-button" data-page="statistics">Подробно →</button></div><div class="snapshot-grid"><div><small>Сэкономлено</small><b class="green">${money(s.saved)}</b></div><div><small>Потрачено</small><b class="red">${money(s.spent)}</b></div></div><div class="snapshot-foot"><span>${s.total} решений записано</span><strong>${s.successRate}% успешных отказов</strong></div></section>
       <section class="home-section"><div class="section-heading"><h2>Твоя мечта</h2><button class="text-button" data-page="dreams">Все мечты</button></div>
       ${dream ? `<div class="card dream-preview"><div class="dream-image">${esc(dream.emoji)}</div><div class="dream-preview-info"><strong>${esc(dream.name)}</strong><p>${money(dream.current)} из ${money(dream.target)}</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,dream.current/dream.target*100)}%"></div></div></div></div>` : `<div class="empty-state"><span class="empty-icon">🌟</span><strong>Пока нет мечты</strong><p>Создай цель, ради которой хочется откладывать.</p><button class="btn btn-primary" data-page="dreams">Создать мечту</button></div>`}
       </section>
@@ -57,8 +56,15 @@
     </main>`;
   }
 
+  function plansPage() {
+    const plus=SavoraStore.getData().settings.plan==="plus";
+    return '<main class="page">' + header("Планы SAVORA","Больше возможностей для твоих целей.") +
+      '<section class="plan-card plan-free"><span class="plan-kicker">БАЗОВЫЙ</span><h2>FREE</h2><div class="plan-price">0 ₽ <small>/ навсегда</small></div><ul><li>До 3 активных мечт</li><li>Покупки и подтверждённые отказы</li><li>Базовая статистика и история</li><li>Основные достижения</li></ul><span class="plan-status">' + (plus?"Доступен":"Текущий план") + '</span></section>' +
+      '<section class="plan-card plan-plus"><span class="plan-kicker">БОЛЬШЕ ВОЗМОЖНОСТЕЙ</span><h2>✦ PLUS</h2><div class="plan-price">199 ₽ <small>/ месяц</small></div><p class="plan-annual">1 490 ₽ в год — около 124 ₽/мес.</p><ul><li>Неограниченные мечты</li><li>Расширенная аналитика</li><li>Дополнительные иллюстрации</li><li>Отчёты и экспорт</li><li>Закрытые челленджи в онлайн-версии</li></ul><button class="btn btn-primary" type="button" disabled>' + (plus?"У тебя PLUS":"Скоро появится") + '</button><p class="helper-text">Цены предварительные. Оплата появится после подключения платёжной системы.</p></section>' +
+      '<p class="helper-text centered">Конфиденциальность и скрытие имени останутся бесплатными.</p></main>';
+  }
   function render() {
-    const pages={home:homePage,purchases:purchasesPage,dreams:dreamsPage,statistics:statisticsPage};
+    const pages={home:homePage,purchases:purchasesPage,dreams:dreamsPage,statistics:statisticsPage,plans:plansPage};
     app.innerHTML=(pages[SavoraNavigation.getPage()]||homePage)()+navigation();
     bindEvents();
   }
