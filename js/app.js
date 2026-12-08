@@ -76,7 +76,17 @@
     const data=SavoraStore.getData();
     const events=[...data.purchases.map(x=>({...x,type:"purchase",amount:Number(x.price||0)})),...data.savings.map(x=>({...x,type:"saving",amount:Number(x.amount||0)}))].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
     const groups={}; events.forEach(x=>{const day=new Date(x.createdAt).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});(groups[day]||(groups[day]=[])).push(x);});
-    return '<main class="page history-page">' + header("История операций","Краткая сводка по каждому дню. Нажми на дату, чтобы увидеть детали.") + '<button class="text-button" data-page="statistics">← К статистике</button><div class="history-scroll">' + (Object.entries(groups).map(([day,items])=>{const saved=items.filter(x=>x.type==="saving").reduce((n,x)=>n+x.amount,0),spent=items.filter(x=>x.type==="purchase").reduce((n,x)=>n+x.amount,0);return '<button class="history-day-summary" data-history-day="'+esc(day)+'"><span class="history-day-date">'+esc(day)+'</span><span class="history-day-totals"><b class="green">+'+money(saved)+'</b><b class="red">−'+money(spent)+'</b></span><span class="history-day-arrow">›</span></button>';}).join("")) || '<div class="empty-state">Операций пока нет.</div>') + '</div></main>';
+    const rows = Object.entries(groups).map(([day, items]) => {
+      const saved = items.filter(x => x.type === "saving").reduce((sum, x) => sum + x.amount, 0);
+      const spent = items.filter(x => x.type === "purchase").reduce((sum, x) => sum + x.amount, 0);
+      return '<button class="history-day-summary" data-history-day="' + esc(day) + '">' +
+        '<span class="history-day-date">' + esc(day) + '</span>' +
+        '<span class="history-day-totals"><b class="green">+' + money(saved) + '</b><b class="red">−' + money(spent) + '</b></span>' +
+        '<span class="history-day-arrow">›</span></button>';
+    }).join("");
+    return '<main class="page history-page">' + header("История операций", "Краткая сводка по каждому дню. Нажми на дату, чтобы увидеть детали.") +
+      '<button class="text-button" data-page="statistics">← К статистике</button><div class="history-scroll">' +
+      (rows || '<div class="empty-state">Операций пока нет.</div>') + '</div></main>';
   }
 
   function plansPage() {
