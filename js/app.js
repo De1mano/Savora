@@ -3,6 +3,8 @@
   let selectedCategory = "travel";
   let selectedEmoji = "✈️";
   let selectedDeadline = "";
+  let editingDreamId = null;
+  let openedDreamId = null;
   let calendarMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   const money = value => SavoraStats.formatMoney(Number(value || 0));
@@ -15,12 +17,12 @@
   function homePage() {
     const s = SavoraStats.getStats(), dreams = SavoraStore.getData().dreams, dream = dreams[0];
     return `<main class="page">
-      ${header("Привет! 👋","Каждая разумная покупка приближает тебя к мечте.")}
+      ${header("Твой путь к финансовой свободе","Осознанные решения сегодня — возможности для мечты завтра.")}
       <button class="plan-entry" data-page="plans"><span>✦</span> SAVORA PLUS <span class="plan-arrow">Узнать больше →</span></button><section class="welcome-panel"><div class="welcome-orb">✦</div><span class="welcome-eyebrow">ТВОЙ ПУТЬ К ОСОЗНАННЫМ ПОКУПКАМ</span><h2>Меньше импульсов.<br>Больше важных целей.</h2><p>Каждое решение — маленький шаг к тому, что действительно хочется.</p><button class="welcome-cta" data-page="purchases">Записать решение →</button></section><section class="home-section home-snapshot"><div class="section-heading"><h2>Твой результат</h2><button class="text-button" data-page="statistics">Подробно →</button></div><div class="snapshot-grid"><div><small>Сэкономлено</small><b class="green">${money(s.saved)}</b></div><div><small>Потрачено</small><b class="red">${money(s.spent)}</b></div></div><div class="snapshot-foot"><span>${s.total} решений записано</span><strong>${s.successRate}% успешных отказов</strong></div></section>
       <section class="home-section"><div class="section-heading"><h2>Твоя мечта</h2><button class="text-button" data-page="dreams">Все мечты</button></div>
       ${dream ? `<div class="card dream-preview"><div class="dream-image">${esc(dream.emoji)}</div><div class="dream-preview-info"><strong>${esc(dream.name)}</strong><p>${money(dream.current)} из ${money(dream.target)}</p><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,dream.current/dream.target*100)}%"></div></div></div></div>` : `<div class="empty-state"><span class="empty-icon">🌟</span><strong>Пока нет мечты</strong><p>Создай цель, ради которой хочется откладывать.</p><button class="btn btn-primary" data-page="dreams">Создать мечту</button></div>`}
       </section>
-      <section class="home-section"><h2>Быстрые действия</h2><div class="action-row"><button class="action-tile" data-page="purchases"><span>＋</span>Добавить покупку</button><button class="action-tile" data-page="dreams"><span>♡</span>Создать мечту</button><button class="action-tile" data-page="statistics"><span>◉</span>Моя статистика</button></div></section>
+      <section class="home-section"><h2>Быстрые действия</h2><div class="action-row"><button class="action-tile" data-page="purchases"><span>＋</span>Добавить покупку</button><button class="action-tile" data-page="dreams"><span>♡</span>Создать мечту</button><button class="action-tile" data-page="statistics"><span class="chart-symbol"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19H21M8 15V11M13 15V7M18 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Моя статистика</button></div></section>
     </main>`;
   }
 
@@ -34,15 +36,27 @@
   }
 
   function dreamsPage() {
-    const dreams=SavoraStore.getData().dreams, catalog=SavoraDreams.getCatalog();
-    const cats=Object.entries(catalog);
-    const current=catalog[selectedCategory]||catalog.travel;
-    return `<main class="page">${header("Мои мечты ♡","Большие цели начинаются с небольших решений.")}
-      <section class="card"><h2>Создать мечту</h2><p class="form-hint">1. Выбери категорию</p><div class="dream-category-grid">${cats.map(([key,c])=>`<button type="button" class="category-option ${selectedCategory===key?"selected":""}" data-category="${key}"><span class="category-emoji">${c.emoji}</span><b>${c.title}</b></button>`).join("")}</div>
-      <p class="form-hint">2. Выбери иллюстрацию</p><div class="dream-carousel">${current.items.map(item=>`<button type="button" class="dream-option ${selectedEmoji===item.emoji?"selected":""}" data-emoji="${item.emoji}"><span class="category-emoji">${item.emoji}</span><span>${item.name}</span></button>`).join("")}</div>
-      <form id="dream-form"><label class="form-label">Название мечты</label><input class="input-field" name="name" placeholder="Например, отпуск в Италии" required maxlength="80"><label class="form-label">Сколько нужно накопить, ₽</label><input class="input-field" name="target" type="number" min="1" placeholder="150000" required><label class="form-label">Желаемая дата</label><input type="hidden" name="deadline" id="dream-deadline" required><button class="date-trigger" type="button" id="open-calendar"><span>◷</span><span id="deadline-label">Выбери дату достижения</span><span class="date-chevron">⌄</span></button><p class="helper-text">Мы рассчитаем ориентир, сколько откладывать каждый день.</p><button class="btn btn-primary" type="submit">Создать мечту</button></form></section>
-      <h2 class="section-title">Мои цели</h2>${dreams.length?dreams.map(d=>{const pct=Math.min(100,d.current/d.target*100),daily=SavoraDreams.calculateDaily(d.target,d.current,d.deadline);return `<section class="card dream-list-card"><div class="dream-list-head"><span class="dream-image">${esc(d.emoji)}</span><div><strong>${esc(d.name)}</strong><p class="helper-text">${esc((catalog[d.category]||{}).title||d.category)}</p></div></div><div class="progress-label"><span>${money(d.current)} из ${money(d.target)}</span><b>${Math.round(pct)}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><p class="daily-tip">Ориентир: <b>${money(daily)} в день</b></p><form class="dream-money-form" data-dream-id="${d.id}"><label class="form-label">Добавить накопления, ₽</label><input class="input-field" name="amount" type="number" min="1" placeholder="1000" required><button class="btn btn-secondary" type="submit">Я отложил деньги</button></form><button class="delete-link" data-delete-dream="${d.id}">Удалить мечту</button></section>`;}).join(""):`<div class="empty-state">Здесь появятся твои цели и прогресс накоплений.</div>`}
-    </main>`;
+    const dreams=SavoraStore.getData().dreams, catalog=SavoraDreams.getCatalog(), cats=Object.entries(catalog);
+    const editing=editingDreamId?dreams.find(d=>d.id===editingDreamId):null, cat=editing?editing.category:selectedCategory, emoji=editing?editing.emoji:selectedEmoji, current=catalog[cat]||catalog.travel;
+    return `<main class="page">${header("Мои мечты","Каждая цель начинается с ясного плана.")}
+    <section class="card"><h2>${editing?"Редактировать мечту":"Создать мечту"}</h2><form id="dream-form" data-edit-id="${editing?editing.id:""}" data-category="${cat}">
+    <p class="form-hint">1. Выбери категорию и изображение</p><div class="dream-category-grid">${cats.map(([key,v])=>`<button type="button" class="category-option ${cat===key?"selected":""}" data-category="${key}"><span class="category-emoji">${v.emoji}</span><b>${v.title}</b></button>`).join("")}</div>
+    <div class="dream-carousel" id="dream-carousel">${current.items.map(i=>`<button type="button" class="dream-option ${emoji===i.emoji?"selected":""} ${i.plus?"locked-option":""}" data-emoji="${i.emoji}" ${i.plus?'data-plus-image="true"':""}><span class="category-emoji">${i.emoji}</span><span>${i.name}</span>${i.plus?'<small>✦ PLUS · 🔒</small>':""}</button>`).join("")}</div>
+    <label class="form-label">2. Название мечты</label><input class="input-field" name="name" value="${esc(editing?.name||"")}" placeholder="Например, поездка в Италию" required maxlength="80">
+    <label class="form-label">3. Сколько нужно накопить, ₽</label><input class="input-field" name="target" type="number" min="1" value="${editing?editing.target:""}" placeholder="150000" required>
+    <label class="form-label">4. Желаемая дата</label><input type="hidden" name="deadline" id="dream-deadline" value="${editing?.deadline||selectedDeadline}" required><button class="date-trigger" type="button" id="open-calendar"><span>◷</span><span id="deadline-label">${dateLabel(editing?.deadline||selectedDeadline)}</span><span class="date-chevron">⌄</span></button>
+    <p class="helper-text">При редактировании накопления и история сохраняются.</p><button class="btn btn-primary" type="submit">${editing?"Сохранить изменения":"Создать мечту"}</button>${editing?'<button class="btn btn-secondary" id="cancel-edit" type="button">Отмена</button>':""}</form></section>
+    <h2 class="section-title">Мои цели</h2>${dreams.length?dreams.map(d=>{const pct=Math.min(100,d.current/Math.max(1,d.target)*100);return `<button class="card dream-list-card dream-open" data-open-dream="${d.id}"><div class="dream-list-head"><span class="dream-image">${esc(d.emoji)}</span><div><strong>${esc(d.name)}</strong><p class="helper-text">${esc((catalog[d.category]||{}).title||d.category)}</p></div></div><div class="progress-label"><span>${money(d.current)} из ${money(d.target)}</span><b>${Math.round(pct)}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><span class="dream-card-link">Открыть мечту →</span></button>`;}).join(""):'<div class="empty-state">Здесь появятся твои цели.</div>'}</main>`;
+  }
+  function dreamDetailPage() {
+    const d=SavoraStore.getData().dreams.find(x=>x.id===openedDreamId); if(!d)return '<main class="page">Мечта не найдена.</main>';
+    const pct=Math.min(100,d.current/Math.max(1,d.target)*100), hist=d.history||[];
+    return `<main class="page">${header("Твоя мечта","Личный план и прогресс накоплений.")}<button class="text-button" data-page="dreams">← Все мечты</button>
+    <section class="dream-detail-hero"><div class="dream-detail-art">${esc(d.emoji)}</div><h2>${esc(d.name)}</h2><strong>${money(d.current)} <small>из ${money(d.target)}</small></strong><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><b>${Math.round(pct)}% накоплено</b></section>
+    <section class="metrics-card"><div class="metric"><span class="metric-label">Осталось</span><span class="metric-value">${money(Math.max(0,d.target-d.current))}</span></div><div class="metric"><span class="metric-label">В день</span><span class="metric-value">${money(SavoraDreams.calculateDaily(d.target,d.current,d.deadline))}</span></div><div class="metric"><span class="metric-label">Дата цели</span><span class="metric-value detail-date">${dateLabel(d.deadline)}</span></div><div class="metric"><span class="metric-label">Пополнений</span><span class="metric-value">${hist.length}</span></div></section>
+    <section class="card"><h2>Добавить накопления</h2><form class="dream-money-form" data-dream-id="${d.id}"><input class="input-field" name="amount" type="number" min="1" placeholder="Сумма, ₽" required><button class="btn btn-primary">Я отложил деньги</button></form></section>
+    <section class="card"><h2>История накоплений</h2>${hist.length?hist.map(x=>`<div class="ledger-row"><span>${new Date(x.createdAt).toLocaleDateString("ru-RU")}</span><b class="green">+${money(x.amount)}</b></div>`).join(""):'<p class="helper-text">Пополнений пока нет.</p>'}</section>
+    <button class="btn btn-secondary" data-edit-dream="${d.id}">Редактировать мечту</button><button class="delete-link" data-delete-dream="${d.id}">Удалить мечту</button></main>`;
   }
 
   function statisticsPage() {
@@ -64,7 +78,7 @@
       '<p class="helper-text centered">Конфиденциальность и скрытие имени останутся бесплатными.</p></main>';
   }
   function render() {
-    const pages={home:homePage,purchases:purchasesPage,dreams:dreamsPage,statistics:statisticsPage,plans:plansPage};
+    const pages={home:homePage,purchases:purchasesPage,dreams:dreamsPage,statistics:statisticsPage,plans:plansPage,dreamDetail:dreamDetailPage,history:historyPage};
     app.innerHTML=(pages[SavoraNavigation.getPage()]||homePage)()+navigation();
     bindEvents();
   }
