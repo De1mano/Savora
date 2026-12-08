@@ -51,3 +51,6 @@
 .home-snapshot {padding:17px;border:1px solid rgba(255,255,255,.85);border-radius:23px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px)}
 .snapshot-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}.snapshot-grid>div {display:flex;flex-direction:column;gap:6px;padding:13px;border-radius:15px;background:rgba(255,255,255,.65)}.snapshot-grid small {color:var(--text-secondary);font-size:11px}.snapshot-grid b {font-size:19px}
 .snapshot-foot {display:flex;justify-content:space-between;gap:8px;margin-top:13px;color:var(--text-secondary);font-size:10px}.snapshot-foot strong {color:var(--purple)}
+
+.metric-label {display:flex;align-items:center;gap:2px}
+.history-page .history-scroll {padding-top:4px}
