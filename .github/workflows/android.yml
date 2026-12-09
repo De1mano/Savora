@@ -43,6 +43,10 @@ jobs:
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
+      - name: Generate SAVORA launcher and splash assets
+        run: npm run generate:icons
+      - name: Generate native Android icons
+        run: npx capacitor-assets generate --android
       - name: Sync web application
         run: npx cap sync android
       - name: Build debug APK
