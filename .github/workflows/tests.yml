@@ -19,6 +19,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Build Capacitor web bundle
+        run: npm run build:web
       - name: Run application tests
         run: |
           node --test --test-reporter=tap | tee test-results.tap
