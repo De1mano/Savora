@@ -271,3 +271,35 @@ test("Android workflow builds and publishes a debug APK artifact", () => {
   assert.match(workflow, /assembleDebug/);
   assert.match(workflow, /upload-artifact@v4/);
 });
+
+
+test("full and partial refunds restore savings and reduce net spending exactly once", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Наушники", 5000);
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.refundPurchase(id, 1500);
+  app.window.SavoraStore.refundPurchase(id, 3500);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.grossSpent, 5000);
+  assert.equal(stats.refunded, 5000);
+  assert.equal(stats.spent, 0);
+  assert.equal(stats.saved, 5000);
+  assert.equal(stats.refundCount, 2);
+  assert.throws(() => app.window.SavoraStore.refundPurchase(id, 1), /не превышать остаток/);
+});
+
+test("refund rejects zero, negative and excessive amounts without changing totals", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Книга", 700);
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  assert.throws(() => app.window.SavoraStore.refundPurchase(id, 0), /Сумма возврата/);
+  assert.throws(() => app.window.SavoraStore.refundPurchase(id, -1), /Сумма возврата/);
+  assert.throws(() => app.window.SavoraStore.refundPurchase(id, 701), /Сумма возврата/);
+  assert.equal(app.window.SavoraStats.getStats().spent, 700);
+  assert.equal(app.window.SavoraStats.getStats().saved, 0);
+});
+
+test("legacy purchases normalize with an empty refund history", () => {
+  const app = createApp({ savora_data_v1: JSON.stringify({ purchases: [{ name: "Старая покупка", price: 99 }], savings: [], dreams: [], settings: {} }) });
+  assert.equal(app.window.SavoraStore.getData().purchases[0].refundHistory.length, 0);
+});
