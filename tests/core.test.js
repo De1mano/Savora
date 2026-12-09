@@ -15,13 +15,11 @@ function createApp(seed = {}) {
     setItem(key, value) { values.set(key, String(value)); },
     removeItem(key) { values.delete(key); }
   };
-  const window = { crypto: null };
   const context = vm.createContext({
-    window, localStorage, console, Date, Math, JSON, Intl,
-    alert() {},
-    setTimeout,
-    clearTimeout
+    localStorage, console, Date, Math, JSON, Intl, crypto: null,
+    alert() {}, setTimeout, clearTimeout
   });
+  context.window = context;
   for (const file of ["js/storage.js", "js/purchases.js", "js/dreams.js", "js/statistics.js"]) {
     vm.runInContext(read(file), context, { filename: file });
   }
