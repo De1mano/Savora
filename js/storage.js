@@ -12,24 +12,34 @@
 
   function normalizeData(data) {
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Файл не похож на резервную копию SAVORA.");
-    const normalized = {
-      ...initialData, ...data,
-      settings: { ...initialData.settings, ...(data.settings || {}) },
-      purchases: Array.isArray(data.purchases) ? data.purchases : [],
-      savings: Array.isArray(data.savings) ? data.savings : [],
-      dreams: Array.isArray(data.dreams) ? data.dreams.map(d => ({
-        ...d,
-        target: Number(d.target ?? d.price ?? 0),
-        current: Number(d.current ?? d.saved ?? 0),
-        category: d.category || "other",
-        emoji: d.emoji || "✨",
-        history: Array.isArray(d.history) ? d.history : []
-      })) : []
-    };
-    if (!Number.isFinite(Number(normalized.settings.monthlyGoal)) || Number(normalized.settings.monthlyGoal) <= 0) normalized.settings.monthlyGoal = 10000;
-    normalized.purchases = normalized.purchases.filter(x => x && typeof x === "object");
-    normalized.savings = normalized.savings.filter(x => x && typeof x === "object");
-    return normalized;
+    const settings = { ...initialData.settings, ...(data.settings || {}) };
+    if (!Number.isFinite(Number(settings.monthlyGoal)) || Number(settings.monthlyGoal) <= 0) settings.monthlyGoal = 10000;
+    if (typeof settings.currency !== "string" || !settings.currency.trim()) settings.currency = "₽";
+    if (!["free", "plus"].includes(settings.plan)) settings.plan = "free";
+
+    const purchases = (Array.isArray(data.purchases) ? data.purchases : []).filter(item =>
+      item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
+      Number.isFinite(Number(item.price)) && Number(item.price) > 0
+    ).map(item => ({ ...item, price: Number(item.price) }));
+
+    const savings = (Array.isArray(data.savings) ? data.savings : []).filter(item =>
+      item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
+      Number.isFinite(Number(item.amount)) && Number(item.amount) > 0
+    ).map(item => ({ ...item, amount: Number(item.amount) }));
+
+    const dreams = (Array.isArray(data.dreams) ? data.dreams : []).filter(item =>
+      item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
+      Number.isFinite(Number(item.target ?? item.price)) && Number(item.target ?? item.price) > 0
+    ).map(dream => {
+      const target = Number(dream.target ?? dream.price);
+      const current = Math.min(target, Math.max(0, Number(dream.current ?? dream.saved ?? 0) || 0));
+      const history = (Array.isArray(dream.history) ? dream.history : []).filter(entry =>
+        entry && typeof entry === "object" && Number.isFinite(Number(entry.amount)) && Number(entry.amount) > 0
+      ).map(entry => ({ ...entry, amount: Number(entry.amount) }));
+      return { ...dream, target, current, category: dream.category || "other", emoji: dream.emoji || "✨", history };
+    });
+
+    return { ...initialData, ...data, settings, purchases, savings, dreams };
   }
 
   function load() {
@@ -74,30 +84,31 @@
   }
 
   function update(callback) {
-    callback(data);
-    save();
-    return data;
+    const previous = structuredCloneSafe(data);
+    try {
+      callback(data);
+      if (!save()) throw new Error("Не удалось сохранить изменения. Проверь свободное место в браузере.");
+      return data;
+    } catch (error) {
+      data = previous;
+      throw error;
+    }
   }
-  function addPurchase(purchase) {
-    data.purchases.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...purchase });
-    save();
-  }
-  function addSaving(saving) {
-    data.savings.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...saving });
-    save();
-  }
-  function addDream(dream) {
-    data.dreams.unshift({ id: makeId(), createdAt: new Date().toISOString(), current: 0, history: [], ...dream });
-    save();
-  }
+  function addPurchase(purchase) { update(current => current.purchases.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...purchase })); return true; }
+  function addSaving(saving) { update(current => current.savings.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...saving })); return true; }
+  function addDream(dream) { update(current => current.dreams.unshift({ id: makeId(), createdAt: new Date().toISOString(), current: 0, history: [], ...dream })); return true; }
   function updateDream(id, changes) {
     const dream = data.dreams.find(item => item.id === id);
     if (!dream) return false;
-    Object.assign(dream, changes, { id: dream.id, current: dream.current, history: dream.history || [], createdAt: dream.createdAt });
-    save(); return true;
+    update(current => {
+      const item = current.dreams.find(entry => entry.id === id);
+      Object.assign(item, changes, { id: item.id, current: item.current, history: item.history || [], createdAt: item.createdAt });
+    });
+    return true;
   }
-  function deleteDream(id) { data.dreams = data.dreams.filter(d => d.id !== id); save(); }
-  function deletePurchase(id) { data.purchases = data.purchases.filter(p => p.id !== id); save(); }
+  function deleteDream(id) { update(current => { current.dreams = current.dreams.filter(d => d.id !== id); }); }
+  function deletePurchase(id) { update(current => { current.purchases = current.purchases.filter(p => p.id !== id); }); }
+
   function getCurrency() { return data.settings.currency || "₽"; }
   function exportData() { return JSON.stringify({ ...structuredCloneSafe(data), exportedAt: new Date().toISOString(), app: "SAVORA", schemaVersion: 1 }, null, 2); }
   function importData(raw) {
