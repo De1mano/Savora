@@ -18,7 +18,7 @@
     return Math.ceil(remaining / days);
   }
   function addDream(name, category, target, deadline, emoji) {
-    const value = Number(target);
+    const value = Number(String(target).replace(",", "."));
     if (!String(name || "").trim() || !Number.isFinite(value) || value <= 0) throw new Error("Проверь название и сумму мечты.");
     if (!isValidFutureDate(deadline)) throw new Error("Выбери корректную будущую дату.");
     SavoraStore.update(data => {
@@ -31,14 +31,14 @@
     const allowed = {};
     ["name","category","emoji","target","deadline"].forEach(key => { if (changes[key] !== undefined) allowed[key] = changes[key]; });
     if (allowed.name !== undefined && !String(allowed.name).trim()) throw new Error("Название не может быть пустым.");
-    if (allowed.target !== undefined && (!Number.isFinite(Number(allowed.target)) || Number(allowed.target) <= 0)) throw new Error("Проверь целевую сумму.");
-    if (allowed.target !== undefined) allowed.target = Number(allowed.target);
+    if (allowed.target !== undefined && (!Number.isFinite(Number(allowed.target)) || Number(String(allowed.target).replace(",", ".")) <= 0)) throw new Error("Проверь целевую сумму.");
+    if (allowed.target !== undefined) allowed.target = Number(String(allowed.target).replace(",", "."));
     if (allowed.deadline !== undefined && !isValidFutureDate(allowed.deadline)) throw new Error("Выбери корректную будущую дату.");
     if (!SavoraStore.updateDream(id, allowed)) throw new Error("Мечта не найдена.");
     return true;
   }
   function addMoney(id, amount) {
-    const value = Number(amount);
+    const value = Number(String(amount).replace(",", "."));
     if (!Number.isFinite(value) || value <= 0) throw new Error("Введи корректную сумму.");
     SavoraStore.update(data => {
       const dream = data.dreams.find(item => item.id === id);
