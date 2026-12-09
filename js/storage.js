@@ -114,7 +114,15 @@
       throw error;
     }
   }
-  function addPurchase(purchase) { const marketplace = ["ozon", "wildberries", "yandex", "other"].includes(purchase.marketplace) ? purchase.marketplace : "other"; update(current => current.purchases.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...purchase, marketplace })); return true; }
+  function normalizeMarketplace(value) {
+    const key = String(value || "").trim().toLowerCase();
+    if (["ozon", "озон"].includes(key)) return "Ozon";
+    if (["wildberries", "wb", "вайлдберриз"].includes(key)) return "Wildberries";
+    if (["yandex", "яндекс маркет", "yandex market"].includes(key)) return "Яндекс Маркет";
+    if (["other", "другой", "другая площадка / магазин", "другой маркетплейс"].includes(key)) return "Другие покупки";
+    return String(value || "").trim().slice(0, 40) || "Без площадки";
+  }
+  function addPurchase(purchase) { const normalized = { ...purchase, marketplace: normalizeMarketplace(purchase.marketplace) }; update(current => current.purchases.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...normalized })); return true; }
   function addSaving(saving) { update(current => current.savings.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...saving })); return true; }
   function addDream(dream) { update(current => current.dreams.unshift({ id: makeId(), createdAt: new Date().toISOString(), current: 0, history: [], ...dream })); return true; }
   function updateDream(id, changes) {
