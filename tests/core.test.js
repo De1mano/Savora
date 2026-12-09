@@ -251,3 +251,23 @@ test("app shows a visible notice when data was recovered from backup", () => {
   assert.match(read("js/app.js"), /Данные восстановлены из резервной копии/);
   assert.match(read("js/app.js"), /recovery-notice/);
 });
+
+
+test("Capacitor configuration is ready for Android packaging", () => {
+  const config = JSON.parse(read("capacitor.config.json"));
+  const pkg = JSON.parse(read("package.json"));
+  assert.equal(config.appName, "SAVORA");
+  assert.equal(config.appId, "app.savora.mobile");
+  assert.equal(config.webDir, ".");
+  assert.ok(pkg.dependencies["@capacitor/core"]);
+  assert.ok(pkg.dependencies["@capacitor/android"]);
+  assert.ok(pkg.devDependencies["@capacitor/cli"]);
+});
+
+test("Android workflow builds and publishes a debug APK artifact", () => {
+  const workflow = read(".github/workflows/android.yml");
+  assert.match(workflow, /workflow_dispatch/);
+  assert.match(workflow, /cap add android/);
+  assert.match(workflow, /assembleDebug/);
+  assert.match(workflow, /upload-artifact@v4/);
+});
