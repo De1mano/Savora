@@ -64,3 +64,27 @@
 .stats-hero {position:relative;overflow:hidden}
 .stats-hero:after {content:"";position:absolute;width:175px;height:175px;left:-92px;bottom:-95px;border-radius:50%;background:radial-gradient(circle at 38% 35%,rgba(255,255,255,.17),rgba(255,255,255,.035) 68%,transparent 72%);border:1px solid rgba(255,255,255,.09);pointer-events:none}
 .welcome-panel:before {content:"";position:absolute;width:132px;height:132px;right:28px;top:72px;border-radius:50%;background:radial-gradient(circle at 35% 32%,rgba(255,255,255,.28),rgba(174,105,224,.08) 70%,transparent 73%);border:1px solid rgba(255,255,255,.32);pointer-events:none}
+
+
+/* SAVORA final detail polish */
+.stats-hero:after {border:0!important}
+.compact-hero .score-circle {width:178px;height:178px;border:7px solid rgba(255,255,255,.32);box-shadow:0 0 0 8px rgba(255,255,255,.18),0 0 0 15px rgba(255,255,255,.075)}
+.metrics-card .metric {flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:5px;row-gap:7px}
+.metrics-card .metric-label {flex:1 1 auto;min-width:0;line-height:1.35}
+.metrics-card .metric-value {margin-left:auto;font-size:23px;white-space:nowrap}
+.metrics-card .stat-dot {width:9px;height:9px;flex:0 0 9px;margin-right:5px;box-shadow:0 0 0 3px rgba(145,70,190,.11)!important}
+.metrics-card .green-dot {background:#24aa82!important;box-shadow:0 0 0 3px rgba(36,170,130,.12)!important}
+.metrics-card .red-dot {background:#df5872!important;box-shadow:0 0 0 3px rgba(223,88,114,.12)!important}
+.stat-detail .section-heading {align-items:center;gap:8px}
+.stat-detail .section-heading h2 {flex:1;min-width:0}
+.stat-detail .section-heading .text-button {flex:0 0 auto;white-space:nowrap;font-size:12px;padding:6px 0}
+.goal-edit-form[hidden] {display:none}
+.goal-edit-form {margin-top:14px;padding-top:12px;border-top:1px solid rgba(130,70,160,.12)}
+.dream-encouragement {margin:14px 0 18px;padding:13px 15px;border:1px solid rgba(255,255,255,.85);border-radius:17px;background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(238,220,250,.65));text-align:left}
+.dream-encouragement span {color:#9851c2;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.dream-encouragement p {margin:5px 0 0;color:#74647f;font-size:13px;line-height:1.5}
+.dream-detail-art.dream-completed {outline:3px solid #a64bd8;outline-offset:5px;box-shadow:0 0 0 9px rgba(166,75,216,.12),0 12px 28px rgba(110,50,145,.16)}
+.dream-confetti {position:fixed;inset:0;z-index:150;overflow:hidden;pointer-events:none}
+.dream-confetti i {position:absolute;top:-24px;width:8px;height:15px;border-radius:2px;opacity:0;animation:dreamFall var(--fall) var(--delay) ease-in forwards}
+@keyframes dreamFall {0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate3d(24px,110vh,0) rotate(var(--spin));opacity:.85}}
+@media(prefers-reduced-motion:reduce){.dream-confetti i{animation-duration:.01ms!important}.dream-detail-art{transition:none}}
