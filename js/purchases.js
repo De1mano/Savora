@@ -1,6 +1,6 @@
 (function () {
   function isValidEntry(name, amount) {
-    const value = Number(amount);
+    const value = Number(String(amount).replace(",", "."));
     return typeof name === "string" && !!name.trim() && Number.isFinite(value) && value > 0;
   }
 
