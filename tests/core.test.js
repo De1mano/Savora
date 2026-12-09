@@ -207,3 +207,20 @@ test("completed dreams no longer consume an active free-plan slot", () => {
   assert.doesNotThrow(() => app.window.SavoraDreams.addDream("Новая цель", "travel", 100, deadline, "✈️"));
   assert.equal(app.window.SavoraStore.getData().dreams.length, 4);
 });
+
+
+test("imported identifiers and metadata are made safe for HTML rendering", () => {
+  const app = createApp();
+  app.window.SavoraStore.importData({
+    app: "SAVORA", schemaVersion: 1,
+    purchases: [{ id: '"><img src=x>', name: "Покупка", price: 10 }],
+    savings: [],
+    dreams: [{ id: '"><script>', name: "Мечта", target: 100, current: 0, category: '"><svg>', emoji: "✨", deadline: "bad-date" }],
+    settings: {}
+  });
+  const data = app.window.SavoraStore.getData();
+  assert.match(data.purchases[0].id, /^[a-zA-Z0-9_-]+$/);
+  assert.match(data.dreams[0].id, /^[a-zA-Z0-9_-]+$/);
+  assert.equal(data.dreams[0].category, "other");
+  assert.equal(data.dreams[0].deadline, "");
+});
