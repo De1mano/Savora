@@ -31,7 +31,7 @@
     const allowed = {};
     ["name","category","emoji","target","deadline"].forEach(key => { if (changes[key] !== undefined) allowed[key] = changes[key]; });
     if (allowed.name !== undefined && !String(allowed.name).trim()) throw new Error("Название не может быть пустым.");
-    if (allowed.target !== undefined && (!Number.isFinite(Number(allowed.target)) || Number(String(allowed.target).replace(",", ".")) <= 0)) throw new Error("Проверь целевую сумму.");
+    if (allowed.target !== undefined && (!Number.isFinite(Number(String(allowed.target).replace(",", "."))) || Number(String(allowed.target).replace(",", ".")) <= 0)) throw new Error("Проверь целевую сумму.");
     if (allowed.target !== undefined) allowed.target = Number(String(allowed.target).replace(",", "."));
     if (allowed.deadline !== undefined && !isValidFutureDate(allowed.deadline)) throw new Error("Выбери корректную будущую дату.");
     if (!SavoraStore.updateDream(id, allowed)) throw new Error("Мечта не найдена.");
