@@ -123,6 +123,7 @@ test("failed local storage writes roll back in-memory changes", () => {
 test("import normalization removes invalid money records and clamps dream progress", () => {
   const app = createApp();
   app.window.SavoraStore.importData({
+    app: "SAVORA", schemaVersion: 1,
     purchases: [{ name: "Корректно", price: 50 }, { name: "Ошибка", price: "NaN" }],
     savings: [{ name: "Отказ", amount: 20 }, { name: "Ошибка", amount: -1 }],
     dreams: [{ name: "Цель", target: 100, current: 150, history: [{ amount: 10 }, { amount: -5 }] }],
