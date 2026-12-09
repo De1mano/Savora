@@ -168,3 +168,8 @@ body, #app, #app button, #app h1, #app h2, #app p, #app span, #app b, #app stron
 
 /* Mobile GPU budget: keep the glass look without repainting large blurred layers while scrolling */
 @media(max-width:700px){.card,.glass-card,.metric-card,.metrics-card,.empty-state,.bottom-nav,.welcome-panel,.dream-detail-hero,.history-day,.plan-card,.home-snapshot{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.card,.glass-card,.metric-card,.metrics-card,.empty-state,.history-day,.plan-card{background:rgba(255,255,255,.91)}.bottom-nav{background:rgba(255,255,255,.94)}.welcome-panel,.dream-detail-hero,.home-snapshot{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,229,252,.91))}}
+
+/* Keep the score panel compact even when the score is empty */
+.compact-hero{min-height:248px;padding:24px 18px}
+.compact-hero .score-circle{width:132px;height:132px;margin:14px 0 0}
+.compact-hero .hero-note:empty{display:none}
