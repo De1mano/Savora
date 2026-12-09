@@ -107,3 +107,32 @@ test("dreams reject impossible dates on creation and editing", () => {
   const id = app.window.SavoraStore.getData().dreams[0].id;
   assert.throws(() => app.window.SavoraDreams.updateDream(id, { deadline: "not-a-date" }), /корректную будущую дату/);
 });
+
+
+test("failed local storage writes roll back in-memory changes", () => {
+  const app = createApp();
+  const originalSetItem = app.localStorage.setItem;
+  app.localStorage.setItem = (key, value) => {
+    if (key === "savora_data_v1") throw new Error("quota exceeded");
+    originalSetItem(key, value);
+  };
+  assert.throws(() => app.window.SavoraPurchases.addPurchase("Не сохранится", 99), /Не удалось сохранить изменения/);
+  assert.equal(app.window.SavoraStore.getData().purchases.length, 0);
+});
+
+test("import normalization removes invalid money records and clamps dream progress", () => {
+  const app = createApp();
+  app.window.SavoraStore.importData({
+    purchases: [{ name: "Корректно", price: 50 }, { name: "Ошибка", price: "NaN" }],
+    savings: [{ name: "Отказ", amount: 20 }, { name: "Ошибка", amount: -1 }],
+    dreams: [{ name: "Цель", target: 100, current: 150, history: [{ amount: 10 }, { amount: -5 }] }],
+    settings: { plan: "unknown", monthlyGoal: -1 }
+  });
+  const data = app.window.SavoraStore.getData();
+  assert.equal(data.purchases.length, 1);
+  assert.equal(data.savings.length, 1);
+  assert.equal(data.dreams[0].current, 100);
+  assert.equal(data.dreams[0].history.length, 1);
+  assert.equal(data.settings.plan, "free");
+  assert.equal(data.settings.monthlyGoal, 10000);
+});
