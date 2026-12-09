@@ -107,7 +107,7 @@
   }
 
   function dateLabel(value) {
-    return value ? new Date(value+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}) : "Выбери дату достижения";
+    return value ? new Date(value+"T12:00:00").toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit"}).replace(/\//g,".") : "Выбери дату достижения";
   }
   function calendarHTML() {
     const y=calendarMonth.getFullYear(), m=calendarMonth.getMonth(), first=new Date(y,m,1), count=new Date(y,m+1,0).getDate(), offset=(first.getDay()+6)%7;
