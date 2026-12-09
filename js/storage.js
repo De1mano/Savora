@@ -10,8 +10,18 @@
   const makeId = () => (window.crypto && crypto.randomUUID)
     ? crypto.randomUUID() : "sv-" + Date.now() + "-" + Math.random().toString(16).slice(2);
 
-  function normalizeData(data) {
+  function normalizeData(data, strict = false) {
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Файл не похож на резервную копию SAVORA.");
+    if (strict) {
+      if (data.app !== "SAVORA" || data.schemaVersion !== 1) throw new Error("Это не поддерживаемая резервная копия SAVORA.");
+      for (const key of ["purchases", "savings", "dreams"]) {
+        if (!Array.isArray(data[key])) throw new Error("В резервной копии отсутствует раздел «" + key + "».");
+      }
+      if (!data.settings || typeof data.settings !== "object" || Array.isArray(data.settings)) throw new Error("В резервной копии отсутствуют настройки.");
+    }
+    for (const key of ["purchases", "savings", "dreams"]) {
+      if (data[key] !== undefined && !Array.isArray(data[key])) throw new Error("Повреждён раздел данных: " + key + ".");
+    }
     const settings = { ...initialData.settings, ...(data.settings || {}) };
     if (!Number.isFinite(Number(settings.monthlyGoal)) || Number(settings.monthlyGoal) <= 0) settings.monthlyGoal = 10000;
     if (typeof settings.currency !== "string" || !settings.currency.trim()) settings.currency = "₽";
@@ -113,7 +123,7 @@
   function exportData() { return JSON.stringify({ ...structuredCloneSafe(data), exportedAt: new Date().toISOString(), app: "SAVORA", schemaVersion: 1 }, null, 2); }
   function importData(raw) {
     const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-    const imported = normalizeData(parsed);
+    const imported = normalizeData(parsed, true);
     const previous = JSON.stringify(data);
     try {
       if (previous) localStorage.setItem(BACKUP_KEY, previous);
