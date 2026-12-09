@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#8315D1">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta name="description" content="SAVORA — разумные покупки и накопления для твоих мечт.">
   <title>SAVORA — Smart Spending</title>
 
@@ -11,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=14">
-  <link rel="stylesheet" href="css/global.css?v=14">
-  <link rel="stylesheet" href="css/components.css?v=14">
-  <link rel="stylesheet" href="css/pages.css?v=14">
+  <link rel="stylesheet" href="css/tokens.css?v=15">
+  <link rel="stylesheet" href="css/global.css?v=15">
+  <link rel="stylesheet" href="css/components.css?v=15">
+  <link rel="stylesheet" href="css/pages.css?v=15">
 </head>
 <body>
   <div id="app">
@@ -25,11 +26,12 @@
     </div>
   </div>
 
-  <script src="js/storage.js?v=14"></script>
-  <script src="js/navigation.js?v=14"></script>
-  <script src="js/statistics.js?v=14"></script>
-  <script src="js/purchases.js?v=14"></script>
-  <script src="js/dreams.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/storage.js?v=15"></script>
+  <script src="js/navigation.js?v=15"></script>
+  <script src="js/statistics.js?v=15"></script>
+  <script src="js/purchases.js?v=15"></script>
+  <script src="js/dreams.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));</script>
 </body>
 </html>
