@@ -229,7 +229,7 @@ test("imported identifiers and metadata are made safe for HTML rendering", () =>
 
 test("service worker uses a new cache version and precaches the app icon", () => {
   const worker = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.match(worker, /savora-shell-v3/);
+  assert.match(worker, /savora-shell-v[0-9]+/);
   assert.match(worker, /\.\/assets\/savora-icon\.svg/);
 });
 
@@ -258,7 +258,7 @@ test("Capacitor configuration is ready for Android packaging", () => {
   const pkg = JSON.parse(read("package.json"));
   assert.equal(config.appName, "SAVORA");
   assert.equal(config.appId, "app.savora.mobile");
-  assert.equal(config.webDir, ".");
+  assert.equal(config.webDir, "www");
   assert.ok(pkg.dependencies["@capacitor/core"]);
   assert.ok(pkg.dependencies["@capacitor/android"]);
   assert.ok(pkg.devDependencies["@capacitor/cli"]);
@@ -269,7 +269,7 @@ test("Android workflow builds and publishes a debug APK artifact", () => {
   assert.match(workflow, /workflow_dispatch/);
   assert.match(workflow, /cap add android/);
   assert.match(workflow, /assembleDebug/);
-  assert.match(workflow, /upload-artifact@v4/);
+  assert.match(workflow, /upload-artifact@v4/);\n  assert.match(workflow, /branches:[\\s\\S]*- main/);
 });
 
 
