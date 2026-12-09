@@ -26,7 +26,7 @@ function createApp(seed = {}) {
       if (context.window[key]) context[key] = context.window[key];
     }
   }
-  return { window, localStorage, values };
+  return { window: context, localStorage, values };
 }
 
 test("purchase and confirmed refusal are stored and counted separately", () => {
