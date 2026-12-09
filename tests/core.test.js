@@ -328,3 +328,14 @@ test("refunds adjust savings but do not inflate decision count", () => {
   assert.equal(stats.successRate, 0);
   assert.equal(stats.saved, 500);
 });
+
+
+test("manual marketplace names are preserved for analytics", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Заказ Ozon", 1200, "Ozon");
+  app.window.SavoraPurchases.addPurchase("Заказ WB", 800, "Wildberries");
+  const rows = app.window.SavoraStats.getStats().marketplaceBreakdown;
+  assert.equal(rows[0].marketplace, "Ozon");
+  assert.equal(rows[0].net, 1200);
+  assert.equal(rows[1].marketplace, "Wildberries");
+});
