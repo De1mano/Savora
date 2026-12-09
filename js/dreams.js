@@ -22,7 +22,7 @@
     if (!String(name || "").trim() || !Number.isFinite(value) || value <= 0) throw new Error("Проверь название и сумму мечты.");
     if (!isValidFutureDate(deadline)) throw new Error("Выбери корректную будущую дату.");
     SavoraStore.update(data => {
-      if (data.settings.plan !== "plus" && data.dreams.length >= 3) throw new Error("В бесплатной версии можно создать до 3 активных мечт.");
+      if (data.settings.plan !== "plus" && data.dreams.filter(dream => Number(dream.current || 0) < Number(dream.target || 0)).length >= 3) throw new Error("В бесплатной версии можно создать до 3 активных мечт.");
       data.dreams.unshift({ id: "dream-" + Date.now(), name: name.trim(), target: value, current: 0, deadline, category: category || "other", emoji: emoji || "✨", createdAt: new Date().toISOString() });
     });
     return true;
