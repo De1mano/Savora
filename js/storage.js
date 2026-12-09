@@ -37,7 +37,7 @@
     const purchases = (Array.isArray(data.purchases) ? data.purchases : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
       Number.isFinite(Number(item.price)) && Number(item.price) > 0
-    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), price: Number(item.price) }));
+    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), price: Number(item.price), refundHistory: (Array.isArray(item.refundHistory) ? item.refundHistory : []).filter(refund => refund && Number.isFinite(Number(refund.amount)) && Number(refund.amount) > 0 && Number(refund.amount) <= Number(item.price)).map(refund => ({ id: safeId(refund.id), createdAt: safeDate(refund.createdAt), amount: Number(refund.amount), note: typeof refund.note === "string" ? refund.note.slice(0, 120) : "" })) }));
 
     const savings = (Array.isArray(data.savings) ? data.savings : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
@@ -127,6 +127,20 @@
     return true;
   }
   function deleteDream(id) { update(current => { current.dreams = current.dreams.filter(d => d.id !== id); }); }
+  function refundPurchase(id, amount, note = "") {
+    const purchase = data.purchases.find(item => item.id === id);
+    if (!purchase) throw new Error("Покупка не найдена.");
+    const refunded = (purchase.refundHistory || []).reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    const remaining = Math.round((Number(purchase.price) - refunded) * 100) / 100;
+    const value = Number(amount);
+    if (!Number.isFinite(value) || value <= 0 || value > remaining + 0.001) throw new Error("Сумма возврата должна быть больше нуля и не превышать остаток покупки.");
+    update(current => {
+      const item = current.purchases.find(entry => entry.id === id);
+      if (!Array.isArray(item.refundHistory)) item.refundHistory = [];
+      item.refundHistory.push({ id: makeId(), createdAt: new Date().toISOString(), amount: Math.round(value * 100) / 100, note: String(note || "").trim().slice(0, 120) });
+    });
+    return true;
+  }
   function deletePurchase(id) { update(current => { current.purchases = current.purchases.filter(p => p.id !== id); }); }
 
   function getCurrency() { return data.settings.currency || "₽"; }
@@ -147,5 +161,5 @@
     }
   }
 
-  window.SavoraStore = { getData: () => data, update, addPurchase, addSaving, addDream, updateDream, deleteDream, deletePurchase, getCurrency, exportData, importData, getRecoveryStatus: () => recoveryStatus };
+  window.SavoraStore = { getData: () => data, update, addPurchase, addSaving, addDream, updateDream, deleteDream, deletePurchase, refundPurchase, getCurrency, exportData, importData, getRecoveryStatus: () => recoveryStatus };
 })();
