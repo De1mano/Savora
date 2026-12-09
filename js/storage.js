@@ -49,7 +49,7 @@
         entry && typeof entry === "object" && Number.isFinite(Number(entry.amount)) && Number(entry.amount) > 0
       ).map(entry => ({ ...entry, id: safeId(entry.id), createdAt: safeDate(entry.createdAt), amount: Number(entry.amount) }));
       const categories = ["travel", "transport", "technology", "accessories", "home", "recreation", "other"];
-      const deadline = typeof dream.deadline === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(dream.deadline) ? dream.deadline : "";
+      const deadline = typeof dream.deadline === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dream.deadline) ? dream.deadline : "";
       return { ...dream, id: safeId(dream.id), createdAt: safeDate(dream.createdAt), name: dream.name.trim(), target, current, deadline, category: categories.includes(dream.category) ? dream.category : "other", emoji: typeof dream.emoji === "string" && dream.emoji.length <= 16 ? dream.emoji : "✨", history };
     });
 
