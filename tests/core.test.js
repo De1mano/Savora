@@ -22,6 +22,9 @@ function createApp(seed = {}) {
   context.window = context;
   for (const file of ["js/storage.js", "js/purchases.js", "js/dreams.js", "js/statistics.js"]) {
     vm.runInContext(read(file), context, { filename: file });
+    for (const key of ["SavoraStore", "SavoraPurchases", "SavoraDreams", "SavoraStats"]) {
+      if (context.window[key]) context[key] = context.window[key];
+    }
   }
   return { window, localStorage, values };
 }
