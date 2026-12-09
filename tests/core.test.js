@@ -188,3 +188,22 @@ test("statistics totals remain consistent after deleting a purchase", () => {
   assert.equal(stats.total, 1);
   assert.equal(stats.successRate, 100);
 });
+
+
+test("backup import rejects incomplete or foreign files without replacing user data", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Оригинал", 100);
+  assert.throws(() => app.window.SavoraStore.importData({ purchases: [], savings: [], dreams: [] }), /поддерживаемая резервная копия/);
+  assert.throws(() => app.window.SavoraStore.importData({ app: "SAVORA", schemaVersion: 1, purchases: [], savings: [] }), /отсутствует раздел/);
+  assert.equal(app.window.SavoraStore.getData().purchases[0].name, "Оригинал");
+});
+
+test("completed dreams no longer consume an active free-plan slot", () => {
+  const app = createApp();
+  const deadline = new Date(Date.now() + 86400000 * 60).toISOString().slice(0, 10);
+  for (let i = 0; i < 3; i++) app.window.SavoraDreams.addDream("Цель " + i, "travel", 100, deadline, "✈️");
+  const first = app.window.SavoraStore.getData().dreams[0];
+  app.window.SavoraDreams.addMoney(first.id, 100);
+  assert.doesNotThrow(() => app.window.SavoraDreams.addDream("Новая цель", "travel", 100, deadline, "✈️"));
+  assert.equal(app.window.SavoraStore.getData().dreams.length, 4);
+});
