@@ -89,3 +89,21 @@ test("all application modules parse without syntax errors", () => {
     assert.doesNotThrow(() => new vm.Script(read(file), { filename: file }), file);
   }
 });
+
+test("invalid purchases and refusals cannot add NaN, infinity or empty entries", () => {
+  const app = createApp();
+  assert.equal(app.window.SavoraPurchases.addPurchase("Кофе", NaN), false);
+  assert.equal(app.window.SavoraPurchases.addPurchase(" ", 100), false);
+  assert.equal(app.window.SavoraPurchases.refusePurchase("Покупка", Infinity), false);
+  assert.equal(app.window.SavoraStore.getData().purchases.length, 0);
+  assert.equal(app.window.SavoraStore.getData().savings.length, 0);
+});
+
+test("dreams reject impossible dates on creation and editing", () => {
+  const app = createApp();
+  assert.throws(() => app.window.SavoraDreams.addDream("Мечта", "travel", 1000, "2026-02-31", "✈️"), /корректную будущую дату/);
+  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
+  app.window.SavoraDreams.addDream("Мечта", "travel", 1000, deadline, "✈️");
+  const id = app.window.SavoraStore.getData().dreams[0].id;
+  assert.throws(() => app.window.SavoraDreams.updateDream(id, { deadline: "not-a-date" }), /корректную будущую дату/);
+});
