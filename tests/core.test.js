@@ -136,3 +136,17 @@ test("import normalization removes invalid money records and clamps dream progre
   assert.equal(data.settings.plan, "free");
   assert.equal(data.settings.monthlyGoal, 10000);
 });
+
+
+test("PWA manifest is valid and points to an existing app icon", () => {
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert.equal(manifest.name.startsWith("SAVORA"), true);
+  assert.equal(manifest.display, "standalone");
+  assert.ok(fs.existsSync(path.join(root, manifest.icons[0].src)));
+});
+
+test("service worker parses and precaches the local app shell", () => {
+  const source = read("sw.js");
+  assert.doesNotThrow(() => new vm.Script(source, { filename: "sw.js" }));
+  for (const asset of ["./index.html", "./css/global.css", "./js/app.js"]) assert.ok(source.includes(asset));
+});
