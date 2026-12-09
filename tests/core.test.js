@@ -303,8 +303,6 @@ test("legacy purchases normalize with an empty refund history", () => {
   const app = createApp({ savora_data_v1: JSON.stringify({ purchases: [{ name: "Старая покупка", price: 99 }], savings: [], dreams: [], settings: {} }) });
   assert.equal(app.window.SavoraStore.getData().purchases[0].refundHistory.length, 0);
 });
-\n\ntest("marketplace attribution calculates net spend after refunds", () => {\n  const app = createApp();\n  app.window.SavoraPurchases.addPurchase("Заказ Ozon", 3000, "Ozon");\n  app.window.SavoraPurchases.addPurchase("Заказ WB", 5000, "Wildberries");\n  const wb = app.window.SavoraStore.getData().purchases.find(item => item.marketplace === "Wildberries");\n  app.window.SavoraStore.refundPurchase(wb.id, 2000);\n  const rows = app.window.SavoraStats.getStats().marketplaceBreakdown;\n  assert.equal(rows[0].marketplace, "Ozon");\n  assert.equal(rows[0].net, 3000);\n  assert.equal(rows[1].net, 3000);\n  assert.equal(rows[1].refunded, 2000);\n});\n\ntest("valid dream deadlines survive storage normalization", () => {\n  const app = createApp();\n  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);\n  app.window.SavoraDreams.addDream("Проверка даты", "travel", 1000, deadline, "✈️");\n  assert.equal(app.window.SavoraStore.getData().dreams[0].deadline, deadline);\n});\n
-
 test("marketplace spending groups purchases and subtracts refunds", () => {
   const app = createApp();
   app.window.SavoraStore.addPurchase({ name: "Заказ Ozon", price: 1000, marketplace: "Ozon" });
