@@ -7,7 +7,7 @@
     home: { title: "Для дома", emoji: "🏡", items: [{name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Дом мечты",emoji:"🏡"},{name:"Квартира",emoji:"🏢"},{name:"Сад",emoji:"🌳"},{name:"Рабочее место",emoji:"🪑"},{name:"Загородный дом",emoji:"🏡",plus:true},{name:"Дом у озера",emoji:"🏞️",plus:true},{name:"Дизайнерская кухня",emoji:"🍳",plus:true},{name:"Домашний спа",emoji:"🛁",plus:true},{name:"Сад с беседкой",emoji:"🌷",plus:true},{name:"Умный дом",emoji:"🏠",plus:true}] },
     recreation: { title: "Отдых", emoji: "🎮", items: [{name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Хобби",emoji:"🎨"},{name:"Концерт",emoji:"🎤"},{name:"Фитнес",emoji:"🏋️"},{name:"Фотография",emoji:"📸"},{name:"Премиум-игровая зона",emoji:"🎮",plus:true},{name:"Музыкальная сцена",emoji:"🎤",plus:true},{name:"Горнолыжный отдых",emoji:"🎿",plus:true},{name:"Полет на воздушном шаре",emoji:"🎈",plus:true},{name:"Дайвинг",emoji:"🤿",plus:true},{name:"Гоночный симулятор",emoji:"🏁",plus:true}] }
   };
-  function calculateDaily(target, current, deadline) {
+  function isValidFutureDate(value) {\n    if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;\n    const date = new Date(value + "T23:59:59");\n    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date > new Date();\n  }\n  function calculateDaily(target, current, deadline) {
     const remaining = Math.max(0, Number(target) - Number(current));
     const days = Math.max(1, Math.ceil((new Date(deadline + "T23:59:59") - new Date()) / 86400000));
     return Math.ceil(remaining / days);
@@ -15,7 +15,7 @@
   function addDream(name, category, target, deadline, emoji) {
     const value = Number(target);
     if (!String(name || "").trim() || !Number.isFinite(value) || value <= 0) throw new Error("Проверь название и сумму мечты.");
-    if (!deadline || new Date(deadline + "T23:59:59") <= new Date()) throw new Error("Выбери будущую дату.");
+    if (!isValidFutureDate(deadline)) throw new Error("Выбери корректную будущую дату.");
     SavoraStore.update(data => {
       if (data.settings.plan !== "plus" && data.dreams.length >= 3) throw new Error("В бесплатной версии можно создать до 3 активных мечт.");
       data.dreams.unshift({ id: "dream-" + Date.now(), name: name.trim(), target: value, current: 0, deadline, category: category || "other", emoji: emoji || "✨", createdAt: new Date().toISOString() });
@@ -28,7 +28,7 @@
     if (allowed.name !== undefined && !String(allowed.name).trim()) throw new Error("Название не может быть пустым.");
     if (allowed.target !== undefined && (!Number.isFinite(Number(allowed.target)) || Number(allowed.target) <= 0)) throw new Error("Проверь целевую сумму.");
     if (allowed.target !== undefined) allowed.target = Number(allowed.target);
-    if (allowed.deadline !== undefined && (!allowed.deadline || new Date(allowed.deadline + "T23:59:59") <= new Date())) throw new Error("Выбери будущую дату.");
+    if (allowed.deadline !== undefined && !isValidFutureDate(allowed.deadline)) throw new Error("Выбери корректную будущую дату.");
     if (!SavoraStore.updateDream(id, allowed)) throw new Error("Мечта не найдена.");
     return true;
   }
