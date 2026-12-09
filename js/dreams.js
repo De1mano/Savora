@@ -7,7 +7,11 @@
     home: { title: "Для дома", emoji: "🏡", items: [{name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Дом мечты",emoji:"🏡"},{name:"Квартира",emoji:"🏢"},{name:"Сад",emoji:"🌳"},{name:"Рабочее место",emoji:"🪑"},{name:"Загородный дом",emoji:"🏡",plus:true},{name:"Дом у озера",emoji:"🏞️",plus:true},{name:"Дизайнерская кухня",emoji:"🍳",plus:true},{name:"Домашний спа",emoji:"🛁",plus:true},{name:"Сад с беседкой",emoji:"🌷",plus:true},{name:"Умный дом",emoji:"🏠",plus:true}] },
     recreation: { title: "Отдых", emoji: "🎮", items: [{name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Хобби",emoji:"🎨"},{name:"Концерт",emoji:"🎤"},{name:"Фитнес",emoji:"🏋️"},{name:"Фотография",emoji:"📸"},{name:"Премиум-игровая зона",emoji:"🎮",plus:true},{name:"Музыкальная сцена",emoji:"🎤",plus:true},{name:"Горнолыжный отдых",emoji:"🎿",plus:true},{name:"Полет на воздушном шаре",emoji:"🎈",plus:true},{name:"Дайвинг",emoji:"🤿",plus:true},{name:"Гоночный симулятор",emoji:"🏁",plus:true}] }
   };
-  function isValidFutureDate(value) {\n    if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;\n    const date = new Date(value + "T23:59:59");\n    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date > new Date();\n  }\n  function calculateDaily(target, current, deadline) {
+  function isValidFutureDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value + "T23:59:59");
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date > new Date();
+  }\n  function calculateDaily(target, current, deadline) {
     const remaining = Math.max(0, Number(target) - Number(current));
     const days = Math.max(1, Math.ceil((new Date(deadline + "T23:59:59") - new Date()) / 86400000));
     return Math.ceil(remaining / days);
