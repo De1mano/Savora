@@ -30,14 +30,14 @@
     const safeId = value => typeof value === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(value) ? value : makeId();
     const safeDate = value => typeof value === "string" && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : new Date().toISOString();
     const safeDeadline = value => {
-      if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return "";
+      if (typeof value !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) return "";
       const date = new Date(value + "T12:00:00Z");
       return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : "";
     };
     const purchases = (Array.isArray(data.purchases) ? data.purchases : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
       Number.isFinite(Number(item.price)) && Number(item.price) > 0
-    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), price: Number(item.price), refundHistory: (Array.isArray(item.refundHistory) ? item.refundHistory : []).filter(refund => refund && Number.isFinite(Number(refund.amount)) && Number(refund.amount) > 0 && Number(refund.amount) <= Number(item.price)).map(refund => ({ id: safeId(refund.id), createdAt: safeDate(refund.createdAt), amount: Number(refund.amount), note: typeof refund.note === "string" ? refund.note.slice(0, 120) : "" })) }));
+    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), price: Number(item.price), marketplace: typeof item.marketplace === "string" && item.marketplace.length <= 40 ? item.marketplace : "", refundHistory: (Array.isArray(item.refundHistory) ? item.refundHistory : []).filter(refund => refund && Number.isFinite(Number(refund.amount)) && Number(refund.amount) > 0 && Number(refund.amount) <= Number(item.price)).map(refund => ({ id: safeId(refund.id), createdAt: safeDate(refund.createdAt), amount: Number(refund.amount), note: typeof refund.note === "string" ? refund.note.slice(0, 120) : "" })) }));
 
     const savings = (Array.isArray(data.savings) ? data.savings : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
