@@ -145,3 +145,7 @@ body, #app, #app button, #app h1, #app h2, #app p, #app span, #app b, #app stron
 .dream-option.selected {border:2px solid #9235cc;background:linear-gradient(145deg,#fff,rgba(240,222,251,.95));box-shadow:0 0 0 4px rgba(146,53,204,.11),0 9px 22px rgba(103,39,145,.12)}
 .dream-option.locked-option {opacity:.76}
 .dream-option small {font-size:9px}
+
+/* Larger illustrations inside the avatar carousel */
+.dream-option .category-emoji {width:72px;height:72px;margin:0 auto 3px;border-radius:21px;font-size:43px;display:grid;place-items:center}
+.dream-option {min-height:138px;flex-basis:116px;gap:6px}
