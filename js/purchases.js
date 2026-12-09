@@ -4,12 +4,12 @@
     return typeof name === "string" && !!name.trim() && Number.isFinite(value) && value > 0;
   }
 
-  function addPurchase(name, price) {
+  function addPurchase(name, price, marketplace = "") {
     if (!isValidEntry(name, price)) {
       alert("Укажи название товара и корректную цену.");
       return false;
     }
-    SavoraStore.addPurchase({ name: name.trim(), price: Number(price) });
+    SavoraStore.addPurchase({ name: name.trim(), price: Number(price), marketplace: typeof marketplace === "string" ? marketplace.slice(0, 40) : "" });
     return true;
   }
 
