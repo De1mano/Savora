@@ -2,7 +2,7 @@
   let currentPage = "home";
 
   const pages = [
-    { id: "home", label: "Обзор", icon: "⌂" },
+    { id: "home", label: "Главная", icon: "⌂" },
     { id: "purchases", label: "Покупки", icon: "🛍" },
     { id: "dreams", label: "Мечты", icon: "♡" },
     { id: "statistics", label: "Статистика", icon: "◉" }
