@@ -156,12 +156,12 @@
   function bindEvents() {
     const dateButton=document.getElementById("open-calendar"); if(dateButton){const hidden=document.getElementById("dream-deadline");if(hidden&&hidden.value)selectedDeadline=hidden.value;dateButton.addEventListener("click",openCalendar);}
     app.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>SavoraNavigation.setPage(b.dataset.page)));
-    app.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
+    app.querySelectorAll(".category-option[data-category]").forEach(b=>b.addEventListener("click",()=>{
       const key=b.dataset.category, form=b.closest("form");
       if(form && form.dataset.editId) { form.dataset.category=key; }
       else selectedCategory=key;
       selectedEmoji=(SavoraDreams.getCatalog()[key].items[0]||{}).emoji||"✨";
-      app.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("selected",x.dataset.category===key));
+      app.querySelectorAll(".category-option[data-category]").forEach(x=>x.classList.toggle("selected",x.dataset.category===key));
       const carousel=document.getElementById("dream-carousel");
       if(carousel) carousel.innerHTML=SavoraDreams.getCatalog()[key].items.map(item=>'<button type="button" class="dream-option '+(selectedEmoji===item.emoji?'selected':'')+(item.plus?' locked-option':'')+'" data-emoji="'+esc(item.emoji)+'" '+(item.plus?'data-plus-image="true"':'')+'><span class="category-emoji">'+item.emoji+'</span><span>'+esc(item.name)+'</span>'+(item.plus?'<small>✦ PLUS · 🔒</small>':'')+'</button>').join("");
       bindDreamImageButtons();
