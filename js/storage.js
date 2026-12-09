@@ -28,7 +28,12 @@
     if (!["free", "plus"].includes(settings.plan)) settings.plan = "free";
 
     const safeId = value => typeof value === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(value) ? value : makeId();
-    const safeDate = value => typeof value === "string" && Number.isFinite(Date.parse(value)) ? value : new Date().toISOString();
+    const safeDate = value => typeof value === "string" && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : new Date().toISOString();
+    const safeDeadline = value => {
+      if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return "";
+      const date = new Date(value + "T12:00:00Z");
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : "";
+    };
     const purchases = (Array.isArray(data.purchases) ? data.purchases : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
       Number.isFinite(Number(item.price)) && Number(item.price) > 0
@@ -70,10 +75,11 @@
           localStorage.setItem(KEY, JSON.stringify(restored));
           return restored;
         }
-        localStorage.setItem(RECOVERY_KEY, raw);
       } catch (backupError) {
-        console.error("SAVORA recovery error:", backupError);
+        console.error("SAVORA backup recovery error:", backupError);
       }
+      try { localStorage.setItem(RECOVERY_KEY, raw); }
+      catch (copyError) { console.error("SAVORA recovery copy error:", copyError); }
       return structuredCloneSafe(initialData);
     }
   }
