@@ -359,3 +359,19 @@ test("purchase form switches marketplace selection and saves the chosen category
   assert.match(source, /SavoraPurchases\.addPurchase\(f\.get\("name"\),Number\(f\.get\("price"\),marketplace,category\)/);
   assert.match(source, /if\(category==="marketplace"&&!marketplace\)/);
 });
+
+
+test("purchase, savings and dream amounts accept comma decimals", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Покупка", "5555,55");
+  app.window.SavoraPurchases.refusePurchase("Отказ", "125,75");
+  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
+  app.window.SavoraDreams.addDream("Цель", "travel", "1000,50", deadline, "✈️");
+  const dream = app.window.SavoraStore.getData().dreams[0];
+  app.window.SavoraDreams.addMoney(dream.id, "12,35");
+  const data = app.window.SavoraStore.getData();
+  assert.equal(data.purchases[0].price, 5555.55);
+  assert.equal(data.savings[0].amount, 125.75);
+  assert.equal(data.dreams[0].target, 1000.5);
+  assert.equal(data.dreams[0].current, 12.35);
+});
