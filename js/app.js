@@ -170,6 +170,7 @@
       bindDreamImageButtons();
     }));
     bindDreamImageButtons();
+    const goalEdit=document.getElementById("edit-monthly-goal"),goalForm=document.getElementById("monthly-goal-form"); if(goalEdit&&goalForm)goalEdit.onclick=()=>{goalForm.hidden=!goalForm.hidden; if(!goalForm.hidden)document.getElementById("monthly-goal-input").focus();}; if(goalForm)goalForm.onsubmit=e=>{e.preventDefault();const amount=Number(new FormData(goalForm).get("goal"));if(!Number.isFinite(amount)||amount<=0){showNotice("Некорректная сумма","Укажи цель больше нуля.");return;}SavoraStore.update(data=>{data.settings.monthlyGoal=amount;});render();};
     app.querySelectorAll("[data-open-dream]").forEach(b=>b.addEventListener("click",()=>{openedDreamId=b.dataset.openDream;SavoraNavigation.setPage("dreamDetail");const d=SavoraStore.getData().dreams.find(x=>x.id===openedDreamId);if(d&&Number(d.current)>=Number(d.target)&&Number(d.target)>0)setTimeout(showDreamConfetti,80);}));
     app.querySelectorAll("[data-edit-dream]").forEach(b=>b.addEventListener("click",()=>{editingDreamId=b.dataset.editDream;const d=SavoraStore.getData().dreams.find(x=>x.id===editingDreamId);if(d){selectedCategory=d.category;selectedEmoji=d.emoji;selectedDeadline=d.deadline;}SavoraNavigation.setPage("dreams");}));
     const cancelEdit=document.getElementById("cancel-edit");if(cancelEdit)cancelEdit.onclick=()=>{editingDreamId=null;render();};
