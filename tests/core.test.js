@@ -304,3 +304,27 @@ test("legacy purchases normalize with an empty refund history", () => {
   assert.equal(app.window.SavoraStore.getData().purchases[0].refundHistory.length, 0);
 });
 \n\ntest("marketplace attribution calculates net spend after refunds", () => {\n  const app = createApp();\n  app.window.SavoraPurchases.addPurchase("Заказ Ozon", 3000, "Ozon");\n  app.window.SavoraPurchases.addPurchase("Заказ WB", 5000, "Wildberries");\n  const wb = app.window.SavoraStore.getData().purchases.find(item => item.marketplace === "Wildberries");\n  app.window.SavoraStore.refundPurchase(wb.id, 2000);\n  const rows = app.window.SavoraStats.getStats().marketplaceBreakdown;\n  assert.equal(rows[0].marketplace, "Ozon");\n  assert.equal(rows[0].net, 3000);\n  assert.equal(rows[1].net, 3000);\n  assert.equal(rows[1].refunded, 2000);\n});\n\ntest("valid dream deadlines survive storage normalization", () => {\n  const app = createApp();\n  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);\n  app.window.SavoraDreams.addDream("Проверка даты", "travel", 1000, deadline, "✈️");\n  assert.equal(app.window.SavoraStore.getData().dreams[0].deadline, deadline);\n});\n
+
+test("marketplace spending groups purchases and subtracts refunds", () => {
+  const app = createApp();
+  app.window.SavoraStore.addPurchase({ name: "Заказ Ozon", price: 1000, marketplace: "Ozon" });
+  app.window.SavoraStore.addPurchase({ name: "Заказ WB", price: 700, marketplace: "Wildberries" });
+  const ozon = app.window.SavoraStore.getData().purchases.find(item => item.marketplace === "Ozon");
+  app.window.SavoraStore.refundPurchase(ozon.id, 250);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.marketplaceBreakdown[0].marketplace, "Wildberries");
+  assert.equal(stats.marketplaceBreakdown.find(item => item.marketplace === "Ozon").net, 750);
+  assert.equal(stats.spent, 1450);
+  assert.equal(stats.refunded, 250);
+});
+
+test("refunds adjust savings but do not inflate decision count", () => {
+  const app = createApp();
+  app.window.SavoraStore.addPurchase({ name: "Покупка", price: 1000, marketplace: "Ozon" });
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.refundPurchase(id, 500);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.total, 1);
+  assert.equal(stats.successRate, 0);
+  assert.equal(stats.saved, 500);
+});
