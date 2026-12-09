@@ -225,3 +225,21 @@ test("imported identifiers and metadata are made safe for HTML rendering", () =>
   assert.equal(data.dreams[0].category, "other");
   assert.equal(data.dreams[0].deadline, "");
 });
+
+
+test("service worker uses a new cache version and precaches the app icon", () => {
+  const worker = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  assert.match(worker, /savora-shell-v2/);
+  assert.match(worker, /\.\/assets\/savora-icon\.svg/);
+});
+
+test("invalid calendar dates in imported dreams are cleared", () => {
+  const app = createApp();
+  app.window.SavoraStore.importData({
+    app: "SAVORA", schemaVersion: 1,
+    purchases: [], savings: [],
+    dreams: [{ name: "Цель", target: 100, current: 0, deadline: "2026-99-99", history: [] }],
+    settings: {}
+  });
+  assert.equal(app.window.SavoraStore.getData().dreams[0].deadline, "");
+});
