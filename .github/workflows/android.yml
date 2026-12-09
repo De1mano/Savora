@@ -3,8 +3,21 @@ name: SAVORA Android build
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - "android-v*"
+    paths:
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "css/**"
+      - "js/**"
+      - "assets/**"
+      - "package.json"
+      - "capacitor.config.json"
+      - "scripts/**"
+      - ".github/workflows/android.yml"
 
 permissions:
   contents: read
