@@ -40,7 +40,7 @@
     };
   }
   function formatMoney(value) {
-    return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(value) + " ₽";
+    return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(value) + " ₽";
   }
   window.SavoraStats = { getStats, formatMoney };
 })();
