@@ -150,3 +150,41 @@ test("service worker parses and precaches the local app shell", () => {
   assert.doesNotThrow(() => new vm.Script(source, { filename: "sw.js" }));
   for (const asset of ["./index.html", "./css/global.css", "./js/app.js"]) assert.ok(source.includes(asset));
 });
+
+
+test("editing a dream preserves its saved progress and deposit history", () => {
+  const app = createApp();
+  const deadline = new Date(Date.now() + 86400000 * 60).toISOString().slice(0, 10);
+  app.window.SavoraDreams.addDream("Поездка", "travel", 1000, deadline, "✈️");
+  const id = app.window.SavoraStore.getData().dreams[0].id;
+  app.window.SavoraDreams.addMoney(id, 250);
+  app.window.SavoraDreams.updateDream(id, { name: "Большая поездка", target: 2000 });
+  const dream = app.window.SavoraStore.getData().dreams[0];
+  assert.equal(dream.name, "Большая поездка");
+  assert.equal(dream.target, 2000);
+  assert.equal(dream.current, 250);
+  assert.equal(dream.history.length, 1);
+});
+
+test("PLUS plan removes the free dream limit without changing existing dreams", () => {
+  const app = createApp();
+  const deadline = new Date(Date.now() + 86400000 * 60).toISOString().slice(0, 10);
+  app.window.SavoraStore.update(data => { data.settings.plan = "plus"; });
+  for (let i = 0; i < 5; i++) {
+    app.window.SavoraDreams.addDream("Цель " + i, "travel", 1000, deadline, "✈️");
+  }
+  assert.equal(app.window.SavoraStore.getData().dreams.length, 5);
+});
+
+test("statistics totals remain consistent after deleting a purchase", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Книга", 500);
+  app.window.SavoraPurchases.refusePurchase("Кофе", 150);
+  const purchaseId = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.deletePurchase(purchaseId);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.spent, 0);
+  assert.equal(stats.saved, 150);
+  assert.equal(stats.total, 1);
+  assert.equal(stats.successRate, 100);
+});
