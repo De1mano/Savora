@@ -1,8 +1,9 @@
-const CACHE_NAME = "savora-shell-v1";
+const CACHE_NAME = "savora-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./assets/savora-icon.svg",
   "./css/tokens.css",
   "./css/global.css",
   "./css/components.css",
