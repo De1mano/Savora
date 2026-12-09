@@ -1,0 +1,90 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+
+function createApp(seed = {}) {
+  const values = new Map();
+  for (const [key, value] of Object.entries(seed)) values.set(key, value);
+  const localStorage = {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); }
+  };
+  const window = { crypto: null };
+  const context = vm.createContext({
+    window, localStorage, console, Date, Math, JSON, Intl,
+    alert() {},
+    setTimeout,
+    clearTimeout
+  });
+  for (const file of ["js/storage.js", "js/purchases.js", "js/dreams.js", "js/statistics.js"]) {
+    vm.runInContext(read(file), context, { filename: file });
+  }
+  return { window, localStorage, values };
+}
+
+test("purchase and confirmed refusal are stored and counted separately", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Кофе", 250);
+  app.window.SavoraPurchases.refusePurchase("Импульсная покупка", 500);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.spent, 250);
+  assert.equal(stats.saved, 500);
+  assert.equal(stats.total, 2);
+  assert.equal(stats.successRate, 50);
+});
+
+test("dream deposits increase progress and cannot exceed the target", () => {
+  const app = createApp();
+  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
+  app.window.SavoraDreams.addDream("Путешествие", "travel", 10000, deadline, "✈️");
+  const dream = app.window.SavoraStore.getData().dreams[0];
+  app.window.SavoraDreams.addMoney(dream.id, 2500);
+  assert.equal(app.window.SavoraStore.getData().dreams[0].current, 2500);
+  app.window.SavoraDreams.addMoney(dream.id, 20000);
+  assert.equal(app.window.SavoraStore.getData().dreams[0].current, 10000);
+  assert.equal(app.window.SavoraStore.getData().dreams[0].history.length, 2);
+});
+
+test("free plan allows three dreams and blocks the fourth", () => {
+  const app = createApp();
+  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
+  for (let i = 0; i < 3; i++) app.window.SavoraDreams.addDream("Мечта " + i, "travel", 1000, deadline, "✈️");
+  assert.throws(() => app.window.SavoraDreams.addDream("Четвёртая", "travel", 1000, deadline, "✈️"), /до 3 активных мечт/);
+});
+
+test("backup export and restore preserve all user data", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Покупка", 123);
+  const backup = app.window.SavoraStore.exportData();
+  app.window.SavoraPurchases.refusePurchase("Отказ", 456);
+  app.window.SavoraStore.importData(backup);
+  assert.equal(app.window.SavoraStore.getData().purchases.length, 1);
+  assert.equal(app.window.SavoraStore.getData().savings.length, 0);
+  assert.ok(app.values.has("savora_data_backup_v1"));
+});
+
+test("damaged main data recovers from the last valid backup", () => {
+  const valid = JSON.stringify({ purchases: [{ name: "Сохранено", price: 77 }], savings: [], dreams: [], settings: { monthlyGoal: 10000 } });
+  const app = createApp({ savora_data_v1: "{broken-json", savora_data_backup_v1: valid });
+  assert.equal(app.window.SavoraStore.getData().purchases[0].name, "Сохранено");
+  assert.equal(app.window.SavoraStore.getRecoveryStatus(), "recovered");
+});
+
+test("invalid imports are rejected without changing current data", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Оригинал", 100);
+  assert.throws(() => app.window.SavoraStore.importData("{not-json"));
+  assert.equal(app.window.SavoraStore.getData().purchases[0].name, "Оригинал");
+});
+
+test("all application modules parse without syntax errors", () => {
+  for (const file of ["js/storage.js", "js/purchases.js", "js/dreams.js", "js/statistics.js", "js/navigation.js", "js/app.js"]) {
+    assert.doesNotThrow(() => new vm.Script(read(file), { filename: file }), file);
+  }
+});
