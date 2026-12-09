@@ -339,3 +339,16 @@ test("manual marketplace names are preserved for analytics", () => {
   assert.equal(rows[0].net, 1200);
   assert.equal(rows[1].marketplace, "Wildberries");
 });
+
+
+test("manual purchase categories and popular marketplace selections are stored", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Продукты", 1200, "", "food");
+  app.window.SavoraPurchases.addPurchase("Покупка в Ozon", 2500, "Ozon", "marketplace");
+  app.window.SavoraPurchases.addPurchase("Кофе", 250, "", "ordinary");
+  const rows = app.window.SavoraStore.getData().purchases;
+  assert.equal(rows[0].category, "ordinary");
+  assert.equal(rows[1].category, "marketplace");
+  assert.equal(rows[1].marketplace, "Ozon");
+  assert.equal(rows[2].category, "food");
+});
