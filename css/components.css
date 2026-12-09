@@ -149,3 +149,10 @@ body, #app, #app button, #app h1, #app h2, #app p, #app span, #app b, #app stron
 /* Larger illustrations inside the avatar carousel */
 .dream-option .category-emoji {width:72px;height:72px;margin:0 auto 3px;border-radius:21px;font-size:43px;display:grid;place-items:center}
 .dream-option {min-height:138px;flex-basis:116px;gap:6px}
+
+
+/* Local-first data backup controls */
+.data-backup-card {margin-top:22px}
+.backup-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.backup-actions .btn {min-height:48px;padding:10px 12px;font-size:13px}
+@media(max-width:380px){.backup-actions{grid-template-columns:1fr}}
