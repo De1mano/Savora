@@ -76,8 +76,13 @@ select:focus-visible {
 
 .page {
   padding-top: 25px;
-  animation: appear .25s ease;
+  animation: appear .18s ease-out;
 }
+html{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+body{overscroll-behavior-y:contain}
+button,.card,.dream-option,.nav-item{-webkit-tap-highlight-color:transparent}
+.dream-carousel,.history-scroll,.page{scrollbar-width:none}
+.dream-carousel::-webkit-scrollbar,.history-scroll::-webkit-scrollbar{display:none}
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(7px); }
