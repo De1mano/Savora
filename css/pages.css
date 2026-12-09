@@ -89,3 +89,5 @@
 .dream-confetti i {position:absolute;top:-24px;width:8px;height:15px;border-radius:2px;opacity:0;animation:dreamFall var(--fall) var(--delay) ease-in forwards}
 @keyframes dreamFall {0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate3d(24px,110vh,0) rotate(var(--spin));opacity:.85}}
 @media(prefers-reduced-motion:reduce){.dream-confetti i{animation-duration:.01ms!important}.dream-detail-art{transition:none}}
+
+.metrics-card .metric-value{font-size:20px}.stat-detail .section-heading .text-button{font-size:11px;padding:5px 0}.metrics-card{gap:18px 12px;padding:20px 17px}
