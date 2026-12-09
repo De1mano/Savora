@@ -27,15 +27,17 @@
     if (typeof settings.currency !== "string" || !settings.currency.trim()) settings.currency = "₽";
     if (!["free", "plus"].includes(settings.plan)) settings.plan = "free";
 
+    const safeId = value => typeof value === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(value) ? value : makeId();
+    const safeDate = value => typeof value === "string" && Number.isFinite(Date.parse(value)) ? value : new Date().toISOString();
     const purchases = (Array.isArray(data.purchases) ? data.purchases : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
       Number.isFinite(Number(item.price)) && Number(item.price) > 0
-    ).map(item => ({ ...item, price: Number(item.price) }));
+    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), price: Number(item.price) }));
 
     const savings = (Array.isArray(data.savings) ? data.savings : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
       Number.isFinite(Number(item.amount)) && Number(item.amount) > 0
-    ).map(item => ({ ...item, amount: Number(item.amount) }));
+    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), amount: Number(item.amount) }));
 
     const dreams = (Array.isArray(data.dreams) ? data.dreams : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
@@ -45,8 +47,10 @@
       const current = Math.min(target, Math.max(0, Number(dream.current ?? dream.saved ?? 0) || 0));
       const history = (Array.isArray(dream.history) ? dream.history : []).filter(entry =>
         entry && typeof entry === "object" && Number.isFinite(Number(entry.amount)) && Number(entry.amount) > 0
-      ).map(entry => ({ ...entry, amount: Number(entry.amount) }));
-      return { ...dream, target, current, category: dream.category || "other", emoji: dream.emoji || "✨", history };
+      ).map(entry => ({ ...entry, id: safeId(entry.id), createdAt: safeDate(entry.createdAt), amount: Number(entry.amount) }));
+      const categories = ["travel", "transport", "technology", "accessories", "home", "recreation", "other"];
+      const deadline = typeof dream.deadline === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(dream.deadline) ? dream.deadline : "";
+      return { ...dream, id: safeId(dream.id), createdAt: safeDate(dream.createdAt), name: dream.name.trim(), target, current, deadline, category: categories.includes(dream.category) ? dream.category : "other", emoji: typeof dream.emoji === "string" && dream.emoji.length <= 16 ? dream.emoji : "✨", history };
     });
 
     return { ...initialData, ...data, settings, purchases, savings, dreams };
