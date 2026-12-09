@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "SAVORA — разумные покупки и накопления",
+  "short_name": "SAVORA",
+  "description": "Разумные покупки и накопления для твоих мечт.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f4fc",
+  "theme_color": "#8315D1",
+  "icons": [
+    {
+      "src": "assets/savora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
