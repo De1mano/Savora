@@ -11,7 +11,8 @@
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     const date = new Date(value + "T23:59:59");
     return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date > new Date();
-  }\n  function calculateDaily(target, current, deadline) {
+  }
+  function calculateDaily(target, current, deadline) {
     const remaining = Math.max(0, Number(target) - Number(current));
     const days = Math.max(1, Math.ceil((new Date(deadline + "T23:59:59") - new Date()) / 86400000));
     return Math.ceil(remaining / days);
