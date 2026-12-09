@@ -46,7 +46,7 @@
 
 ## 5. Android
 
-Веб-ресурсы собираются в отдельную папку `www/` командой `npm run build:web`; Capacitor использует только этот чистый bundle, а не корень репозитория. CI проверяет создание bundle перед тестами. Проект подготовлен к упаковке через Capacitor. Workflow `.github/workflows/android.yml` собирает debug APK вручную через GitHub Actions (Actions → SAVORA Android build → Run workflow) и сохраняет APK как артефакт на 14 дней.
+Веб-ресурсы собираются в отдельную папку `www/` командой `npm run build:web`; Capacitor использует только этот чистый bundle, а не корень репозитория. CI проверяет создание bundle перед тестами. Проект подготовлен к упаковке через Capacitor. Workflow `.github/workflows/android.yml` автоматически собирает debug APK при изменениях приложения в ветке main, а также запускается вручную. Готовый APK сохраняется в GitHub Actions как артефакт `savora-android-debug` на 14 дней.
 
 Это тестовая сборка, не подписанный релиз для Google Play или RuStore. Для публикации отдельно потребуются:
 - финальные package ID и название издателя;
