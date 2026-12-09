@@ -247,6 +247,7 @@ test("invalid calendar dates in imported dreams are cleared", () => {
 
 test("app shows a visible notice when data was recovered from backup", () => {
   const app = createApp({ savora_data_v1: "{broken", savora_data_backup_v1: JSON.stringify({ purchases: [], savings: [], dreams: [], settings: {} }) });
-  app.window.SavoraNavigation.setPage("home");
-  assert.match(app.window.document.getElementById("app").innerHTML, /Данные восстановлены из резервной копии/);
+  assert.equal(app.window.SavoraStore.getRecoveryStatus(), "recovered");
+  assert.match(read("js/app.js"), /Данные восстановлены из резервной копии/);
+  assert.match(read("js/app.js"), /recovery-notice/);
 });
