@@ -12,9 +12,9 @@
   "background_color": "#8315D1",
   "icons": [
     {
-      "src": "assets/savora-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/savora-icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
