@@ -435,3 +435,52 @@ test("refund alone cannot unlock savings achievements or earn SAVORA POINTS", ()
   assert.equal(stats.achievements.find(item => item.id === "first-refusal").unlocked, false);
   assert.equal(stats.achievements.find(item => item.id === "saved-1000").unlocked, false);
 });
+
+
+test("dream catalog uses the requested names and removes outdated labels", () => {
+  const app = createApp();
+  const catalog = app.window.SavoraDreams.getCatalog();
+  const names = key => catalog[key].items.map(item => item.name);
+  assert.ok(names("travel").includes("Путешествия"));
+  assert.ok(!names("travel").some(name => /вилла|Ford Bronco/i.test(name)));
+  assert.ok(names("transport").includes("Электромобиль"));
+  assert.ok(names("transport").includes("Кроссовер"));
+  assert.ok(!names("transport").some(name => /Tesla|Ford Bronco/i.test(name)));
+  assert.ok(names("technology").includes("Консоль"));
+  assert.ok(names("technology").includes("VR-шлем"));
+  assert.ok(names("accessories").includes("Сумка"));
+  assert.ok(names("accessories").includes("Кольцо"));
+  assert.ok(names("accessories").includes("Украшение"));
+  assert.ok(!names("home").includes("Геймерское кресло «СТУЛ»"));
+  assert.ok(names("home").includes("Стул"));
+  assert.ok(names("recreation").includes("Барабаны"));
+});
+
+test("statistics banner no longer renders the extra rank caption", () => {
+  const source = read("js/app.js");
+  assert.doesNotMatch(source, /hero-note/);
+});
+
+test("page navigation resets the viewport to the top", () => {
+  const source = read("js/app.js");
+  assert.match(source, /window\.scrollTo\(\{top:0,left:0,behavior:"instant"\}\)/);
+  assert.match(source, /document\.documentElement\.scrollTop=0/);
+});
+
+test("purchase and refusal forms offer varied, distinct example placeholders", () => {
+  const source = read("js/app.js");
+  assert.match(source, /например, салфетки/);
+  assert.match(source, /например, блокнот/);
+  assert.match(source, /например, ненужная подписка/);
+  assert.match(source, /например, доставка еды/);
+  assert.match(source, /randomPlaceholder/);
+});
+
+test("marketplace chooser uses the current SAVORA glass layout and accessible labels", () => {
+  const source = read("js/app.js");
+  const styles = read("css/components.css");
+  assert.match(source, /marketplace-modal-heading/);
+  assert.match(source, /data-marketplace=/);
+  assert.match(styles, /marketplace-modal-heading/);
+  assert.match(styles, /marketplace-choice-icon/);
+});
