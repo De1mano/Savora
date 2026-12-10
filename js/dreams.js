@@ -2,22 +2,22 @@
   const catalog = {
     travel: { title: "Путешествия", emoji: "✈️", items: [
       {name:"Самолёт",emoji:"✈️"},{name:"Море",emoji:"🏝️"},{name:"Горы",emoji:"🏔️"},{name:"Лес",emoji:"🌲"},
-      {name:"Музей",emoji:"🏛️",plus:true},{name:"Озеро",emoji:"🏞️",plus:true},{name:"Автопутешествие",emoji:"🚙",plus:true},{name:"Кемпинг",emoji:"⛺",plus:true},{name:"Ford Bronco с багажом на закате",emoji:"🚙",plus:true},{name:"Вилла у океана",emoji:"🌅",plus:true},{name:"Круиз",emoji:"🛳️",plus:true},{name:"Северное сияние",emoji:"🌌",plus:true}
+      {name:"Музей",emoji:"🏛️",plus:true},{name:"Озеро",emoji:"🏞️",plus:true},{name:"Автопутешествие",emoji:"🚙",plus:true},{name:"Кемпинг",emoji:"⛺",plus:true},{name:"Ford Bronco с багажом на закате",emoji:"🚙",plus:true},{name:"Круиз",emoji:"🛳️",plus:true},{name:"Северное сияние",emoji:"🌌",plus:true}
     ] },
     transport: { title: "Транспорт", emoji: "🚗", items: [
       {name:"Автомобиль",emoji:"🚗"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"},{name:"Электросамокат",emoji:"🛴",plus:true},
-      {name:"Tesla",emoji:"⚡",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Ford Bronco",emoji:"🚙",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
+      {name:"Tesla",emoji:"🚘",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Ford Bronco",emoji:"🚙",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
     ] },
     technology: { title: "Технологии", emoji: "💻", items: [
       {name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Смарт-часы",emoji:"⌚"},{name:"Планшет",emoji:"📲"},
-      {name:"Наушники в красном кейсе",emoji:"🎧",plus:true},{name:"Игровой ПК с подсветкой",emoji:"🖥️",plus:true},{name:"Телевизор",emoji:"📺",plus:true},{name:"Видеокарта",emoji:"🎛️",plus:true},{name:"PlayStation",emoji:"🎮",plus:true},{name:"Современный кинотеатр",emoji:"🎞️",plus:true},{name:"VR-шлем",emoji:"🥽",plus:true}
+      {name:"Наушники в красном кейсе",emoji:"🎧",plus:true},{name:"Игровой ПК с подсветкой",emoji:"🖥️",plus:true},{name:"Телевизор",emoji:"📺",plus:true},{name:"Видеокарта",emoji:"🖥️",plus:true},{name:"PlayStation",emoji:"🎮",plus:true},{name:"Современный кинотеатр",emoji:"🎞️",plus:true},{name:"VR-шлем",emoji:"🎧",plus:true}
     ] },
     accessories: { title: "Аксессуары", emoji: "👜", items: [
-      {name:"Рюкзак",emoji:"🎒"},{name:"Очки",emoji:"🕶️"},{name:"Чемодан",emoji:"🧳"},{name:"Спортивный костюм",emoji:"🥋"},
-      {name:"Пальто",emoji:"🧥",plus:true},{name:"Сумка SAVORA",emoji:"👜",plus:true},{name:"Украшение",emoji:"💍",plus:true},{name:"Кольцо",emoji:"💎",plus:true}
+      {name:"Рюкзак",emoji:"🎒"},{name:"Очки",emoji:"🕶️"},{name:"Чемодан",emoji:"🧳"},{name:"Спортивный костюм",emoji:"👕"},
+      {name:"Пальто",emoji:"🧥",plus:true},{name:"Сумка SAVORA",emoji:"👜",plus:true},{name:"Кошелёк",emoji:"👛",plus:true},{name:"Портфель",emoji:"💼",plus:true}
     ] },
     home: { title: "Для дома", emoji: "🏡", items: [
-      {name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Красивый рабочий стол",emoji:"🪑",plus:true},{name:"Геймерское кресло",emoji:"🪑",plus:true},{name:"Дом мечты",emoji:"🏡",plus:true},{name:"Сад",emoji:"🌳",plus:true}
+      {name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Красивый рабочий стол",emoji:"🪵",plus:true},{name:"Геймерское кресло «СТУЛ»",emoji:"🪑",plus:true},{name:"Дом мечты",emoji:"🏡",plus:true},{name:"Сад",emoji:"🌳",plus:true}
     ] },
     recreation: { title: "Хобби", emoji: "🎨", items: [
       {name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Концерт",emoji:"🎤",plus:true},
