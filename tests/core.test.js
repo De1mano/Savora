@@ -375,3 +375,27 @@ test("purchase, savings and dream amounts accept comma decimals", () => {
   assert.equal(data.dreams[0].target, 1000.5);
   assert.equal(data.dreams[0].current, 12.35);
 });
+
+
+test("expanded purchase categories are stored and included in PLUS analytics", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Такси", 350, "", "transport");
+  app.window.SavoraPurchases.addPurchase("Музыка", 199, "", "subscriptions");
+  app.window.SavoraPurchases.addPurchase("Продукты", 850, "", "food");
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.categoryBreakdown.length, 3);
+  assert.equal(stats.categoryBreakdown.find(row => row.category === "transport").net, 350);
+  assert.equal(stats.categoryBreakdown.find(row => row.category === "subscriptions").label, "Подписки");
+});
+
+test("SAVORA points reward confirmed refusals and refunds without counting purchases as points", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Книга", 500);
+  app.window.SavoraPurchases.refusePurchase("Импульсная покупка", 200);
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.refundPurchase(id, 100);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.score, 15);
+  assert.equal(stats.pointsFromRefusals, 10);
+  assert.equal(stats.pointsFromRefunds, 5);
+});
