@@ -2,26 +2,26 @@
   const catalog = {
     travel: { title: "Путешествия", emoji: "✈️", items: [
       {name:"Самолёт",emoji:"✈️"},{name:"Море",emoji:"🏝️"},{name:"Горы",emoji:"🏔️"},{name:"Лес",emoji:"🌲"},
-      {name:"Музей",emoji:"🏛️",plus:true},{name:"Озеро",emoji:"🏞️",plus:true},{name:"Автопутешествие",emoji:"🚙",plus:true},{name:"Кемпинг",emoji:"⛺",plus:true},{name:"Путешествия",emoji:"🌇🚙",plus:true},{name:"Круиз",emoji:"🛳️",plus:true},{name:"Северное сияние",emoji:"🌌",plus:true}
+      {name:"Музей",emoji:"🏛️",plus:true},{name:"Озеро",emoji:"🏞️",plus:true},{name:"Автопутешествие",emoji:"🚙",plus:true},{name:"Кемпинг",emoji:"⛺",plus:true},{name:"Путешествия",emoji:"🚙",avatar:"avatar:travel-sunset-car",plus:true},{name:"Круиз",emoji:"🛳️",plus:true},{name:"Северное сияние",emoji:"🌌",plus:true}
     ] },
     transport: { title: "Транспорт", emoji: "🚗", items: [
       {name:"Автомобиль",emoji:"🚗"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"},{name:"Электросамокат",emoji:"🛴",plus:true},
-      {name:"Электромобиль",emoji:"🚘",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Кроссовер",emoji:"🏎️",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
+      {name:"Электромобиль",emoji:"🚘",avatar:"avatar:electric-car",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Кроссовер",emoji:"🏎️",avatar:"avatar:crossover-coupe",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
     ] },
     technology: { title: "Технологии", emoji: "💻", items: [
       {name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Смарт-часы",emoji:"⌚"},{name:"Планшет",emoji:"📲"},
-      {name:"Наушники в красном кейсе",emoji:"🎧",plus:true},{name:"Игровой ПК с подсветкой",emoji:"🖥️",plus:true},{name:"Телевизор",emoji:"📺",plus:true},{name:"Видеокарта",emoji:"🎛️",plus:true},{name:"Консоль",emoji:"🎮",plus:true},{name:"Современный кинотеатр",emoji:"🎞️",plus:true},{name:"VR-шлем",emoji:"🥽",plus:true}
+      {name:"Наушники в красном кейсе",emoji:"🎧",plus:true},{name:"Игровой ПК с подсветкой",emoji:"🖥️",plus:true},{name:"Телевизор",emoji:"📺",plus:true},{name:"Видеокарта",emoji:"🖥️",avatar:"avatar:rtx-graphics-card",plus:true},{name:"Консоль",emoji:"🎮",avatar:"avatar:white-console",plus:true},{name:"Современный кинотеатр",emoji:"🎞️",plus:true},{name:"VR-шлем",emoji:"🥽",avatar:"avatar:vr-headset",plus:true}
     ] },
     accessories: { title: "Аксессуары", emoji: "👜", items: [
-      {name:"Рюкзак",emoji:"🎒"},{name:"Очки",emoji:"🕶️"},{name:"Чемодан",emoji:"🧳"},{name:"Спортивный костюм",emoji:"👕"},
-      {name:"Пальто",emoji:"🧥",plus:true},{name:"Сумка",emoji:"👜",plus:true},{name:"Кольцо",emoji:"💍",plus:true},{name:"Украшение",emoji:"📿",plus:true}
+      {name:"Рюкзак",emoji:"🎒"},{name:"Очки",emoji:"🕶️"},{name:"Чемодан",emoji:"🧳"},{name:"Спортивный костюм",emoji:"👕",avatar:"avatar:tracksuit"},
+      {name:"Пальто",emoji:"🧥",plus:true},{name:"Сумка",emoji:"👜",avatar:"avatar:savora-bag",plus:true},{name:"Кольцо",emoji:"💍",plus:true},{name:"Украшение",emoji:"📿",avatar:"avatar:gold-necklace",plus:true}
     ] },
     home: { title: "Для дома", emoji: "🏡", items: [
-      {name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Стул",emoji:"🪑",plus:true},{name:"Дом мечты",emoji:"🏡",plus:true},{name:"Сад",emoji:"🌳",plus:true}
+      {name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Стул",emoji:"🪑",avatar:"avatar:gaming-chair",plus:true},{name:"Дом мечты",emoji:"🏡",plus:true},{name:"Сад",emoji:"🌳",plus:true}
     ] },
     recreation: { title: "Хобби", emoji: "🎨", items: [
       {name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Концерт",emoji:"🎤",plus:true},
-      {name:"Настольные занятия",emoji:"🧩",plus:true},{name:"Воздушный шар",emoji:"🎈",plus:true},{name:"Барабаны",emoji:"🥁",plus:true},{name:"Пианино",emoji:"🎹",plus:true},{name:"Живопись",emoji:"🎨",plus:true},{name:"Рыбалка",emoji:"🎣",plus:true}
+      {name:"Настольные занятия",emoji:"🧩",plus:true},{name:"Воздушный шар",emoji:"🎈",avatar:"avatar:hot-air-balloon",plus:true},{name:"Барабаны",emoji:"🥁",avatar:"avatar:electronic-drums",plus:true},{name:"Пианино",emoji:"🎹",plus:true},{name:"Живопись",emoji:"🎨",plus:true},{name:"Рыбалка",emoji:"🎣",plus:true}
     ] }
   };
   function isValidFutureDate(value) {
