@@ -1,11 +1,28 @@
 (function () {
   const catalog = {
-    travel: { title: "Путешествия", emoji: "✈️", items: [{name:"Самолёт",emoji:"✈️"},{name:"Море",emoji:"🏝️"},{name:"Круиз",emoji:"🛳️"},{name:"Горы",emoji:"🏔️"},{name:"Европа",emoji:"🏛️"},{name:"Северное сияние",emoji:"🌌"},{name:"Пляжная вилла",emoji:"🏖️"},{name:"Япония",emoji:"🗾"},{name:"Париж",emoji:"🗼"},{name:"Сафари",emoji:"🦒"},{name:"Премиум-курорт",emoji:"🏝️",plus:true},{name:"Вилла у океана",emoji:"🏡",plus:true},{name:"Экспедиция в Арктику",emoji:"🧊",plus:true},{name:"Сафари-лодж",emoji:"🦓",plus:true},{name:"Яхтенное путешествие",emoji:"⛵",plus:true},{name:"Горнолыжный курорт",emoji:"🎿",plus:true}] },
-    transport: { title: "Транспорт", emoji: "🚗", items: [{name:"Автомобиль",emoji:"🚗"},{name:"Мотоцикл",emoji:"🏍️"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"},{name:"Электромобиль",emoji:"🚙"},{name:"Скутер",emoji:"🛵"},{name:"Кемпер",emoji:"🚐"},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Внедорожник",emoji:"🚙",plus:true},{name:"Кабриолет",emoji:"🚘",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true},{name:"Туристический мотоцикл",emoji:"🏍️",plus:true},{name:"Электрокар",emoji:"🔋",plus:true}] },
-    technology: { title: "Технологии", emoji: "💻", items: [{name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Наушники",emoji:"🎧"},{name:"Камера",emoji:"📷"},{name:"Планшет",emoji:"📲"},{name:"Игровой ПК",emoji:"🖥️"},{name:"Умные часы",emoji:"⌚"},{name:"Домашний кинотеатр",emoji:"📽️",plus:true},{name:"Профессиональная камера",emoji:"📸",plus:true},{name:"Игровая консоль",emoji:"🎮",plus:true},{name:"VR-система",emoji:"🥽",plus:true},{name:"Студийный компьютер",emoji:"🖥️",plus:true},{name:"Музыкальная студия",emoji:"🎹",plus:true}] },
-    accessories: { title: "Аксессуары", emoji: "👜", items: [{name:"Сумка",emoji:"👜"},{name:"Часы",emoji:"⌚"},{name:"Украшение",emoji:"💍"},{name:"Очки",emoji:"🕶️"},{name:"Рюкзак",emoji:"🎒"},{name:"Кольцо",emoji:"💍"},{name:"Чемодан",emoji:"🧳"},{name:"Дизайнерская сумка",emoji:"👜",plus:true},{name:"Ювелирный комплект",emoji:"💎",plus:true},{name:"Механические часы",emoji:"⌚",plus:true},{name:"Кожаный портфель",emoji:"💼",plus:true},{name:"Премиальные очки",emoji:"🕶️",plus:true},{name:"Дорожный набор",emoji:"🧳",plus:true}] },
-    home: { title: "Для дома", emoji: "🏡", items: [{name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Дом мечты",emoji:"🏡"},{name:"Квартира",emoji:"🏢"},{name:"Сад",emoji:"🌳"},{name:"Рабочее место",emoji:"🪑"},{name:"Загородный дом",emoji:"🏡",plus:true},{name:"Дом у озера",emoji:"🏞️",plus:true},{name:"Дизайнерская кухня",emoji:"🍳",plus:true},{name:"Домашний спа",emoji:"🛁",plus:true},{name:"Сад с беседкой",emoji:"🌷",plus:true},{name:"Умный дом",emoji:"🏠",plus:true}] },
-    recreation: { title: "Отдых", emoji: "🎮", items: [{name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Хобби",emoji:"🎨"},{name:"Концерт",emoji:"🎤"},{name:"Фитнес",emoji:"🏋️"},{name:"Фотография",emoji:"📸"},{name:"Премиум-игровая зона",emoji:"🎮",plus:true},{name:"Музыкальная сцена",emoji:"🎤",plus:true},{name:"Горнолыжный отдых",emoji:"🎿",plus:true},{name:"Полет на воздушном шаре",emoji:"🎈",plus:true},{name:"Дайвинг",emoji:"🤿",plus:true},{name:"Гоночный симулятор",emoji:"🏁",plus:true}] }
+    travel: { title: "Путешествия", emoji: "✈️", items: [
+      {name:"Самолёт",emoji:"✈️"},{name:"Море",emoji:"🏝️"},{name:"Горы",emoji:"🏔️"},{name:"Лес",emoji:"🌲"},
+      {name:"Музей",emoji:"🏛️",plus:true},{name:"Озеро",emoji:"🏞️",plus:true},{name:"Автопутешествие",emoji:"🚙",plus:true},{name:"Кемпинг",emoji:"⛺",plus:true},{name:"Ford Bronco с багажом на закате",emoji:"🚙",plus:true},{name:"Вилла у океана",emoji:"🌅",plus:true},{name:"Круиз",emoji:"🛳️",plus:true},{name:"Северное сияние",emoji:"🌌",plus:true}
+    ] },
+    transport: { title: "Транспорт", emoji: "🚗", items: [
+      {name:"Автомобиль",emoji:"🚗"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"},{name:"Электросамокат",emoji:"🛴",plus:true},
+      {name:"Tesla",emoji:"⚡",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Ford Bronco",emoji:"🚙",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
+    ] },
+    technology: { title: "Технологии", emoji: "💻", items: [
+      {name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Смарт-часы",emoji:"⌚"},{name:"Планшет",emoji:"📲"},
+      {name:"Наушники в красном кейсе",emoji:"🎧",plus:true},{name:"Игровой ПК с подсветкой",emoji:"🖥️",plus:true},{name:"Телевизор",emoji:"📺",plus:true},{name:"Видеокарта",emoji:"🎛️",plus:true},{name:"PlayStation",emoji:"🎮",plus:true},{name:"Современный кинотеатр",emoji:"🎞️",plus:true},{name:"VR-шлем",emoji:"🥽",plus:true}
+    ] },
+    accessories: { title: "Аксессуары", emoji: "👜", items: [
+      {name:"Рюкзак",emoji:"🎒"},{name:"Очки",emoji:"🕶️"},{name:"Чемодан",emoji:"🧳"},{name:"Спортивный костюм",emoji:"🥋"},
+      {name:"Пальто",emoji:"🧥",plus:true},{name:"Сумка SAVORA",emoji:"👜",plus:true},{name:"Украшение",emoji:"💍",plus:true},{name:"Кольцо",emoji:"💎",plus:true}
+    ] },
+    home: { title: "Для дома", emoji: "🏡", items: [
+      {name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Красивый рабочий стол",emoji:"🪑",plus:true},{name:"Геймерское кресло",emoji:"🪑",plus:true},{name:"Дом мечты",emoji:"🏡",plus:true},{name:"Сад",emoji:"🌳",plus:true}
+    ] },
+    recreation: { title: "Хобби", emoji: "🎨", items: [
+      {name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Концерт",emoji:"🎤",plus:true},
+      {name:"Настольные занятия",emoji:"🧩",plus:true},{name:"Воздушный шар",emoji:"🎈",plus:true},{name:"Электронные барабаны",emoji:"🥁",plus:true},{name:"Пианино",emoji:"🎹",plus:true},{name:"Живопись",emoji:"🎨",plus:true},{name:"Рыбалка",emoji:"🎣",plus:true}
+    ] }
   };
   function isValidFutureDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -22,7 +39,7 @@
     if (!String(name || "").trim() || !Number.isFinite(value) || value <= 0) throw new Error("Проверь название и сумму мечты.");
     if (!isValidFutureDate(deadline)) throw new Error("Выбери корректную будущую дату.");
     SavoraStore.update(data => {
-      if (data.settings.plan !== "plus" && data.dreams.filter(dream => Number(dream.current || 0) < Number(dream.target || 0)).length >= 3) throw new Error("В бесплатной версии можно создать до 3 активных мечт.");
+      if (data.settings.plan !== "plus" && data.dreams.filter(dream => Number(dream.current || 0) < Number(dream.target || 0)).length >= 2) throw new Error("В бесплатной версии можно создать до 2 активных мечт. Подключи PLUS, чтобы создавать больше.");
       data.dreams.unshift({ id: "dream-" + Date.now(), name: name.trim(), target: value, current: 0, deadline, category: category || "other", emoji: emoji || "✨", createdAt: new Date().toISOString() });
     });
     return true;
