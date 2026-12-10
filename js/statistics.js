@@ -18,6 +18,16 @@
     };
     const monthlySavings = savings.filter(inCurrentMonth).reduce((sum, item) => sum + Number(item.amount || 0), 0)
       + refundEvents.filter(inCurrentMonth).reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    const categoryLabels = { ordinary: "Обычные покупки", food: "Еда и продукты", marketplace: "Маркетплейсы", transport: "Транспорт", services: "Услуги", subscriptions: "Подписки" };
+    const categoryTotals = new Map();
+    purchases.forEach(item => {
+      const key = ["ordinary", "food", "marketplace", "transport", "services", "subscriptions"].includes(item.category) ? item.category : "ordinary";
+      const row = categoryTotals.get(key) || { category: key, label: categoryLabels[key], gross: 0, refunded: 0, net: 0, purchases: 0 };
+      const returned = (item.refundHistory || []).reduce((sum, refund) => sum + Number(refund.amount || 0), 0);
+      row.gross += Number(item.price || 0); row.refunded += returned; row.net += Math.max(0, Number(item.price || 0) - returned); row.purchases += 1;
+      categoryTotals.set(key, row);
+    });
+    const categoryBreakdown = [...categoryTotals.values()].sort((a, b) => b.net - a.net);
     const marketplaceTotals = new Map();
     purchases.forEach(item => {
       const key = typeof item.marketplace === "string" && item.marketplace.trim() ? item.marketplace.trim() : "Без площадки";
@@ -31,11 +41,11 @@
     });
     const marketplaceBreakdown = [...marketplaceTotals.values()].sort((a, b) => b.net - a.net);
     return {
-      spent, grossSpent, refunded, marketplaceBreakdown, saved, total,
+      spent, grossSpent, refunded, marketplaceBreakdown, categoryBreakdown, saved, total,
       successful: savings.length + refundEvents.length,
       savingOperations: savings.length + refundEvents.length,
       unsuccessful: purchases.length, refundCount: refundEvents.length,
-      successRate, score: (savings.length + refundEvents.length) * 10,
+      successRate, score: savings.length * 10 + refundEvents.length * 5, pointsFromRefusals: savings.length * 10, pointsFromRefunds: refundEvents.length * 5,
       monthlySavings, monthlyGoal: Number(data.settings.monthlyGoal || 10000)
     };
   }
