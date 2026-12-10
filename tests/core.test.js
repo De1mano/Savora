@@ -484,3 +484,15 @@ test("marketplace chooser uses the current SAVORA glass layout and accessible la
   assert.match(styles, /marketplace-modal-heading/);
   assert.match(styles, /marketplace-choice-icon/);
 });
+
+
+test("requested dream illustrations are wired to dedicated SVG assets", () => {
+  const appSource = read("js/app.js");
+  const dreamSource = read("js/dreams.js");
+  const ids = ["travel-sunset-car","electric-car","crossover-coupe","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums"];
+  for (const id of ids) {
+    assert.ok(appSource.includes("avatar:"+id), "app avatar mapping: "+id);
+    assert.ok(dreamSource.includes("avatar:"+id), "catalog avatar: "+id);
+    assert.ok(fs.existsSync(path.join(root,"assets","avatars",id+".svg")), "asset file: "+id);
+  }
+});
