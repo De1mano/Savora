@@ -111,3 +111,8 @@
 .dream-detail-page .metrics-card .metric-value{justify-self:start;margin:0;white-space:normal;overflow-wrap:anywhere}
 .plan-roadmap-note{margin:12px 0 0;padding:10px 12px;border-radius:13px;background:rgba(131,21,209,.07);color:var(--text-secondary);font-size:11px;line-height:1.45}
 .hero-note{max-width:290px;color:rgba(255,255,255,.9);font-size:12px;line-height:1.45}
+
+
+/* Statistics score banner without the extra rank caption */
+.compact-hero{min-height:205px;padding:22px 18px}
+.compact-hero .score-circle{margin:10px 0 0}
