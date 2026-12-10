@@ -354,9 +354,10 @@ test("manual purchase categories and popular marketplace selections are stored",
 
 test("purchase form switches marketplace selection and saves the chosen category", () => {
   const source = read("js/app.js");
-  assert.match(source, /purchaseCategory\.addEventListener\("change"/);
+  assert.match(source, /data-purchase-category/);
+  assert.match(source, /purchase-category-description/);
   assert.match(source, /marketplaceWrap\.hidden=purchaseCategory\.value!=="marketplace"/);
-  assert.match(source, /SavoraPurchases\.addPurchase\(f\.get\("name"\),Number\(f\.get\("price"\),marketplace,category\)/);
+  assert.match(source, /SavoraPurchases\.addPurchase\(f\.get\("name"\),String\(f\.get\("price"\)\)\.replace/);
   assert.match(source, /if\(category==="marketplace"&&!marketplace\)/);
 });
 
