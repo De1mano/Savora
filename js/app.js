@@ -193,7 +193,7 @@
       selectedEmoji=(SavoraDreams.getCatalog()[key].items[0]||{}).avatar||(SavoraDreams.getCatalog()[key].items[0]||{}).emoji||"✨";
       app.querySelectorAll(".category-option[data-category]").forEach(x=>x.classList.toggle("selected",x.dataset.category===key));
       const carousel=document.getElementById("dream-carousel");
-      if(carousel) carousel.innerHTML=SavoraDreams.getCatalog()[key].items.map(item=>'<button type="button" class="dream-option '+(selectedEmoji===item.emoji?'selected':'')+(item.plus&&SavoraStore.getData().settings.plan!=="plus"?' locked-option':'')+'" data-emoji="'+esc(item.avatar||item.emoji)+'" '+(item.plus?'data-plus-image="true"':'')+'>'+avatarMarkup(item.avatar||item.emoji)+'<span>'+esc(item.name)+'</span>'+(item.plus&&SavoraStore.getData().settings.plan!=="plus"?'<small>✦ PLUS · 🔒</small>':'')+'</button>').join("");
+      if(carousel) carousel.innerHTML=SavoraDreams.getCatalog()[key].items.map(item=>'<button type="button" class="dream-option '+(selectedEmoji===(item.avatar||item.emoji)?'selected':'')+(item.plus&&SavoraStore.getData().settings.plan!=="plus"?' locked-option':'')+'" data-emoji="'+esc(item.avatar||item.emoji)+'" '+(item.plus?'data-plus-image="true"':'')+'>'+avatarMarkup(item.avatar||item.emoji)+'<span>'+esc(item.name)+'</span>'+(item.plus&&SavoraStore.getData().settings.plan!=="plus"?'<small>✦ PLUS · 🔒</small>':'')+'</button>').join("");
       bindDreamImageButtons();
     }));
     bindDreamImageButtons();
