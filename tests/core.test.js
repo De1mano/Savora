@@ -396,9 +396,9 @@ test("SAVORA points reward confirmed refusals and refunds without counting purch
   const id = app.window.SavoraStore.getData().purchases[0].id;
   app.window.SavoraStore.refundPurchase(id, 100);
   const stats = app.window.SavoraStats.getStats();
-  assert.equal(stats.score, 15);
+  assert.equal(stats.score, 10);
   assert.equal(stats.pointsFromRefusals, 10);
-  assert.equal(stats.pointsFromRefunds, 5);
+  assert.equal(stats.pointsFromRefunds, 0);
 });
 
 test("free plan cannot save PLUS purchase categories", () => {
@@ -408,4 +408,30 @@ test("free plan cannot save PLUS purchase categories", () => {
   app.window.SavoraStore.update(data => { data.settings.plan = "plus"; });
   assert.equal(app.window.SavoraPurchases.addPurchase("Продукты", 100, "", "food"), true);
   assert.equal(app.window.SavoraStore.getData().purchases.length, 1);
+});
+
+
+test("SAVORA POINTS are free personal progress and refunds do not award points", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.refusePurchase("Импульсная покупка", 1200);
+  app.window.SavoraPurchases.addPurchase("Наушники", 5000);
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.refundPurchase(id, 5000);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.score, 10);
+  assert.equal(stats.pointsFromRefunds, 0);
+  assert.equal(stats.achievements.find(item => item.id === "first-refusal").unlocked, true);
+  assert.equal(stats.achievements.find(item => item.id === "saved-1000").unlocked, true);
+  assert.equal(stats.achievements.find(item => item.id === "saved-10000").unlocked, false);
+});
+
+test("refund alone cannot unlock savings achievements or earn SAVORA POINTS", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Покупка", 1000);
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.refundPurchase(id, 1000);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.score, 0);
+  assert.equal(stats.achievements.find(item => item.id === "first-refusal").unlocked, false);
+  assert.equal(stats.achievements.find(item => item.id === "saved-1000").unlocked, false);
 });
