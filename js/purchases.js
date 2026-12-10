@@ -5,6 +5,10 @@
   }
 
   function addPurchase(name, price, marketplace = "", category = "ordinary") {
+    if (category !== "ordinary" && SavoraStore.getData().settings.plan !== "plus") {
+      alert("Эта категория доступна в SAVORA PLUS.");
+      return false;
+    }
     if (!isValidEntry(name, price)) {
       alert("Укажи название товара и корректную цену.");
       return false;
