@@ -215,3 +215,12 @@ body, #app, #app button, #app h1, #app h2, #app p, #app span, #app b, #app stron
 .marketplace-choice-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:11px;background:rgba(143,76,184,.09);font-size:17px}
 .marketplace-choice-arrow{color:#a68ab8;font-size:19px;text-align:right}
 @media(max-width:350px){.marketplace-options{grid-template-columns:1fr}.marketplace-choice{min-height:54px}}
+
+
+/* Curated SAVORA dream artwork */
+.dream-option .avatar-art{padding:0!important;overflow:hidden;background:linear-gradient(145deg,#fff,#f0e5f8)}
+.dream-option .avatar-art img{display:block;width:100%;height:100%;object-fit:contain}
+.dream-image .avatar-art,.dream-detail-art .avatar-art{display:block;width:100%;height:100%}
+.dream-art-image img{display:block;width:100%;height:100%;object-fit:contain}
+.dream-image .dream-art-image,.dream-detail-art .dream-art-image{width:100%;height:100%;margin:0;padding:0;border-radius:inherit;background:transparent}
+.dream-image .dream-art-image img,.dream-detail-art .dream-art-image img{width:100%;height:100%;object-fit:contain}
