@@ -43,7 +43,7 @@
     return `<main class="page">${header("Ваша мечта","Каждая цель начинается с ясного плана.")}
     <section class="card"><h2>${editing?"Редактировать мечту":"Создать мечту"}</h2><form id="dream-form" data-edit-id="${editing?editing.id:""}" data-category="${cat}">
     <p class="form-hint">1. Выбери категорию и изображение</p><div class="dream-category-grid">${cats.map(([key,v])=>`<button type="button" class="category-option ${cat===key?"selected":""}" data-category="${key}"><span class="category-emoji">${v.emoji}</span><b>${v.title}</b></button>`).join("")}</div>
-    <div class="dream-carousel" id="dream-carousel">${current.items.map(i=>`<button type="button" class="dream-option ${emoji===i.emoji?"selected":""} ${i.plus?"locked-option":""}" data-emoji="${i.emoji}" ${i.plus?'data-plus-image="true"':""}><span class="category-emoji">${i.emoji}</span><span>${i.name}</span>${i.plus?'<small>✦ PLUS · 🔒</small>':""}</button>`).join("")}</div>
+    <div class="dream-carousel" id="dream-carousel">${current.items.map(i=>`<button type="button" class="dream-option ${emoji===i.emoji?"selected":""} ${i.plus&&SavoraStore.getData().settings.plan!=="plus"?"locked-option":""}" data-emoji="${i.emoji}" ${i.plus?'data-plus-image="true"':""}><span class="category-emoji">${i.emoji}</span><span>${i.name}</span>${i.plus&&SavoraStore.getData().settings.plan!=="plus"?'<small>✦ PLUS · 🔒</small>':""}</button>`).join("")}</div>
     <label class="form-label">2. Название мечты</label><input class="input-field" name="name" value="${esc(editing?.name||"")}" placeholder="Например, поездка в Италию" required maxlength="80">
     <label class="form-label">3. Сколько нужно накопить, ₽</label><input class="input-field" name="target" type="number" min="0.01" step="0.01" value="${editing?editing.target:""}" placeholder="150000" required>
     <label class="form-label">4. Желаемая дата</label><input type="hidden" name="deadline" id="dream-deadline" value="${editing?.deadline||selectedDeadline}" required><button class="date-trigger" type="button" id="open-calendar"><span>◷</span><span id="deadline-label">${dateLabel(editing?.deadline||selectedDeadline)}</span><span class="date-chevron">⌄</span></button>
@@ -171,7 +171,7 @@
       selectedEmoji=(SavoraDreams.getCatalog()[key].items[0]||{}).emoji||"✨";
       app.querySelectorAll(".category-option[data-category]").forEach(x=>x.classList.toggle("selected",x.dataset.category===key));
       const carousel=document.getElementById("dream-carousel");
-      if(carousel) carousel.innerHTML=SavoraDreams.getCatalog()[key].items.map(item=>'<button type="button" class="dream-option '+(selectedEmoji===item.emoji?'selected':'')+(item.plus?' locked-option':'')+'" data-emoji="'+esc(item.emoji)+'" '+(item.plus?'data-plus-image="true"':'')+'><span class="category-emoji">'+item.emoji+'</span><span>'+esc(item.name)+'</span>'+(item.plus?'<small>✦ PLUS · 🔒</small>':'')+'</button>').join("");
+      if(carousel) carousel.innerHTML=SavoraDreams.getCatalog()[key].items.map(item=>'<button type="button" class="dream-option '+(selectedEmoji===item.emoji?'selected':'')+(item.plus&&SavoraStore.getData().settings.plan!=="plus"?' locked-option':'')+'" data-emoji="'+esc(item.emoji)+'" '+(item.plus?'data-plus-image="true"':'')+'><span class="category-emoji">'+item.emoji+'</span><span>'+esc(item.name)+'</span>'+(item.plus&&SavoraStore.getData().settings.plan!=="plus"?'<small>✦ PLUS · 🔒</small>':'')+'</button>').join("");
       bindDreamImageButtons();
     }));
     bindDreamImageButtons();
