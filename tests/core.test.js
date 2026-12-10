@@ -400,3 +400,12 @@ test("SAVORA points reward confirmed refusals and refunds without counting purch
   assert.equal(stats.pointsFromRefusals, 10);
   assert.equal(stats.pointsFromRefunds, 5);
 });
+
+test("free plan cannot save PLUS purchase categories", () => {
+  const app = createApp();
+  assert.equal(app.window.SavoraPurchases.addPurchase("Продукты", 100, "", "food"), false);
+  assert.equal(app.window.SavoraStore.getData().purchases.length, 0);
+  app.window.SavoraStore.update(data => { data.settings.plan = "plus"; });
+  assert.equal(app.window.SavoraPurchases.addPurchase("Продукты", 100, "", "food"), true);
+  assert.equal(app.window.SavoraStore.getData().purchases.length, 1);
+});
