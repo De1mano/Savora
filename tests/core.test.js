@@ -496,3 +496,15 @@ test("requested dream illustrations are wired to dedicated SVG assets", () => {
     assert.ok(fs.existsSync(path.join(root,"assets","avatars",id+".svg")), "asset file: "+id);
   }
 });
+
+
+test("custom avatar identifiers survive save and backup restore", () => {
+  const app = createApp();
+  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
+  app.window.SavoraDreams.addDream("Путешествие", "travel", 5000, deadline, "avatar:travel-sunset-car");
+  assert.equal(app.window.SavoraStore.getData().dreams[0].emoji, "avatar:travel-sunset-car");
+  const backup = app.window.SavoraStore.exportData();
+  const restored = createApp();
+  restored.window.SavoraStore.importData(backup);
+  assert.equal(restored.window.SavoraStore.getData().dreams[0].emoji, "avatar:travel-sunset-car");
+});
