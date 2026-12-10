@@ -173,3 +173,13 @@ body, #app, #app button, #app h1, #app h2, #app p, #app span, #app b, #app stron
 .compact-hero{min-height:248px;padding:24px 18px}
 .compact-hero .score-circle{width:132px;height:132px;margin:14px 0 0}
 .compact-hero .hero-note:empty{display:none}
+
+/* SAVORA PLUS locks and branded marketplace chooser */
+.purchase-category-option.plus-locked{position:relative;opacity:.82;background:rgba(150,105,180,.07);border:1px solid rgba(145,82,180,.18)}
+.purchase-category-option.plus-locked small{display:block;color:var(--purple);font-size:9px;font-weight:800;letter-spacing:.3px}
+.marketplace-picker{text-align:left;display:flex;align-items:center;justify-content:space-between;color:var(--text-secondary);cursor:pointer}
+.marketplace-modal{max-width:420px}
+.marketplace-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.marketplace-choice{min-height:48px;padding:10px;border:1px solid rgba(145,82,180,.15);border-radius:14px;background:rgba(151,82,190,.07);color:var(--text-primary);font-weight:700}
+.marketplace-choice:active{background:rgba(151,82,190,.18)}
+.dream-limit-note{margin:0 0 12px;padding:10px 12px;border-radius:13px;background:rgba(137,54,190,.07)}
