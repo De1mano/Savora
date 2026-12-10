@@ -55,8 +55,8 @@ test("dream deposits increase progress and cannot exceed the target", () => {
 test("free plan allows three dreams and blocks the fourth", () => {
   const app = createApp();
   const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
-  for (let i = 0; i < 3; i++) app.window.SavoraDreams.addDream("Мечта " + i, "travel", 1000, deadline, "✈️");
-  assert.throws(() => app.window.SavoraDreams.addDream("Четвёртая", "travel", 1000, deadline, "✈️"), /до 3 активных мечт/);
+  for (let i = 0; i < 2; i++) app.window.SavoraDreams.addDream("Мечта " + i, "travel", 1000, deadline, "✈️");
+  assert.throws(() => app.window.SavoraDreams.addDream("Третья", "travel", 1000, deadline, "✈️"), /до 2 активных мечт/);
 });
 
 test("backup export and restore preserve all user data", () => {
