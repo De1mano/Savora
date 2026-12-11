@@ -1,4 +1,4 @@
-const CACHE_NAME = "savora-shell-v24";
+const CACHE_NAME = "savora-shell-v25";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,6 +16,9 @@ const APP_SHELL = [
   "./assets/avatars/gaming-chair.svg",
   "./assets/avatars/hot-air-balloon.svg",
   "./assets/avatars/electronic-drums.svg",
+  "./assets/avatars/wireless-earbuds-case.svg",
+  "./assets/avatars/gaming-pc-case.svg",
+  "./assets/avatars/modern-tv.svg",
   "./css/tokens.css",
   "./css/global.css",
   "./css/components.css",
