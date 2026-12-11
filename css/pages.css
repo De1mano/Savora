@@ -133,3 +133,10 @@
 
 .marketplace-vendors{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .marketplace-inline{display:inline-flex;padding:3px 7px;border-radius:8px;background:rgba(143,67,185,.09);color:var(--purple);font-size:10px;font-weight:650}
+
+/* Weekly task cards keep progress bars on a shared baseline. */
+.weekly-task{display:flex;flex-direction:column;box-sizing:border-box;min-height:198px}
+.weekly-task>p{min-height:32px;max-height:32px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.task-progress-track{flex:0 0 7px;margin-top:auto}
+.task-progress-meta{min-height:13px;align-items:center}
+.weekly-task .task-claim,.weekly-task .task-reward-done{flex:0 0 auto}
