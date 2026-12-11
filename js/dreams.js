@@ -6,7 +6,7 @@
     ] },
     transport: { title: "Транспорт", emoji: "🚗", items: [
       {name:"Автомобиль",emoji:"🚗"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"},{name:"Электросамокат",emoji:"🛴",plus:true},
-      {name:"Tesla Model S",emoji:"🚘",avatar:"avatar:tesla-model-s",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Ferrari Purosangue",emoji:"🏎️",avatar:"avatar:ferrari-purosangue",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
+      {name:"Tesla Model S",emoji:"🚘",avatar:"avatar:tesla-model-s",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Кроссовер",emoji:"🚙",avatar:"avatar:crossover-coupe",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
     ] },
     technology: { title: "Технологии", emoji: "💻", items: [
       {name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Смарт-часы",emoji:"⌚",avatar:"avatar:smartwatch"},{name:"Планшет",emoji:"📲",avatar:"avatar:tablet"},
