@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8d8d1"/><stop offset="1" stop-color="#d7c6e7"/></linearGradient><linearGradient id="paint" x2="0" y2="1"><stop stop-color="#ff675e"/><stop offset="1" stop-color="#9f1e2c"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#3b455b"/><stop offset="1" stop-color="#111a2c"/></linearGradient></defs><rect x="28" y="28" width="456" height="456" rx="78" fill="url(#bg)"/><circle cx="370" cy="130" r="54" fill="#fff" opacity=".45"/><ellipse cx="257" cy="394" rx="158" ry="21" fill="#673f59" opacity=".2"/><path d="m73 338 26-59q11-24 42-31l80-14 56-63q17-19 42-16l72 8q25 3 40 23l42 54 20 14q12 9 12 25v55H73Z" fill="url(#paint)" stroke="#ffb0a7" stroke-width="4"/><path d="m239 239 51-58q8-9 22-8l61 8q14 2 23 14l29 44Z" fill="url(#glass)" stroke="#f4a19a" stroke-width="4"/><path d="m93 326 22-5 18 7-5 13H88Zm354 0 27-1 15 13h-39Z" fill="#fff2d6"/><path d="M74 344h435" stroke="#5b2539" stroke-width="7"/><circle cx="168" cy="358" r="39" fill="#1d2534"/><circle cx="168" cy="358" r="21" fill="#d8dce2"/><circle cx="168" cy="358" r="8" fill="#7c8797"/><circle cx="405" cy="358" r="39" fill="#1d2534"/><circle cx="405" cy="358" r="21" fill="#d8dce2"/><circle cx="405" cy="358" r="8" fill="#7c8797"/><path d="m113 286 66-8m151-26 83 11" stroke="#ffb4ab" stroke-width="4" opacity=".7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f2e6ff"/><stop offset="1" stop-color="#c6a0ed"/></linearGradient>
+ <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#9ee6e8"/><stop offset=".38" stop-color="#388f9d"/><stop offset="1" stop-color="#164653"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#71849a"/><stop offset="1" stop-color="#172638"/></linearGradient>
+ <radialGradient id="wheel"><stop offset=".22" stop-color="#dfe4ec"/><stop offset=".25" stop-color="#465365"/><stop offset=".62" stop-color="#171e2b"/><stop offset=".82" stop-color="#aeb7c5"/><stop offset="1" stop-color="#283142"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="70" fill="url(#bg)"/>
+<ellipse cx="258" cy="387" rx="190" ry="18" fill="#53416e" opacity=".28" filter="url(#shadow)"/>
+<!-- athletic coupe-SUV: taller body, high ride, sloping rear roof -->
+<path d="M45 320 66 284q12-21 39-28l76-15 48-57q20-23 51-25l73-3q33-1 55 23l42 48 24 8q21 8 27 28l7 39-17 31H57Z" fill="url(#paint)" stroke="#174c59" stroke-width="5" stroke-linejoin="round"/>
+<!-- high coupe roof, sharply descending rear -->
+<path d="m193 241 47-55q15-17 39-18l70-2q24 0 41 20l39 48-14 20-222 1Z" fill="url(#glass)" stroke="#bce9e9" stroke-width="5" stroke-linejoin="round"/>
+<path d="m290 169-2 88m-47-72-38 49" stroke="#b3d5dc" stroke-width="4" opacity=".65"/>
+<!-- black panoramic roof edge, coupe rear window -->
+<path d="m243 184q16-20 38-20l70-2q24 0 41 20" fill="none" stroke="#152c39" stroke-width="8"/>
+<!-- muscular wheel arches and lower cladding -->
+<path d="M93 316q11-57 58-57t59 57m120 0q11-57 58-57t59 57" fill="none" stroke="#101c29" stroke-width="12"/>
+<path d="M56 321h400l-9 24H65Z" fill="#142b36"/>
+<path d="M68 291q34-13 65-10m279-7 33 12" fill="none" stroke="#b5f1ee" stroke-width="4" opacity=".65"/>
+<!-- slim headlamp and rear light -->
+<path d="m47 305 40-8 9 5-35 12H51Zm390-8 37 9 7 7-42-5Z" fill="#eaffff"/>
+<path d="M213 277h25m92 0h24" stroke="#b4e7e8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="151" cy="344" r="45" fill="#18232e"/><circle cx="151" cy="344" r="32" fill="url(#wheel)"/><circle cx="151" cy="344" r="8" fill="#dce4ec"/>
+<circle cx="382" cy="344" r="45" fill="#18232e"/><circle cx="382" cy="344" r="32" fill="url(#wheel)"/><circle cx="382" cy="344" r="8" fill="#dce4ec"/>
+<path d="M69 362h377" stroke="#0f2832" stroke-width="4" opacity=".6"/>
+</svg>
