@@ -45,7 +45,15 @@
       successful: savings.length + refundEvents.length,
       savingOperations: savings.length + refundEvents.length,
       unsuccessful: purchases.length, refundCount: refundEvents.length,
-      successRate, score: savings.length * 10 + refundEvents.length * 5, pointsFromRefusals: savings.length * 10, pointsFromRefunds: refundEvents.length * 5,
+      successRate, score: savings.length * 10, pointsFromRefusals: savings.length * 10, pointsFromRefunds: 0,
+      achievements: [
+        { id: "first-refusal", title: "Первый осознанный выбор", description: "Первый подтверждённый отказ от необязательной покупки", icon: "🌱", progress: Math.min(savings.length, 1), target: 1, unlocked: savings.length >= 1 },
+        { id: "five-refusals", title: "Новая привычка", description: "Пять осознанных отказов", icon: "✨", progress: Math.min(savings.length, 5), target: 5, unlocked: savings.length >= 5 },
+        { id: "twenty-refusals", title: "Уверенный курс", description: "Двадцать осознанных отказов", icon: "🧭", progress: Math.min(savings.length, 20), target: 20, unlocked: savings.length >= 20 },
+        { id: "saved-1000", title: "Первые 1 000 ₽", description: "Сохранил 1 000 ₽ благодаря отказам", icon: "💎", progress: Math.min(refusedSavings, 1000), target: 1000, unlocked: refusedSavings >= 1000 },
+        { id: "saved-10000", title: "10 000 ₽ для мечты", description: "Сохранил 10 000 ₽ благодаря отказам", icon: "🏆", progress: Math.min(refusedSavings, 10000), target: 10000, unlocked: refusedSavings >= 10000 },
+        { id: "saved-50000", title: "Большая цель", description: "Сохранил 50 000 ₽ благодаря отказам", icon: "🌟", progress: Math.min(refusedSavings, 50000), target: 50000, unlocked: refusedSavings >= 50000 }
+      ],
       monthlySavings, monthlyGoal: Number(data.settings.monthlyGoal || 10000)
     };
   }

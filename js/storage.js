@@ -55,7 +55,7 @@
       ).map(entry => ({ ...entry, id: safeId(entry.id), createdAt: safeDate(entry.createdAt), amount: Number(entry.amount) }));
       const categories = ["travel", "transport", "technology", "accessories", "home", "recreation", "other"];
       const deadline = safeDeadline(dream.deadline);
-      return { ...dream, id: safeId(dream.id), createdAt: safeDate(dream.createdAt), name: dream.name.trim(), target, current, deadline, category: categories.includes(dream.category) ? dream.category : "other", emoji: typeof dream.emoji === "string" && dream.emoji.length <= 16 ? dream.emoji : "✨", history };
+      return { ...dream, id: safeId(dream.id), createdAt: safeDate(dream.createdAt), name: dream.name.trim(), target, current, deadline, category: categories.includes(dream.category) ? dream.category : "other", emoji: typeof dream.emoji === "string" && dream.emoji.length <= 64 ? dream.emoji : "✨", history };
     });
 
     return { ...initialData, ...data, settings, purchases, savings, dreams };

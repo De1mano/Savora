@@ -1,9 +1,21 @@
-const CACHE_NAME = "savora-shell-v21";
+const CACHE_NAME = "savora-shell-v24";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/savora-icon.svg",
+  "./assets/avatars/travel-sunset-car.svg",
+  "./assets/avatars/electric-car.svg",
+  "./assets/avatars/crossover-coupe.svg",
+  "./assets/avatars/rtx-graphics-card.svg",
+  "./assets/avatars/white-console.svg",
+  "./assets/avatars/vr-headset.svg",
+  "./assets/avatars/tracksuit.svg",
+  "./assets/avatars/savora-bag.svg",
+  "./assets/avatars/gold-necklace.svg",
+  "./assets/avatars/gaming-chair.svg",
+  "./assets/avatars/hot-air-balloon.svg",
+  "./assets/avatars/electronic-drums.svg",
   "./css/tokens.css",
   "./css/global.css",
   "./css/components.css",

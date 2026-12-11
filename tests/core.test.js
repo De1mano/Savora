@@ -396,9 +396,9 @@ test("SAVORA points reward confirmed refusals and refunds without counting purch
   const id = app.window.SavoraStore.getData().purchases[0].id;
   app.window.SavoraStore.refundPurchase(id, 100);
   const stats = app.window.SavoraStats.getStats();
-  assert.equal(stats.score, 15);
+  assert.equal(stats.score, 10);
   assert.equal(stats.pointsFromRefusals, 10);
-  assert.equal(stats.pointsFromRefunds, 5);
+  assert.equal(stats.pointsFromRefunds, 0);
 });
 
 test("free plan cannot save PLUS purchase categories", () => {
@@ -408,4 +408,103 @@ test("free plan cannot save PLUS purchase categories", () => {
   app.window.SavoraStore.update(data => { data.settings.plan = "plus"; });
   assert.equal(app.window.SavoraPurchases.addPurchase("Продукты", 100, "", "food"), true);
   assert.equal(app.window.SavoraStore.getData().purchases.length, 1);
+});
+
+
+test("SAVORA POINTS are free personal progress and refunds do not award points", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.refusePurchase("Импульсная покупка", 1200);
+  app.window.SavoraPurchases.addPurchase("Наушники", 5000);
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.refundPurchase(id, 5000);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.score, 10);
+  assert.equal(stats.pointsFromRefunds, 0);
+  assert.equal(stats.achievements.find(item => item.id === "first-refusal").unlocked, true);
+  assert.equal(stats.achievements.find(item => item.id === "saved-1000").unlocked, true);
+  assert.equal(stats.achievements.find(item => item.id === "saved-10000").unlocked, false);
+});
+
+test("refund alone cannot unlock savings achievements or earn SAVORA POINTS", () => {
+  const app = createApp();
+  app.window.SavoraPurchases.addPurchase("Покупка", 1000);
+  const id = app.window.SavoraStore.getData().purchases[0].id;
+  app.window.SavoraStore.refundPurchase(id, 1000);
+  const stats = app.window.SavoraStats.getStats();
+  assert.equal(stats.score, 0);
+  assert.equal(stats.achievements.find(item => item.id === "first-refusal").unlocked, false);
+  assert.equal(stats.achievements.find(item => item.id === "saved-1000").unlocked, false);
+});
+
+
+test("dream catalog uses the requested names and removes outdated labels", () => {
+  const app = createApp();
+  const catalog = app.window.SavoraDreams.getCatalog();
+  const names = key => catalog[key].items.map(item => item.name);
+  assert.ok(names("travel").includes("Путешествия"));
+  assert.ok(!names("travel").some(name => /вилла|Ford Bronco/i.test(name)));
+  assert.ok(names("transport").includes("Электромобиль"));
+  assert.ok(names("transport").includes("Кроссовер"));
+  assert.ok(!names("transport").some(name => /Tesla|Ford Bronco/i.test(name)));
+  assert.ok(names("technology").includes("Консоль"));
+  assert.ok(names("technology").includes("VR-шлем"));
+  assert.ok(names("accessories").includes("Сумка"));
+  assert.ok(names("accessories").includes("Кольцо"));
+  assert.ok(names("accessories").includes("Украшение"));
+  assert.ok(!names("home").includes("Геймерское кресло «СТУЛ»"));
+  assert.ok(names("home").includes("Стул"));
+  assert.ok(names("recreation").includes("Барабаны"));
+});
+
+test("statistics banner no longer renders the extra rank caption", () => {
+  const source = read("js/app.js");
+  assert.doesNotMatch(source, /hero-note/);
+});
+
+test("page navigation resets the viewport to the top", () => {
+  const source = read("js/app.js");
+  assert.match(source, /window\.scrollTo\(\{top:0,left:0,behavior:"instant"\}\)/);
+  assert.match(source, /document\.documentElement\.scrollTop=0/);
+});
+
+test("purchase and refusal forms offer varied, distinct example placeholders", () => {
+  const source = read("js/app.js");
+  assert.match(source, /например, салфетки/);
+  assert.match(source, /например, блокнот/);
+  assert.match(source, /например, ненужная подписка/);
+  assert.match(source, /например, доставка еды/);
+  assert.match(source, /randomPlaceholder/);
+});
+
+test("marketplace chooser uses the current SAVORA glass layout and accessible labels", () => {
+  const source = read("js/app.js");
+  const styles = read("css/components.css");
+  assert.match(source, /marketplace-modal-heading/);
+  assert.match(source, /data-marketplace=/);
+  assert.match(styles, /marketplace-modal-heading/);
+  assert.match(styles, /marketplace-choice-icon/);
+});
+
+
+test("requested dream illustrations are wired to dedicated SVG assets", () => {
+  const appSource = read("js/app.js");
+  const dreamSource = read("js/dreams.js");
+  const ids = ["travel-sunset-car","electric-car","crossover-coupe","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums"];
+  for (const id of ids) {
+    assert.ok(appSource.includes("avatar:"+id), "app avatar mapping: "+id);
+    assert.ok(dreamSource.includes("avatar:"+id), "catalog avatar: "+id);
+    assert.ok(fs.existsSync(path.join(root,"assets","avatars",id+".svg")), "asset file: "+id);
+  }
+});
+
+
+test("custom avatar identifiers survive save and backup restore", () => {
+  const app = createApp();
+  const deadline = new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
+  app.window.SavoraDreams.addDream("Путешествие", "travel", 5000, deadline, "avatar:travel-sunset-car");
+  assert.equal(app.window.SavoraStore.getData().dreams[0].emoji, "avatar:travel-sunset-car");
+  const backup = app.window.SavoraStore.exportData();
+  const restored = createApp();
+  restored.window.SavoraStore.importData(backup);
+  assert.equal(restored.window.SavoraStore.getData().dreams[0].emoji, "avatar:travel-sunset-car");
 });
