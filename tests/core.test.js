@@ -528,11 +528,23 @@ test("custom avatar identifiers survive save and backup restore", () => {
 });
 
 
+test("weekly statistics review task counts distinct days, not passive time", () => {
+  const app = createApp();
+  const day = new Date().toISOString().slice(0, 10);
+  app.window.SavoraTasks.recordReview();
+  app.window.SavoraTasks.recordReview();
+  const task = app.window.SavoraTasks.getWeekly().find(item => item.id === "stats-review-three-days");
+  assert.equal(task.progress, 33);
+  assert.equal(task.complete, false);
+  assert.equal(app.window.SavoraStore.getData().points.reviewDays.filter(item => item === day).length, 1);
+});
+
 test("weekly tasks require purchases spread across several days, not claimed savings", () => {
   const app = createApp();
   const start = new Date(); start.setHours(12,0,0,0); start.setDate(start.getDate()-((start.getDay()+6)%7));
   app.window.SavoraStore.update(data => {
     data.savings.push({id:"fake-saving",name:"Заявленная экономия",amount:999999,createdAt:new Date().toISOString()});
+    data.points.reviewDays = Array.from({length:4},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);return d.toISOString().slice(0,10);});
   });
   assert.equal(app.window.SavoraTasks.getWeekly().every(task => !task.complete), true);
   app.window.SavoraStore.update(data => {

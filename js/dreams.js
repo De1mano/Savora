@@ -20,7 +20,7 @@
       {name:"Мебель",emoji:"🛋️"},{name:"Интерьер",emoji:"🪴"},{name:"Кухня",emoji:"🍽️"},{name:"Компьютерное кресло",emoji:"🪑",avatar:"avatar:gaming-chair",plus:true},{name:"Дом мечты",emoji:"🏡",plus:true},{name:"Сад",emoji:"🌳",plus:true}
     ] },
     pets: { title: "Питомцы", emoji: "🐾", items: [
-      {name:"Кошка",emoji:"🐈"},{name:"Собака",emoji:"🐕"},{name:"Кролик",emoji:"🐇"},{name:"Попугай",emoji:"🦜"},{name:"Аквариум",emoji:"🐠",plus:true},{name:"Породистая кошка",emoji:"🐈",plus:true},{name:"Породистая собака",emoji:"🐕",plus:true},{name:"Экзотический питомец",emoji:"🦎",plus:true}
+      {name:"Кошка",emoji:"🐈"},{name:"Собака",emoji:"🐕"},{name:"Кролик",emoji:"🐇",plus:true},{name:"Попугай",emoji:"🦜",plus:true},{name:"Змея",emoji:"🐍",plus:true},{name:"Рыбка",emoji:"🐠",plus:true},{name:"Крокодил",emoji:"🐊",plus:true},{name:"Панда",emoji:"🐼",plus:true}
     ] },
     recreation: { title: "Хобби", emoji: "🎨", items: [
       {name:"Игры",emoji:"🎮"},{name:"Спорт",emoji:"⚽"},{name:"Музыка",emoji:"🎸"},{name:"Концерт",emoji:"🎤",plus:true},

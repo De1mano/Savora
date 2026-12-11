@@ -150,3 +150,17 @@
 .task-progress-meta{height:14px;min-height:14px;margin:0;align-items:center;overflow:hidden}
 .weekly-task .task-claim,.weekly-task .task-reward-done{height:42px;min-height:42px;margin:10px 0 0;align-self:stretch}
 .weekly-task .task-reward-done{display:flex;align-items:center;justify-content:center}
+
+
+/* Purchase history scrolls inside its own viewport, not the whole page. */
+.purchase-history-scroll{max-height:610px;overflow-y:auto;overscroll-behavior:contain;padding:2px 3px 4px;margin:0 -3px;scrollbar-width:thin}
+.purchase-history-scroll .history-row{margin-bottom:9px}
+.category-art{display:block;width:34px;height:34px;object-fit:contain;margin:0 auto 2px}
+.purchase-category-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:82px}
+.spending-summary{margin-top:16px}
+.spending-period-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.spending-period-tabs button{min-height:38px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.8);color:var(--text-secondary);font-weight:700}
+.spending-period-tabs button.active{border-color:var(--purple);background:var(--purple-soft);color:var(--purple)}
+.spending-period-total{color:var(--red,#cf4b5c);font-size:15px}
+.spending-vendors{margin-top:15px;padding-top:10px;border-top:1px solid var(--border)}
+.spending-vendors>strong{display:block;margin-bottom:5px;font-size:12px}
