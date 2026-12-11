@@ -116,3 +116,17 @@
 /* Statistics score banner without the extra rank caption */
 .compact-hero{min-height:205px;padding:22px 18px}
 .compact-hero .score-circle{margin:10px 0 0}
+
+/* Weekly SAVORA POINTS tasks and local diagnostics */
+.weekly-tasks-card,.intelligence-card{margin:16px 0}
+.points-wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 17px;padding:14px;border-radius:17px;background:linear-gradient(135deg,rgba(151,72,198,.1),rgba(224,197,244,.18))}
+.points-wallet>div{display:flex;flex-direction:column;gap:4px}.points-wallet small{font-size:10px;color:var(--text-secondary)}.points-wallet strong{font-size:22px;color:var(--purple)}
+.weekly-task-list{display:grid;gap:11px}.weekly-task{padding:14px;border:1px solid rgba(255,255,255,.94);border-radius:17px;background:rgba(248,244,251,.82)}
+.weekly-task-head{display:flex;align-items:center;gap:10px}.weekly-task-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:rgba(143,67,185,.1);font-size:21px}
+.weekly-task-title{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}.weekly-task-title strong{font-size:13px}.weekly-task-title small{white-space:nowrap;color:var(--purple);font-weight:800}
+.weekly-task>p{margin:9px 0;color:var(--text-secondary);font-size:11px;line-height:1.45}
+.task-progress-track{height:7px;overflow:hidden;border-radius:99px;background:rgba(130,96,150,.13)}.task-progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b36be0,#7e2db9)}
+.task-progress-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:var(--text-secondary);font-size:10px}.task-progress-meta b{color:var(--purple)}
+.weekly-task .task-claim{width:100%;margin-top:12px;min-height:42px}.task-claimed{opacity:.72}.task-reward-done{display:block;margin-top:10px;color:#238b68;font-size:11px;font-weight:800}
+.intelligence-card>strong{display:block;margin:8px 0;font-size:14px}.intelligence-findings{padding-left:18px;margin:12px 0;color:var(--text);font-size:12px;line-height:1.6}.intelligence-findings li+li{margin-top:7px}
+.intelligence-card>.helper-text:last-child{display:block;margin-top:12px;font-size:10px}
