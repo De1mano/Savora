@@ -523,7 +523,7 @@ test("weekly tasks require purchases spread across several days, not claimed sav
   assert.equal(app.window.SavoraTasks.getWeekly().every(task => !task.complete), true);
   app.window.SavoraStore.update(data => {
     for (let day=0;day<4;day++) {
-      for (let n=0;n<(day===0?2:1);n++) {
+      for (let n=0;n<(day===0?3:1);n++) {
         const date=new Date(start);date.setDate(date.getDate()+day);date.setHours(13+n,0,0,0);
         data.purchases.push({id:"purchase-"+day+"-"+n,name:"Покупка",price:100,category:"ordinary",createdAt:date.toISOString()});
       }
