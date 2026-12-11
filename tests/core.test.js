@@ -445,8 +445,8 @@ test("dream catalog uses the requested names and removes outdated labels", () =>
   assert.ok(!names("travel").includes("Автопутешествие"));
   assert.ok(!names("travel").some(name => /вилла|Ford Bronco/i.test(name)));
   assert.ok(names("transport").includes("Tesla Model S"));
-  assert.ok(names("transport").includes("Ferrari Purosangue"));
-  assert.notEqual(catalog.transport.items.find(item=>item.name==="Tesla Model S").avatar,catalog.transport.items.find(item=>item.name==="Ferrari Purosangue").avatar);
+  assert.ok(names("transport").includes("Кроссовер"));
+  assert.notEqual(catalog.transport.items.find(item=>item.name==="Tesla Model S").avatar,catalog.transport.items.find(item=>item.name==="Кроссовер").avatar);
   assert.ok(names("technology").includes("Наушники"));
   assert.ok(catalog.technology.items.find(item=>item.name==="Смарт-часы").avatar);
   assert.ok(catalog.technology.items.find(item=>item.name==="Планшет").avatar);
