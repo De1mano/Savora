@@ -164,3 +164,22 @@
 .spending-period-total{color:var(--red,#cf4b5c);font-size:15px}
 .spending-vendors{margin-top:15px;padding-top:10px;border-top:1px solid var(--border)}
 .spending-vendors>strong{display:block;margin-bottom:5px;font-size:12px}
+
+.home-dream-carousel{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:3px 2px 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.home-dream-carousel::-webkit-scrollbar{display:none}
+.home-dream-carousel .dream-preview{flex:0 0 min(86%,390px);min-width:0;scroll-snap-align:start;margin:0;cursor:grab}
+.spending-data-row{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(88px,auto);align-items:center;gap:8px;padding:12px 0}
+.spending-data-row>span{min-width:0}
+.spending-count{display:block;text-align:center;color:var(--text-secondary);font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.spending-data-row>b{justify-self:end;white-space:nowrap}
+.spending-vendors{margin-top:13px;padding-top:12px;border-top:1px solid var(--border)}
+.spending-vendors>strong{display:block;margin-bottom:4px;font-size:12px}
+.spending-vendor-row{padding:9px 0}
+.purchase-history-scroll{overscroll-behavior-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+.history-page-top{position:fixed;right:max(18px,calc((100vw - 590px)/2 + 18px));bottom:92px;z-index:25;width:46px;height:46px;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:linear-gradient(145deg,#a94be5,#7815bd);color:#fff;font-size:25px;font-weight:800;box-shadow:0 9px 24px rgba(95,35,130,.28);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.history-page-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.achievement-card[role="button"]{cursor:pointer}
+.achievement-card[role="button"]:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.achievement-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;height:28px;min-height:28px;max-height:28px;line-height:1.4}
+.achievement-modal{max-height:min(80dvh,520px);overflow-y:auto}
+@media(max-width:370px){.spending-data-row{grid-template-columns:minmax(0,1fr) 48px minmax(78px,auto);gap:5px}.spending-data-row>b{font-size:12px}.history-page-top{right:14px;bottom:88px}}
