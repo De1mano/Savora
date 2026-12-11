@@ -4,7 +4,8 @@
   const RECOVERY_KEY = "savora_recovery_copy_v1";
   const initialData = {
     purchases: [], savings: [], dreams: [],
-    settings: { monthlyGoal: 10000, currency: "₽", plan: "free" }
+    settings: { monthlyGoal: 10000, currency: "₽", plan: "free" },
+    points: { lifetimeEarned: 0, balance: 0, ledger: [], claimed: [] }
   };
   let recoveryStatus = "ok";
   const makeId = () => (window.crypto && crypto.randomUUID)
@@ -58,7 +59,15 @@
       return { ...dream, id: safeId(dream.id), createdAt: safeDate(dream.createdAt), name: dream.name.trim(), target, current, deadline, category: categories.includes(dream.category) ? dream.category : "other", emoji: typeof dream.emoji === "string" && dream.emoji.length <= 64 ? dream.emoji : "✨", history };
     });
 
-    return { ...initialData, ...data, settings, purchases, savings, dreams };
+    const rawPoints = data.points && typeof data.points === "object" ? data.points : {};
+    const ledger = (Array.isArray(rawPoints.ledger) ? rawPoints.ledger : []).filter(item => item && typeof item === "object" && Number.isFinite(Number(item.amount)) && Number(item.amount) > 0).map(item => ({ ...item, amount: Number(item.amount), createdAt: safeDate(item.createdAt), type: item.type === "spend" ? "spend" : "earn" }));
+    const points = {
+      lifetimeEarned: Math.max(0, Number(rawPoints.lifetimeEarned) || 0),
+      balance: Math.max(0, Number(rawPoints.balance) || 0),
+      ledger,
+      claimed: [...new Set((Array.isArray(rawPoints.claimed) ? rawPoints.claimed : []).filter(item => typeof item === "string" && item.length <= 100))]
+    };
+    return { ...initialData, ...data, settings, purchases, savings, dreams, points };
   }
 
   function load() {
