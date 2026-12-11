@@ -20,9 +20,9 @@ function createApp(seed = {}) {
     alert() {}, setTimeout, clearTimeout
   });
   context.window = context;
-  for (const file of ["js/storage.js", "js/purchases.js", "js/dreams.js", "js/statistics.js"]) {
+  for (const file of ["js/storage.js", "js/purchases.js", "js/dreams.js", "js/statistics.js", "js/tasks.js", "js/intelligence.js"]) {
     vm.runInContext(read(file), context, { filename: file });
-    for (const key of ["SavoraStore", "SavoraPurchases", "SavoraDreams", "SavoraStats"]) {
+    for (const key of ["SavoraStore", "SavoraPurchases", "SavoraDreams", "SavoraStats", "SavoraTasks", "SavoraIntelligence"]) {
       if (context.window[key]) context[key] = context.window[key];
     }
   }
@@ -442,17 +442,21 @@ test("dream catalog uses the requested names and removes outdated labels", () =>
   const catalog = app.window.SavoraDreams.getCatalog();
   const names = key => catalog[key].items.map(item => item.name);
   assert.ok(names("travel").includes("Путешествия"));
+  assert.ok(!names("travel").includes("Автопутешествие"));
   assert.ok(!names("travel").some(name => /вилла|Ford Bronco/i.test(name)));
   assert.ok(names("transport").includes("Электромобиль"));
   assert.ok(names("transport").includes("Кроссовер"));
   assert.ok(!names("transport").some(name => /Tesla|Ford Bronco/i.test(name)));
+  assert.ok(names("technology").includes("Наушники"));
+  assert.ok(names("technology").includes("Компьютер"));
+  assert.ok(names("technology").includes("Телевизор"));
   assert.ok(names("technology").includes("Консоль"));
   assert.ok(names("technology").includes("VR-шлем"));
   assert.ok(names("accessories").includes("Сумка"));
   assert.ok(names("accessories").includes("Кольцо"));
   assert.ok(names("accessories").includes("Украшение"));
   assert.ok(!names("home").includes("Геймерское кресло «СТУЛ»"));
-  assert.ok(names("home").includes("Стул"));
+  assert.ok(names("home").includes("Компьютерное кресло"));
   assert.ok(names("recreation").includes("Барабаны"));
 });
 
@@ -489,7 +493,7 @@ test("marketplace chooser uses the current SAVORA glass layout and accessible la
 test("requested dream illustrations are wired to dedicated SVG assets", () => {
   const appSource = read("js/app.js");
   const dreamSource = read("js/dreams.js");
-  const ids = ["travel-sunset-car","electric-car","crossover-coupe","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums"];
+  const ids = ["travel-sunset-car","electric-car","crossover-coupe","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums","wireless-earbuds-case","gaming-pc-case","modern-tv"];
   for (const id of ids) {
     assert.ok(appSource.includes("avatar:"+id), "app avatar mapping: "+id);
     assert.ok(dreamSource.includes("avatar:"+id), "catalog avatar: "+id);
@@ -507,4 +511,55 @@ test("custom avatar identifiers survive save and backup restore", () => {
   const restored = createApp();
   restored.window.SavoraStore.importData(backup);
   assert.equal(restored.window.SavoraStore.getData().dreams[0].emoji, "avatar:travel-sunset-car");
+});
+
+
+test("weekly tasks require purchases spread across several days, not claimed savings", () => {
+  const app = createApp();
+  const start = new Date(); start.setHours(12,0,0,0); start.setDate(start.getDate()-((start.getDay()+6)%7));
+  app.window.SavoraStore.update(data => {
+    data.savings.push({id:"fake-saving",name:"Заявленная экономия",amount:999999,createdAt:new Date().toISOString()});
+  });
+  assert.equal(app.window.SavoraTasks.getWeekly().every(task => !task.complete), true);
+  app.window.SavoraStore.update(data => {
+    for (let day=0;day<4;day++) {
+      for (let n=0;n<(day===0?2:1);n++) {
+        const date=new Date(start);date.setDate(date.getDate()+day);date.setHours(13+n,0,0,0);
+        data.purchases.push({id:"purchase-"+day+"-"+n,name:"Покупка",price:100,category:"ordinary",createdAt:date.toISOString()});
+      }
+    }
+  });
+  const tasks=app.window.SavoraTasks.getWeekly();
+  assert.equal(tasks.length,3);
+  assert.equal(tasks.every(task=>task.complete),true);
+  const reward=app.window.SavoraTasks.claim(tasks[0].id);
+  assert.equal(reward,tasks[0].reward);
+  assert.equal(app.window.SavoraTasks.getWallet().balance,reward);
+  assert.equal(app.window.SavoraTasks.getWallet().lifetimeEarned,reward);
+  assert.throws(()=>app.window.SavoraTasks.claim(tasks[0].id),/уже получена/);
+});
+
+test("weekly tasks are rotated from the current week and PLUS exposes the category challenge", () => {
+  const app=createApp();
+  app.window.SavoraStore.update(data=>{data.settings.plan="plus";});
+  const start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-((start.getDay()+6)%7));
+  app.window.SavoraStore.update(data=>{
+    for(let day=0;day<4;day++)for(let n=0;n<2;n++){const date=new Date(start);date.setDate(date.getDate()+day);date.setHours(10+n,0,0,0);data.purchases.push({id:"plus-"+day+"-"+n,name:"Покупка",price:100,category:n?"food":"ordinary",createdAt:date.toISOString()});}
+  });
+  assert.ok(app.window.SavoraTasks.getWeekly().some(task=>task.plusOnly));
+});
+
+test("local diagnostics stays descriptive on a short sample and adds cautious comparisons later", () => {
+  const app=createApp();
+  const now=new Date();
+  app.window.SavoraStore.update(data=>{
+    for(let day=0;day<5;day++){const date=new Date(now);date.setDate(date.getDate()-day);data.purchases.push({id:"short-"+day,name:"Покупка",price:100,category:"food",createdAt:date.toISOString()});}
+  });
+  assert.equal(app.window.SavoraIntelligence.analyze().level,"basic");
+  app.window.SavoraStore.update(data=>{
+    for(let day=5;day<16;day++){const date=new Date(now);date.setDate(date.getDate()-day);data.purchases.push({id:"long-"+day,name:"Покупка",price:100,category:"food",createdAt:date.toISOString()});}
+  });
+  const report=app.window.SavoraIntelligence.analyze();
+  assert.equal(report.level,"cautious");
+  assert.ok(report.findings.some(item=>item.includes("последние 7 дней")));
 });
