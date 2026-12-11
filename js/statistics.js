@@ -29,7 +29,7 @@
     });
     const categoryBreakdown = [...categoryTotals.values()].sort((a, b) => b.net - a.net);
     const marketplaceTotals = new Map();
-    purchases.forEach(item => {
+    purchases.filter(item => item.category === "marketplace").forEach(item => {
       const key = typeof item.marketplace === "string" && item.marketplace.trim() ? item.marketplace.trim() : "Без площадки";
       const row = marketplaceTotals.get(key) || { marketplace: key, gross: 0, refunded: 0, net: 0, purchases: 0 };
       const returned = (item.refundHistory || []).reduce((sum, refund) => sum + Number(refund.amount || 0), 0);
