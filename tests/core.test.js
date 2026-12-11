@@ -528,6 +528,15 @@ test("custom avatar identifiers survive save and backup restore", () => {
 });
 
 
+test("review-day progress survives normalization and backup restore", () => {
+  const app = createApp();
+  app.window.SavoraTasks.recordReview();
+  const day = app.window.SavoraStore.getData().points.reviewDays[0];
+  const restored = createApp();
+  restored.window.SavoraStore.importData(app.window.SavoraStore.exportData());
+  assert.deepEqual(restored.window.SavoraStore.getData().points.reviewDays, [day]);
+});
+
 test("weekly statistics review task counts distinct days, not passive time", () => {
   const app = createApp();
   const day = new Date().toISOString().slice(0, 10);

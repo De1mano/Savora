@@ -65,7 +65,8 @@
       lifetimeEarned: Math.max(0, Number(rawPoints.lifetimeEarned) || 0),
       balance: Math.max(0, Number(rawPoints.balance) || 0),
       ledger,
-      claimed: [...new Set((Array.isArray(rawPoints.claimed) ? rawPoints.claimed : []).filter(item => typeof item === "string" && item.length <= 100))]
+      claimed: [...new Set((Array.isArray(rawPoints.claimed) ? rawPoints.claimed : []).filter(item => typeof item === "string" && item.length <= 100))],
+      reviewDays: [...new Set((Array.isArray(rawPoints.reviewDays) ? rawPoints.reviewDays : []).filter(item => typeof item === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(item)))].slice(-90)
     };
     return { ...initialData, ...data, settings, purchases, savings, dreams, points };
   }
