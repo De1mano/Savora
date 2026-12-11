@@ -11,10 +11,13 @@
       {id:"observe-three-days",title:"Три дня наблюдений",icon:"🗓️",days:3,count:3,reward:25,description:"Фиксируй покупки в разные дни недели."},
       {id:"observe-four-days",title:"Неделя в фокусе",icon:"📘",days:4,count:4,reward:35,description:"Запиши покупки минимум в четыре разных дня."},
       {id:"steady-records",title:"Последовательный учёт",icon:"📍",days:3,count:5,reward:35,description:"Сохрани пять покупок, распределённых минимум на три дня."},
-      {id:"detailed-review",title:"Подробная картина",icon:"🔎",days:4,count:6,reward:45,description:"Сохрани шесть покупок в четыре разных дня и используй категории.",plusOnly:true}
+      {id:"review-records",title:"Внимательный учёт",icon:"🧾",days:4,count:5,reward:40,description:"Сохрани пять покупок в четыре разных дня."},
+      {id:"weekly-rhythm",title:"Ритм недели",icon:"📅",days:4,count:6,reward:45,description:"Сохрани шесть покупок, распределённых минимум на четыре дня."},
+      {id:"detailed-review",title:"Подробная картина",icon:"🔎",days:4,count:6,reward:45,description:"Сохрани шесть покупок в четыре разных дня и используй минимум две категории.",plusOnly:true}
     ];
-    const n=Math.floor(start.getTime()/(7*DAY)),free=pool.filter(t=>!t.plusOnly),source=plus?pool:free;
-    const selected=[source[n%source.length],source[(n+1)%source.length],source[(n+2)%source.length]];
+    const n=Math.floor(start.getTime()/(7*DAY)),free=pool.filter(t=>!t.plusOnly);
+    const rotating=[free[n%free.length],free[(n+1)%free.length]];
+    const selected=plus?[pool.find(t=>t.plusOnly),...rotating]:[...rotating,free[(n+2)%free.length]];
     const claimed=data.points&&Array.isArray(data.points.claimed)?data.points.claimed:[];
     return [...new Map(selected.map(t=>[t.id,t])).values()].map(t=>{
       const complete=days.size>=t.days&&purchases.length>=t.count&&(!t.plusOnly||categories.size>=2),wasClaimed=claimed.includes(key+":"+t.id);
