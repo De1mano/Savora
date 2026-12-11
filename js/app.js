@@ -15,8 +15,8 @@
     "avatar:travel-sunset-car":"travel-sunset-car.svg",
     "avatar:electric-car":"tesla-model-s.svg",
     "avatar:tesla-model-s":"tesla-model-s.svg",
-    "avatar:crossover-coupe":"crossover-coupe.svg",
-    "avatar:ferrari-purosangue":"crossover-coupe.svg",
+    "avatar:crossover-coupe":"ferrari-purosangue.svg",
+    "avatar:ferrari-purosangue":"ferrari-purosangue.svg",
     "avatar:rtx-graphics-card":"rtx-graphics-card.svg",
     "avatar:white-console":"white-console.svg",
     "avatar:vr-headset":"vr-headset.svg",
@@ -266,5 +266,6 @@
   }
   document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b&&b.dataset.page==="plans")SavoraNavigation.setPage("plans");});
   window.addEventListener("savora:navigate",render);
+  if(SavoraNavigation.getPage()==="statistics")SavoraTasks.recordReview();
   render();
 })();

@@ -27,7 +27,7 @@
     });
   }
   function claim(id){const key=weekKey(),task=getWeekly().find(t=>t.id===id);if(!task||!task.complete||task.claimed)throw new Error("Задание ещё не выполнено или награда уже получена.");SavoraStore.update(data=>{if(!data.points)data.points={lifetimeEarned:0,balance:0,ledger:[],claimed:[]};const claimKey=key+":"+task.id;if(data.points.claimed.includes(claimKey))throw new Error("Награда уже получена.");data.points.lifetimeEarned+=task.reward;data.points.balance+=task.reward;data.points.claimed.push(claimKey);data.points.ledger.unshift({id:"task-"+claimKey,type:"earn",taskId:task.id,amount:task.reward,createdAt:new Date().toISOString(),week:key});});return task.reward;}
-  function recordReview(){const today=new Date().toISOString().slice(0,10);SavoraStore.update(data=>{if(!data.points)data.points={lifetimeEarned:0,balance:0,ledger:[],claimed:[]};if(!Array.isArray(data.points.reviewDays))data.points.reviewDays=[];if(!data.points.reviewDays.includes(today))data.points.reviewDays.push(today);});}
+  function recordReview(){const now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");SavoraStore.update(data=>{if(!data.points)data.points={lifetimeEarned:0,balance:0,ledger:[],claimed:[]};if(!Array.isArray(data.points.reviewDays))data.points.reviewDays=[];if(!data.points.reviewDays.includes(today))data.points.reviewDays.push(today);});}
   function getWallet(){const p=SavoraStore.getData().points||{};return{lifetimeEarned:Number(p.lifetimeEarned||0),balance:Number(p.balance||0)};}
   window.SavoraTasks={getWeekly,claim,getWallet,weekKey,recordReview};
 })();

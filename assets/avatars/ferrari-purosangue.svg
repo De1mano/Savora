@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#f5e4ff"/><stop offset="1" stop-color="#c9a1ef"/></linearGradient><linearGradient id="r" x2=".2" y2="1"><stop stop-color="#ff7c85"/><stop offset=".32" stop-color="#ef263d"/><stop offset=".72" stop-color="#b60925"/><stop offset="1" stop-color="#650b24"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#8292ad"/><stop offset="1" stop-color="#151c2e"/></linearGradient><radialGradient id="w"><stop offset=".2" stop-color="#d8dbe4"/><stop offset=".22" stop-color="#242a38"/><stop offset=".7" stop-color="#101522"/><stop offset=".84" stop-color="#aab0c0"/><stop offset="1" stop-color="#252b3a"/></radialGradient><filter id="s"><feGaussianBlur stdDeviation="12"/></filter></defs><rect width="512" height="512" rx="70" fill="url(#b)"/><ellipse cx="260" cy="390" rx="190" ry="25" fill="#60447f" opacity=".3" filter="url(#s)"/><path d="M54 322 75 275q12-28 43-35l42-13 50-50q22-22 57-22h89q32 0 52 25l47 53q29 9 38 38l7 42-18 27H65Z" fill="url(#r)" stroke="#8e142b" stroke-width="5"/><path d="m177 226 45-43q15-15 43-15h85q22 0 37 19l32 41Z" fill="url(#g)" stroke="#ffb2b8" stroke-width="5"/><path d="m231 185-33 43h-26l43-42Zm116-17 40 59h-45l-34-59Z" fill="#b8c9df" opacity=".35"/><path d="M68 309q65-22 118-14l198 2q55 2 73 21l-4 30H72Z" fill="#fa4a5d" opacity=".5"/><path d="M55 323h53l-12 16H55Zm370-4h43l17 18h-52Z" fill="#fff2f3"/><circle cx="151" cy="359" r="49" fill="#1d2230"/><circle cx="151" cy="359" r="35" fill="url(#w)"/><circle cx="151" cy="359" r="8" fill="#e3e6ef"/><circle cx="381" cy="359" r="49" fill="#1d2230"/><circle cx="381" cy="359" r="35" fill="url(#w)"/><circle cx="381" cy="359" r="8" fill="#e3e6ef"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8efff"/><stop offset="1" stop-color="#c7a0e8"/></linearGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#ff9a9f"/><stop offset=".18" stop-color="#ed3348"/><stop offset=".55" stop-color="#c20d2b"/><stop offset=".84" stop-color="#760c25"/><stop offset="1" stop-color="#420d20"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8197b0"/><stop offset=".48" stop-color="#34445a"/><stop offset="1" stop-color="#101b2b"/></linearGradient>
+ <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#8793a7"/><stop offset="1" stop-color="#e8edf5"/></linearGradient>
+ <radialGradient id="rim"><stop offset="0" stop-color="#f3f5fa"/><stop offset=".13" stop-color="#6b7486"/><stop offset=".2" stop-color="#1b2230"/><stop offset=".72" stop-color="#141a27"/><stop offset=".82" stop-color="#c4cbd7"/><stop offset=".9" stop-color="#465064"/><stop offset="1" stop-color="#101622"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<rect width="512" height="512" rx="68" fill="url(#bg)"/>
+<ellipse cx="260" cy="397" rx="192" ry="17" fill="#453257" opacity=".3" filter="url(#shadow)"/>
+<!-- Purosangue-inspired high-performance luxury SUV, true elevated ride height and long fastback roof -->
+<path d="M43 326 58 297q10-21 34-28l67-18 50-56q22-25 55-28l80-4q35-1 59 23l47 48 27 9q20 7 27 27l11 39-17 30H56Z" fill="url(#paint)" stroke="#690d27" stroke-width="4.5" stroke-linejoin="round"/>
+<!-- upper glasshouse with tall windshield and descending rear -->
+<path d="m171 251 54-61q16-18 43-20l74-3q26 0 44 20l39 48-13 22-241 3Z" fill="url(#glass)" stroke="#f4a6b0" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="m276 171-3 88m-47-67-40 51m157-72 41 66" fill="none" stroke="#a9bacd" stroke-width="3.5" opacity=".65"/>
+<path d="M269 170q22-10 57-9 37 1 54 17" fill="none" stroke="#ffd0d3" stroke-width="3" opacity=".8"/>
+<!-- sculpted shoulder, door crease, lower carbon sill -->
+<path d="M67 298q73-25 155-22l175 1q48 1 75 20" fill="none" stroke="#ffb5bc" stroke-width="3" opacity=".8"/>
+<path d="M207 282 200 329m93-47-2 47m92-44 12 40" fill="none" stroke="#6b1027" stroke-width="2.5" opacity=".55"/>
+<path d="M69 337h379l-10 17H74Z" fill="#281927"/>
+<path d="M80 341h360" stroke="#e8b6bd" stroke-width="2" opacity=".45"/>
+<!-- signature narrow lamps and front grille -->
+<path d="m43 313 47-11 13 4-36 13H48Z" fill="#f3f6ff"/>
+<path d="m434 301 44 8 7 8-47-3Z" fill="#fff0f2"/>
+<path d="M47 330q13 5 35 1l-9 10H54Z" fill="#222431"/>
+<path d="M451 327h31l-5 12h-30Z" fill="#2a1c2a"/>
+<!-- detailed alloy wheels -->
+<g><circle cx="151" cy="350" r="48" fill="#111723"/><circle cx="151" cy="350" r="39" fill="url(#rim)"/><circle cx="151" cy="350" r="27" fill="none" stroke="#aeb7c6" stroke-width="2"/>
+<g stroke="#dce1ea" stroke-width="3" stroke-linecap="round"><path d="M151 324v52M125 350h52M133 332l36 36m0-36-36 36M141 326l20 48m-20 0 20-48"/></g><circle cx="151" cy="350" r="6" fill="#e9edf4"/></g>
+<g><circle cx="382" cy="350" r="48" fill="#111723"/><circle cx="382" cy="350" r="39" fill="url(#rim)"/><circle cx="382" cy="350" r="27" fill="none" stroke="#aeb7c6" stroke-width="2"/>
+<g stroke="#dce1ea" stroke-width="3" stroke-linecap="round"><path d="M382 324v52m-26-26h52m-44-18 36 36m0-36-36 36m8-42 20 48m-20 0 20-48"/></g><circle cx="382" cy="350" r="6" fill="#e9edf4"/></g>
+<path d="M61 367h416" stroke="#4a182b" stroke-width="3" opacity=".5"/>
+</svg>
