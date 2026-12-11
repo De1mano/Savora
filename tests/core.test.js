@@ -444,10 +444,12 @@ test("dream catalog uses the requested names and removes outdated labels", () =>
   assert.ok(names("travel").includes("Путешествия"));
   assert.ok(!names("travel").includes("Автопутешествие"));
   assert.ok(!names("travel").some(name => /вилла|Ford Bronco/i.test(name)));
-  assert.ok(names("transport").includes("Электромобиль"));
-  assert.ok(names("transport").includes("Кроссовер"));
-  assert.ok(!names("transport").some(name => /Tesla|Ford Bronco/i.test(name)));
+  assert.ok(names("transport").includes("Tesla Model S"));
+  assert.ok(names("transport").includes("Ferrari Purosangue"));
+  assert.notEqual(catalog.transport.items.find(item=>item.name==="Tesla Model S").avatar,catalog.transport.items.find(item=>item.name==="Ferrari Purosangue").avatar);
   assert.ok(names("technology").includes("Наушники"));
+  assert.ok(catalog.technology.items.find(item=>item.name==="Смарт-часы").avatar);
+  assert.ok(catalog.technology.items.find(item=>item.name==="Планшет").avatar);
   assert.ok(names("technology").includes("Компьютер"));
   assert.ok(names("technology").includes("Телевизор"));
   assert.ok(names("technology").includes("Консоль"));
@@ -493,7 +495,7 @@ test("marketplace chooser uses the current SAVORA glass layout and accessible la
 test("requested dream illustrations are wired to dedicated SVG assets", () => {
   const appSource = read("js/app.js");
   const dreamSource = read("js/dreams.js");
-  const ids = ["travel-sunset-car","electric-car","crossover-coupe","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums","wireless-earbuds-case","gaming-pc-case","modern-tv"];
+  const ids = ["travel-sunset-car","tesla-model-s","ferrari-purosangue","smartwatch","tablet","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums","wireless-earbuds-case","gaming-pc-case","modern-tv"];
   for (const id of ids) {
     assert.ok(appSource.includes("avatar:"+id), "app avatar mapping: "+id);
     assert.ok(dreamSource.includes("avatar:"+id), "catalog avatar: "+id);
@@ -562,4 +564,16 @@ test("local diagnostics stays descriptive on a short sample and adds cautious co
   const report=app.window.SavoraIntelligence.analyze();
   assert.equal(report.level,"cautious");
   assert.ok(report.findings.some(item=>item.includes("последние 7 дней")));
+});
+
+
+test("marketplace category statistics identify each actual marketplace", () => {
+  const app=createApp();
+  app.window.SavoraStore.update(data=>{data.settings.plan="plus";});
+  app.window.SavoraPurchases.addPurchase("Наушники",5000,"Ozon","marketplace");
+  app.window.SavoraPurchases.addPurchase("Книга",1200,"Wildberries","marketplace");
+  app.window.SavoraPurchases.addPurchase("Продукты",900,"","ordinary");
+  const stats=app.window.SavoraStats.getStats();
+  assert.deepEqual(Array.from(stats.marketplaceBreakdown, item=>item.marketplace),["Ozon","Wildberries"]);
+  assert.equal(stats.marketplaceBreakdown.reduce((sum,item)=>sum+item.purchases,0),2);
 });
