@@ -22,7 +22,10 @@
     "avatar:gold-necklace":"gold-necklace.svg",
     "avatar:gaming-chair":"gaming-chair.svg",
     "avatar:hot-air-balloon":"hot-air-balloon.svg",
-    "avatar:electronic-drums":"electronic-drums.svg"
+    "avatar:electronic-drums":"electronic-drums.svg",
+    "avatar:wireless-earbuds-case":"wireless-earbuds-case.svg",
+    "avatar:gaming-pc-case":"gaming-pc-case.svg",
+    "avatar:modern-tv":"modern-tv.svg"
   };
   const avatarMarkup = (value, className="category-emoji") => {
     const file=avatarFiles[value];
