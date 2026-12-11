@@ -1,4 +1,4 @@
-const CACHE_NAME = "savora-shell-v27";
+const CACHE_NAME = "savora-shell-v28";
 const APP_SHELL = [
   "./",
   "./index.html",
