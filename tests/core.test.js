@@ -495,7 +495,7 @@ test("marketplace chooser uses the current SAVORA glass layout and accessible la
 test("requested dream illustrations are wired to dedicated SVG assets", () => {
   const appSource = read("js/app.js");
   const dreamSource = read("js/dreams.js");
-  const ids = ["travel-sunset-car","tesla-model-s","ferrari-purosangue","smartwatch","tablet","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums","wireless-earbuds-case","gaming-pc-case","modern-tv"];
+  const ids = ["travel-sunset-car","tesla-model-s","crossover-coupe","smartwatch","tablet","rtx-graphics-card","white-console","vr-headset","tracksuit","savora-bag","gold-necklace","gaming-chair","hot-air-balloon","electronic-drums","wireless-earbuds-case","gaming-pc-case","modern-tv"];
   for (const id of ids) {
     assert.ok(appSource.includes("avatar:"+id), "app avatar mapping: "+id);
     assert.ok(dreamSource.includes("avatar:"+id), "catalog avatar: "+id);
