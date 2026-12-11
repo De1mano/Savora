@@ -38,7 +38,7 @@
     const purchases = (Array.isArray(data.purchases) ? data.purchases : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
       Number.isFinite(Number(item.price)) && Number(item.price) > 0
-    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), price: Number(item.price), category: ["ordinary", "food", "marketplace", "transport", "services", "subscriptions"].includes(item.category) ? item.category : (item.marketplace ? "marketplace" : "ordinary"), marketplace: typeof item.marketplace === "string" && item.marketplace.length <= 40 ? item.marketplace : "", refundHistory: (Array.isArray(item.refundHistory) ? item.refundHistory : []).filter(refund => refund && Number.isFinite(Number(refund.amount)) && Number(refund.amount) > 0 && Number(refund.amount) <= Number(item.price)).map(refund => ({ id: safeId(refund.id), createdAt: safeDate(refund.createdAt), amount: Number(refund.amount), note: typeof refund.note === "string" ? refund.note.slice(0, 120) : "" })) }));
+    ).map(item => ({ ...item, id: safeId(item.id), createdAt: safeDate(item.createdAt), name: item.name.trim(), price: Number(item.price), category: ["ordinary", "food", "marketplace", "transport", "services", "subscriptions", "tobacco_alcohol", "health", "clothing"].includes(item.category) ? item.category : (item.marketplace ? "marketplace" : "ordinary"), marketplace: typeof item.marketplace === "string" && item.marketplace.length <= 40 ? item.marketplace : "", refundHistory: (Array.isArray(item.refundHistory) ? item.refundHistory : []).filter(refund => refund && Number.isFinite(Number(refund.amount)) && Number(refund.amount) > 0 && Number(refund.amount) <= Number(item.price)).map(refund => ({ id: safeId(refund.id), createdAt: safeDate(refund.createdAt), amount: Number(refund.amount), note: typeof refund.note === "string" ? refund.note.slice(0, 120) : "" })) }));
 
     const savings = (Array.isArray(data.savings) ? data.savings : []).filter(item =>
       item && typeof item === "object" && typeof item.name === "string" && item.name.trim() &&
@@ -54,7 +54,7 @@
       const history = (Array.isArray(dream.history) ? dream.history : []).filter(entry =>
         entry && typeof entry === "object" && Number.isFinite(Number(entry.amount)) && Number(entry.amount) > 0
       ).map(entry => ({ ...entry, id: safeId(entry.id), createdAt: safeDate(entry.createdAt), amount: Number(entry.amount) }));
-      const categories = ["travel", "transport", "technology", "accessories", "home", "recreation", "other"];
+      const categories = ["travel", "transport", "technology", "accessories", "home", "recreation", "pets", "other"];
       const deadline = safeDeadline(dream.deadline);
       return { ...dream, id: safeId(dream.id), createdAt: safeDate(dream.createdAt), name: dream.name.trim(), target, current, deadline, category: categories.includes(dream.category) ? dream.category : "other", emoji: typeof dream.emoji === "string" && dream.emoji.length <= 64 ? dream.emoji : "✨", history };
     });
@@ -131,7 +131,7 @@
     if (["other", "другой", "другая площадка / магазин", "другой маркетплейс"].includes(key)) return "Другие покупки";
     return String(value || "").trim().slice(0, 40) || "Без площадки";
   }
-  function addPurchase(purchase) { const normalized = { ...purchase, category: ["ordinary", "food", "marketplace", "transport", "services", "subscriptions"].includes(purchase.category) ? purchase.category : (purchase.marketplace ? "marketplace" : "ordinary"), marketplace: normalizeMarketplace(purchase.marketplace) }; update(current => current.purchases.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...normalized })); return true; }
+  function addPurchase(purchase) { const normalized = { ...purchase, category: ["ordinary", "food", "marketplace", "transport", "services", "subscriptions", "tobacco_alcohol", "health", "clothing"].includes(purchase.category) ? purchase.category : (purchase.marketplace ? "marketplace" : "ordinary"), marketplace: normalizeMarketplace(purchase.marketplace) }; update(current => current.purchases.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...normalized })); return true; }
   function addSaving(saving) { update(current => current.savings.unshift({ id: makeId(), createdAt: new Date().toISOString(), ...saving })); return true; }
   function addDream(dream) { update(current => current.dreams.unshift({ id: makeId(), createdAt: new Date().toISOString(), current: 0, history: [], ...dream })); return true; }
   function updateDream(id, changes) {

@@ -378,6 +378,18 @@ test("purchase, savings and dream amounts accept comma decimals", () => {
 });
 
 
+test("new PLUS spending categories are normalized and visible in category analytics", () => {
+  const app = createApp();
+  app.window.SavoraStore.update(data => { data.settings.plan = "plus"; });
+  for (const [name, category] of [["Сигареты", "tobacco_alcohol"], ["Аптека", "health"], ["Куртка", "clothing"]]) {
+    app.window.SavoraStore.addPurchase({ name, price: 100, category });
+  }
+  const rows = app.window.SavoraStats.getStats().categoryBreakdown;
+  assert.equal(rows.find(row => row.category === "tobacco_alcohol").label, "Табак и алкоголь");
+  assert.equal(rows.find(row => row.category === "health").label, "Здоровье и аптека");
+  assert.equal(rows.find(row => row.category === "clothing").label, "Одежда и обувь");
+});
+
 test("expanded purchase categories are stored and included in PLUS analytics", () => {
   const app = createApp();
   app.window.SavoraPurchases.addPurchase("Такси", 350, "", "transport");

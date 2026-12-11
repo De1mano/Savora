@@ -140,3 +140,13 @@
 .task-progress-track{flex:0 0 7px;margin-top:auto}
 .task-progress-meta{min-height:13px;align-items:center}
 .weekly-task .task-claim,.weekly-task .task-reward-done{flex:0 0 auto}
+
+
+/* Weekly task progress bars share a fixed baseline on every card. */
+.weekly-task{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:39px 50px 7px 14px 42px;align-content:stretch;gap:0;min-height:204px;box-sizing:border-box}
+.weekly-task-head{min-height:39px}
+.weekly-task>p{height:32px;min-height:32px;max-height:32px;margin:9px 0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.task-progress-track{height:7px;min-height:7px;margin:0;align-self:center}
+.task-progress-meta{height:14px;min-height:14px;margin:0;align-items:center;overflow:hidden}
+.weekly-task .task-claim,.weekly-task .task-reward-done{height:42px;min-height:42px;margin:10px 0 0;align-self:stretch}
+.weekly-task .task-reward-done{display:flex;align-items:center;justify-content:center}

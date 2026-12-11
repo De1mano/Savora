@@ -13,7 +13,7 @@
       alert("Укажи название товара и корректную цену.");
       return false;
     }
-    SavoraStore.addPurchase({ name: name.trim(), price: Number(price), category: ["ordinary", "food", "marketplace", "transport", "services", "subscriptions"].includes(category) ? category : "ordinary", marketplace: typeof marketplace === "string" ? marketplace.slice(0, 40) : "" });
+    SavoraStore.addPurchase({ name: name.trim(), price: Number(price), category: ["ordinary", "food", "marketplace", "transport", "services", "subscriptions", "tobacco_alcohol", "health", "clothing"].includes(category) ? category : "ordinary", marketplace: typeof marketplace === "string" ? marketplace.slice(0, 40) : "" });
     return true;
   }
 

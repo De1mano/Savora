@@ -18,10 +18,10 @@
     };
     const monthlySavings = savings.filter(inCurrentMonth).reduce((sum, item) => sum + Number(item.amount || 0), 0)
       + refundEvents.filter(inCurrentMonth).reduce((sum, item) => sum + Number(item.amount || 0), 0);
-    const categoryLabels = { ordinary: "Обычные покупки", food: "Еда и продукты", marketplace: "Маркетплейсы", transport: "Транспорт", services: "Услуги", subscriptions: "Подписки" };
+    const categoryLabels = { ordinary: "Обычные покупки", food: "Еда и продукты", marketplace: "Маркетплейсы", transport: "Транспорт", services: "Услуги", subscriptions: "Подписки", tobacco_alcohol: "Табак и алкоголь", health: "Здоровье и аптека", clothing: "Одежда и обувь" };
     const categoryTotals = new Map();
     purchases.forEach(item => {
-      const key = ["ordinary", "food", "marketplace", "transport", "services", "subscriptions"].includes(item.category) ? item.category : "ordinary";
+      const key = ["ordinary", "food", "marketplace", "transport", "services", "subscriptions", "tobacco_alcohol", "health", "clothing"].includes(item.category) ? item.category : "ordinary";
       const row = categoryTotals.get(key) || { category: key, label: categoryLabels[key], gross: 0, refunded: 0, net: 0, purchases: 0 };
       const returned = (item.refundHistory || []).reduce((sum, refund) => sum + Number(refund.amount || 0), 0);
       row.gross += Number(item.price || 0); row.refunded += returned; row.net += Math.max(0, Number(item.price || 0) - returned); row.purchases += 1;
