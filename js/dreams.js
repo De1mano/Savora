@@ -6,10 +6,10 @@
     ] },
     transport: { title: "Транспорт", emoji: "🚗", items: [
       {name:"Автомобиль",emoji:"🚗"},{name:"Велосипед",emoji:"🚲"},{name:"Лодка",emoji:"🚤"},{name:"Электросамокат",emoji:"🛴",plus:true},
-      {name:"Электромобиль",emoji:"🚘",avatar:"avatar:electric-car",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Кроссовер",emoji:"🏎️",avatar:"avatar:crossover-coupe",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
+      {name:"Tesla Model S",emoji:"🚘",avatar:"avatar:tesla-model-s",plus:true},{name:"Спорткар",emoji:"🏎️",plus:true},{name:"Ferrari Purosangue",emoji:"🏎️",avatar:"avatar:ferrari-purosangue",plus:true},{name:"Кемпер",emoji:"🚐",plus:true},{name:"Моторная яхта",emoji:"🛥️",plus:true}
     ] },
     technology: { title: "Технологии", emoji: "💻", items: [
-      {name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Смарт-часы",emoji:"⌚"},{name:"Планшет",emoji:"📲"},
+      {name:"Смартфон",emoji:"📱"},{name:"Ноутбук",emoji:"💻"},{name:"Смарт-часы",emoji:"⌚",avatar:"avatar:smartwatch"},{name:"Планшет",emoji:"📲",avatar:"avatar:tablet"},
       {name:"Наушники",emoji:"🎧",avatar:"avatar:wireless-earbuds-case",plus:true},{name:"Компьютер",emoji:"🖥️",avatar:"avatar:gaming-pc-case",plus:true},{name:"Телевизор",emoji:"📺",avatar:"avatar:modern-tv",plus:true},{name:"Видеокарта",emoji:"🖥️",avatar:"avatar:rtx-graphics-card",plus:true},{name:"Консоль",emoji:"🎮",avatar:"avatar:white-console",plus:true},{name:"Современный кинотеатр",emoji:"🎞️",plus:true},{name:"VR-шлем",emoji:"🥽",avatar:"avatar:vr-headset",plus:true}
     ] },
     accessories: { title: "Аксессуары", emoji: "👜", items: [
