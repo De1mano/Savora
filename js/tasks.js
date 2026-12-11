@@ -1,0 +1,27 @@
+(function () {
+  const DAY=86400000;
+  function monday(date=new Date()){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
+  function weekKey(date=new Date()){const d=monday(date);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function getWeekly(){
+    const data=SavoraStore.getData(),now=new Date(),start=monday(now),key=weekKey(now);
+    const purchases=(data.purchases||[]).filter(item=>{const d=new Date(item.createdAt);return Number.isFinite(d.getTime())&&d>=start&&d<new Date(start.getTime()+7*DAY);});
+    const days=new Set(purchases.map(item=>{const d=new Date(item.createdAt);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}));
+    const categories=new Set(purchases.map(item=>item.category||"ordinary")),plus=data.settings.plan==="plus";
+    const pool=[
+      {id:"observe-three-days",title:"Три дня наблюдений",icon:"🗓️",days:3,count:3,reward:25,description:"Фиксируй покупки в разные дни недели."},
+      {id:"observe-four-days",title:"Неделя в фокусе",icon:"📘",days:4,count:4,reward:35,description:"Запиши покупки минимум в четыре разных дня."},
+      {id:"steady-records",title:"Последовательный учёт",icon:"📍",days:3,count:5,reward:35,description:"Сохрани пять покупок, распределённых минимум на три дня."},
+      {id:"detailed-review",title:"Подробная картина",icon:"🔎",days:4,count:6,reward:45,description:"Сохрани шесть покупок в четыре разных дня и используй категории.",plusOnly:true}
+    ];
+    const n=Math.floor(start.getTime()/(7*DAY)),free=pool.filter(t=>!t.plusOnly),source=plus?pool:free;
+    const selected=[source[n%source.length],source[(n+1)%source.length],source[(n+2)%source.length]];
+    const claimed=data.points&&Array.isArray(data.points.claimed)?data.points.claimed:[];
+    return [...new Map(selected.map(t=>[t.id,t])).values()].map(t=>{
+      const complete=days.size>=t.days&&purchases.length>=t.count&&(!t.plusOnly||categories.size>=2),wasClaimed=claimed.includes(key+":"+t.id);
+      return {...t,complete,claimed:wasClaimed,progress:Math.min(100,Math.round(Math.min(days.size/t.days,purchases.length/t.count,t.plusOnly?categories.size/2:1)*100)),progressLabel:days.size+"/"+t.days+" дней · "+purchases.length+"/"+t.count+" покупок"};
+    });
+  }
+  function claim(id){const key=weekKey(),task=getWeekly().find(t=>t.id===id);if(!task||!task.complete||task.claimed)throw new Error("Задание ещё не выполнено или награда уже получена.");SavoraStore.update(data=>{if(!data.points)data.points={lifetimeEarned:0,balance:0,ledger:[],claimed:[]};const claimKey=key+":"+task.id;if(data.points.claimed.includes(claimKey))throw new Error("Награда уже получена.");data.points.lifetimeEarned+=task.reward;data.points.balance+=task.reward;data.points.claimed.push(claimKey);data.points.ledger.unshift({id:"task-"+claimKey,type:"earn",taskId:task.id,amount:task.reward,createdAt:new Date().toISOString(),week:key});});return task.reward;}
+  function getWallet(){const p=SavoraStore.getData().points||{};return{lifetimeEarned:Number(p.lifetimeEarned||0),balance:Number(p.balance||0)};}
+  window.SavoraTasks={getWeekly,claim,getWallet,weekKey};
+})();
