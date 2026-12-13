@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#cbd5e4"/><stop offset="1" stop-color="#71829a"/></linearGradient><linearGradient id="shoe" x2="0" y2="1"><stop stop-color="#d7c2f3"/><stop offset="1" stop-color="#9868d1"/></linearGradient></defs>
+<ellipse cx="64" cy="111" rx="47" ry="7" fill="#5e477d" opacity=".13"/>
+<g transform="rotate(-25 43 47)"><rect x="39" y="18" width="8" height="60" rx="4" fill="url(#metal)"/><rect x="21" y="25" width="13" height="45" rx="5" fill="#8999af"/><rect x="52" y="25" width="13" height="45" rx="5" fill="#8999af"/><rect x="17" y="30" width="4" height="35" rx="2" fill="#5e7089"/><rect x="65" y="30" width="4" height="35" rx="2" fill="#5e7089"/></g>
+<g transform="translate(52 57)"><path d="M4 20c9 2 17-2 23-11l10 8c5 4 11 7 18 8l9 5c5 3 4 10-2 11H9C0 41-3 32 4 20Z" fill="url(#shoe)" stroke="#8055b6" stroke-width="2"/><path d="m25 14 12 11M19 20l12 10M13 25l12 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M5 36h55" stroke="#f9f6ff" stroke-width="3" stroke-linecap="round"/></g>
+</svg>
