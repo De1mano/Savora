@@ -10,7 +10,7 @@
   const total=purchases.reduce((s,p)=>s+netAmount(p),0),refunded=purchases.reduce((s,p)=>s+(Number(p.price)||0)-netAmount(p),0),findings=["За период сохранено "+purchases.length+" покупок на сумму "+money(total)+" с учётом возвратов."];
   if(refunded>0)findings.push("Учтено возвратов на "+money(refunded)+".");
   const categoryMap=new Map();
-  purchases.forEach(p=>{const key=Object.hasOwn(categoryLabels,p.category)?p.category:"ordinary",row=categoryMap.get(key)||{key,label:categoryLabels[key],count:0,amount:0};row.count++;row.amount+=netAmount(p);categoryMap.set(key,row);});
+  purchases.forEach(p=>{const key=Object.prototype.hasOwnProperty.call(categoryLabels,p.category)?p.category:"ordinary",row=categoryMap.get(key)||{key,label:categoryLabels[key],count:0,amount:0};row.count++;row.amount+=netAmount(p);categoryMap.set(key,row);});
   const categories=[...categoryMap.values()].sort((a,b)=>b.amount-a.amount),topCategories=categories.slice(0,5).map((row,i)=>({...row,rank:i+1,share:total?Math.round(row.amount/total*100):0}));
   if(topCategories.length)findings.push("Самая затратная категория — "+topCategories[0].label+": "+money(topCategories[0].amount)+" ("+topCategories[0].share+"% всех расходов).");
   const weekdays=Array.from({length:7},(_,day)=>{let occurrences=0;for(let d=new Date(start);d<=today;d.setDate(d.getDate()+1))if(d.getDay()===day)occurrences++;const items=purchases.filter(p=>new Date(p.createdAt).getDay()===day),amount=items.reduce((s,p)=>s+netAmount(p),0);return{day,name:dayNames[day],occurrences,count:items.length,amount,average:occurrences?amount/occurrences:0};}),weekdayRanking=[...weekdays].sort((a,b)=>b.average-a.average);
