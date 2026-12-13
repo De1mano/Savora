@@ -11,7 +11,7 @@
   const findings=["За период сохранено "+purchases.length+" покупок на сумму "+money(total)+" с учётом возвратов."];
   if(refunded>0)findings.push("Учтено возвратов на "+money(refunded)+".");
   const vendors=new Map();
-  purchases.forEach(p=>{const name=String(p.marketplace||p.provider||p.service||"").trim();if(!name)return;const row=vendors.get(name)||{name,count:0,amount:0,category:p.category||"ordinary"};row.count++;row.amount+=netAmount(p);vendors.set(name,row);});
+  purchases.forEach(p=>{const name=String(p.category==="marketplace"?p.marketplace:(p.provider||p.service||p.vendor||"")).trim();if(!name)return;const row=vendors.get(name)||{name,count:0,amount:0,category:p.category||"ordinary"};row.count++;row.amount+=netAmount(p);vendors.set(name,row);});
   const topProviders=[...vendors.values()].sort((a,b)=>b.amount-a.amount).slice(0,5).map((v,i)=>({...v,rank:i+1,share:total?Math.round(v.amount/total*100):0}));
   if(topProviders.length)findings.push("Самый затратный сервис или продавец — "+topProviders[0].name+": "+money(topProviders[0].amount)+" за "+topProviders[0].count+" покупок ("+topProviders[0].share+"% всех расходов).");
   const weekdays=Array.from({length:7},(_,day)=>{let occurrences=0;for(let d=new Date(start);d<=today;d.setDate(d.getDate()+1))if(d.getDay()===day)occurrences++;const items=purchases.filter(p=>new Date(p.createdAt).getDay()===day);return{day,name:dayNames[day],occurrences,count:items.length,amount:items.reduce((s,p)=>s+netAmount(p),0),average:occurrences?items.reduce((s,p)=>s+netAmount(p),0)/occurrences:0};});
