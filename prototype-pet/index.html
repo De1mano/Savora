@@ -40,7 +40,7 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.target.set
 const hemi=new THREE.HemisphereLight(0xfff1dc,0x64594b,1.7);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe6c2,2.7);sun.position.set(-4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const led=new THREE.PointLight(0xf0c58b,0,10);led.position.set(3.2,2.8,1);scene.add(led);
-const mat=(c,r=.78,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const mat=(c,r=.78,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,flatShading:true});
 const M={floor:mat('#9a8065'),wall:mat('#c9b99f'),trim:mat('#75614f'),wood:mat('#805c43'),fabric:mat('#b5a18a'),leaf:mat('#456b4b'),metal:mat('#59636a',.35,.55),white:mat('#f1eee4'),black:mat('#272a2c'),brown:mat('#75523a'),cream:mat('#d7c6a9'),orange:mat('#c87538'),pink:mat('#bd927d'),water:mat('#7da7ae',.22,.15)};
 function mesh(g,m,parent,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function ell(parent,m,x,y,z,sx,sy,sz){const o=mesh(new THREE.SphereGeometry(1,28,20),m,parent,x,y,z);o.scale.set(sx,sy,sz);return o}
@@ -217,7 +217,7 @@ function finMesh(parent,material,points,depth=.025){
 }
 function buildKoi(){
  const c=coatData();const g=new THREE.Group();animals.add(g);g.position.set(0,.15,-1.75);
- const bodyMat=new THREE.MeshStandardMaterial({map:makeFishPattern(c[2],c[3],c[4]),roughness:.48,metalness:.02});
+ const bodyMat=new THREE.MeshStandardMaterial({map:makeFishPattern(c[2],c[3],c[4]),roughness:.48,metalness:.02,flatShading:true});
  const body=mesh(new THREE.SphereGeometry(1,32,20),bodyMat,g,0,.95,0);body.scale.set(.43,.34,1.02);
  // Head tapers from body into a rounded snout; barbels are fine short filaments.
  ell(g,bodyMat,0,.94,.82,.30,.27,.35);
@@ -245,7 +245,7 @@ function makePythonPattern(base,mark){
 }
 function buildSnake(){
  const g=new THREE.Group();animals.add(g);const c=coatData();
- const skin=new THREE.MeshStandardMaterial({map:makePythonPattern(c[2],c[3]),roughness:.58});
+ const skin=new THREE.MeshStandardMaterial({map:makePythonPattern(c[2],c[3]),roughness:.58,flatShading:true});
  const belly=mat(c[3],.78),dark=mat(c[4],.62);
  // A broad, low spiral coil with a raised neck and distinct head; continuous tube mesh.
  const pts=[];for(let i=0;i<110;i++){const t=i/109,ang=t*Math.PI*4.15,r=.18+t*.82;pts.push(new THREE.Vector3(Math.cos(ang)*r,.34+Math.sin(t*Math.PI*2)*.10,Math.sin(ang)*r))}
