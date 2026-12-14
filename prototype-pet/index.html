@@ -75,42 +75,189 @@ function resetAnimal(){while(animals.children.length){const o=animals.children.p
 let selectedCoat='default';
 const coatOptions={mainecoon:[['black','Чёрный','#17191b','#333638','#b8a46b'],['blue','Голубой дым','#59616a','#aeb3b7','#c5b36f'],['red','Рыжий табби','#a95f2e','#e0a15e','#c5a54b'],['silver','Серебристый табби','#777d80','#d1d1cb','#b4a75d'],['cream','Кремовый','#c9ad84','#ead9b9','#b6a36a']],python:[['normal','Натуральный (коричневый)','#a97843','#d8b27b','#b9a36a'],['albino','Альбинос','#eee2cf','#fff4e5','#d9a5a5'],['banana','Банановый','#e2c36c','#f5e4a6','#bda66b'],['piebald','Пайболд','#e8e4d8','#faf8ef','#b8a06a'],['black','Тёмный шоколад','#4a3329','#806044','#b49a65']],koi:[['classic','Классический кои','#f3eee1','#d34b25','#a92d22'],['tancho','Танчо','#f4eee0','#d44732','#f4eee0'],['showa','Сёва','#eee9dc','#292b29','#c94332'],['gold','Золотой','#d9a73e','#f2d47b','#fff0ad'],['platinum','Платиновый','#e4e6e2','#f8f8f5','#c6d0d0']]};
 function coatData(){return (coatOptions[activeAnimal]||[]).find(x=>x[0]===selectedCoat)||coatOptions[activeAnimal]?.[0]}
-function buildMaineCoon(){const g=new THREE.Group();animals.add(g);const c=coatData(),fur=mat(c[2]),lightFur=mat(c[3]),cream=mat(activeAnimal==='mainecoon'&&selectedCoat==='black'?'#252729':'#e5d3b6'),dark=mat('#252525'),eye=mat(c[4],.25),pink=mat('#51474a');
-ell(g,fur,0,.88,0,.67,.72,.48);ell(g,cream,0,.88,.36,.38,.48,.18);ell(g,fur,0,1.82,.05,.62,.56,.5);
-ell(g,lightFur,0,1.4,.12,.68,.45,.5);for(const x of [-.4,.4]){const ear=mesh(new THREE.ConeGeometry(.19,.62,5),fur,g,x,2.28,-.02);ear.rotation.z=x<0?.2:-.2;mesh(new THREE.ConeGeometry(.09,.37,5),pink,g,x,2.31,.08).rotation.z=ear.rotation.z}
-for(const x of [-.23,.23]){ell(g,eye,x,1.91,.49,.09,.11,.05);ell(g,dark,x,1.91,.535,.025,.085,.015);ell(g,mat('#fff8e9'),x-.025,1.95,.55,.022,.025,.012)}
-ell(g,pink,0,1.7,.57,.07,.045,.04);for(const x of [-.4,.4])ell(g,cream,x,1.61,.42,.18,.12,.09);
-for(const x of [-.43,.43])for(const z of [-.25,.32])ell(g,fur,x,.27,z,.2,.29,.2);
-const tail=tube(g,[[.5,.68,-.25],[.92,.52,-.55],[1.16,.85,-.62],[1.02,1.25,-.5]],.14,fur);parts.tail=tail;
-for(let i=0;i<5;i++){const tuft=mesh(new THREE.ConeGeometry(.045,.28,5),lightFur,g,-.35+i*.17,2.23,.05);tuft.rotation.z=-.2}
-parts.body=g;parts.kind='cat';}
-function buildMacaw(){const g=new THREE.Group();animals.add(g);const white=mat('#f6f4eb'),ivory=mat('#e9e3d6'),beak=mat('#292b2b'),black=mat('#222222'),yellow=mat('#e3c64f');
-ell(g,white,0,1.25,0,.48,.7,.4);ell(g,ivory,0,1.93,.02,.37,.38,.34);ell(g,black,0,1.8,.28,.25,.19,.16);ell(g,beak,0,1.83,.43,.16,.2,.16);
-for(const x of [-.12,.12])ell(g,black,x,1.98,.31,.035,.04,.025);
-const wingL=new THREE.Group(),wingR=new THREE.Group();g.add(wingL,wingR);
-for(const [wing,side] of [[wingL,-1],[wingR,1]]){ell(wing,white,side*.36,1.36,0,.2,.43,.16);for(let i=0;i<5;i++){const feather=mesh(new THREE.ConeGeometry(.075,.6,6),i%2?white:ivory,wing,side*(.35+i*.055),1.05-i*.035,.02);feather.rotation.z=side*.15}}
-const tail=tube(g,[[0,.95,-.2],[0,.35,-.65],[.05,-.2,-.95]],.12,white);parts.wings=[wingL,wingR];parts.kind='bird';
-const perch=mesh(new THREE.CylinderGeometry(.07,.07,1.9,12),mat('#88613e'),g,0,.12,.15);perch.rotation.z=Math.PI/2;
-for(const x of [-.13,.13])tube(g,[[x,.82,.22],[x,.32,.22],[x,.18,.22]],.035,beak);
+function capsuleBetween(parent,material,a,b,radius,radial=8){
+ const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);
+ const mid=A.clone().add(B).multiplyScalar(.5);
+ const o=mesh(new THREE.CylinderGeometry(radius*.78,radius,d.length(),radial,1),material,parent,mid.x,mid.y,mid.z);
+ o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+ ell(parent,material,A.x,A.y,A.z,radius,radius,radius);
+ ell(parent,material,B.x,B.y,B.z,radius*.92,radius*.92,radius*.92);
+ return o;
 }
-function buildTurtle(){const g=new THREE.Group();animals.add(g);const shell=mat('#465b39'),scute=mat('#71804a'),skin=mat('#718c65'),dark=mat('#263b2c'),eye=mat('#171d17');
-ell(g,shell,0,.75,0,.8,.42,.66);ell(g,mat('#35462f'),0,.92,0,.72,.35,.6);
-for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const patch=ell(g,scute,Math.cos(a)*.42,1.03,Math.sin(a)*.34,.22,.07,.19);patch.rotation.y=-a}
-ell(g,skin,0,.77,.68,.29,.25,.42);ell(g,skin,0,.83,1.0,.28,.23,.27);for(const x of [-.14,.14])ell(g,eye,x,.9,1.21,.045,.05,.035,dark);
-const flippers=[];for(const [x,z,rot] of [[-.7,.45,-.5],[.7,.45,.5],[-.7,-.42,.5],[.7,-.42,-.5]]){const f=ell(g,skin,x,.52,z,.23,.1,.52);f.rotation.y=rot;flippers.push(f)}
-parts.flippers=flippers;parts.kind='turtle';}
-function buildKoi(){const c=coatData(),glass=new THREE.MeshPhysicalMaterial({color:'#d9edf0',transparent:true,opacity:.18,roughness:.08,metalness:.08});cube(room,mat('#52636a'),0,.38,-1.8,3.2,.12,1.8);const tankGlass=cube(room,glass,0,1.35,-1.8,3.2,1.9,1.8);tankGlass.material.side=THREE.DoubleSide;const water=mesh(new THREE.BoxGeometry(3.0,.08,1.65),mat('#6b9da5',.18,.08),room,0,.62,-1.8);const g=new THREE.Group();animals.add(g);g.position.z=-1.8;g.position.y=.2;const white=mat(c[2],.3),orange=mat(c[3],.38),red=mat(c[4],.35),black=mat('#292b29',.4);
-ell(g,white,0,.92,0,.48,.38,.98);ell(g,white,0,.96,.85,.33,.3,.38);ell(g,white,0,.93,1.12,.23,.2,.2);
-for(const x of [-.16,.16])ell(g,black,x,1.08,1.22,.045,.045,.03);
-const patches=[[-.2,1.2,.25,.22,.2], [.18,1.22,-.28,.22,.23],[-.16,1.24,-.65,.18,.2],[.12,1.2,.72,.15,.18]];for(let i=0;i<patches.length;i++){const [x,y,z,sx,sz]=patches[i];ell(g,i===2?red:orange,x,y,z,sx,.055,sz)}
-const tailL=ell(g,white,-.22,.9,-1.03,.22,.08,.4);tailL.rotation.z=-.3;const tailR=ell(g,white,.22,.9,-1.03,.22,.08,.4);tailR.rotation.z=.3;
-const finL=ell(g,orange,-.48,.72,.2,.28,.07,.42);finL.rotation.z=-.3;const finR=ell(g,orange,.48,.72,.2,.28,.07,.42);finR.rotation.z=.3;
-parts.tail=[tailL,tailR];parts.fins=[finL,finR];parts.kind='fish';}
-function buildSnake(){const g=new THREE.Group();animals.add(g);const c=coatData(),skin=mat(c[2],.55),belly=mat(c[3],.72),dark=mat(c[4]);
-const pts=[];for(let i=0;i<24;i++){const a=i/23*Math.PI*3.3;const r=.18+i/23*.78;pts.push([Math.cos(a)*r,.35+Math.sin(i/23*Math.PI)*.17,Math.sin(a)*r])}
-const body=tube(g,pts,.18,skin);const under=tube(g,pts.map(p=>[p[0],p[1]-.08,p[2]]),.105,belly);ell(g,skin,pts[0][0],.42,pts[0][2],.23,.2,.27);ell(g,dark,pts[0][0]-.12,.49,pts[0][2]+.16,.035,.035,.025);ell(g,dark,pts[0][0]+.12,.49,pts[0][2]+.16,.035,.035,.025);
-for(let i=2;i<22;i+=2){const p=pts[i];const sc=ell(g,dark,p[0],p[1]+.13,p[2],.07,.025,.07);sc.rotation.y=i}
-parts.body=body;parts.kind='snake';parts.snakePts=pts;parts.under=under;}
+function taperedFeather(parent,material,base,tip,width){
+ const a=new THREE.Vector3(...base),b=new THREE.Vector3(...tip),d=b.clone().sub(a);
+ const o=mesh(new THREE.ConeGeometry(width,d.length(),7,1),material,parent,...a.clone().add(b).multiplyScalar(.5).toArray());
+ o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+ return o;
+}
+function buildMaineCoon(){
+ const g=new THREE.Group();animals.add(g);const c=coatData();
+ const fur=mat(c[2],.9),coatLight=mat(c[3],.92),muzzle=mat(activeAnimal==='mainecoon'&&selectedCoat==='black'?'#343638':'#d8c3a7',.95),inner=mat('#8c6664'),nose=mat('#6c5150'),eye=mat(c[4],.24),pupil=mat('#171714',.2),white=mat('#fff8e7',.18);
+ // A long, low quadruped torso with a raised shoulder and broad haunches.
+ ell(g,fur,0,1.02,-.08,.67,.59,.98);
+ ell(g,fur,0,1.19,.47,.59,.61,.47);
+ ell(g,coatLight,0,1.17,.57,.48,.48,.35);
+ // Neck ruff: overlapping tapered locks follow the chest rather than floating around it.
+ ell(g,fur,0,1.55,.47,.56,.63,.42);
+ for(let i=0;i<13;i++){const a=(i/13)*Math.PI*2;const x=Math.cos(a)*.43,z=.48+Math.sin(a)*.30;
+  const lock=mesh(new THREE.ConeGeometry(.105,.42,6),i%3===0?coatLight:fur,g,x,1.35,z);lock.rotation.z=Math.cos(a)*-.48;lock.rotation.x=Math.sin(a)*.35;
+ }
+ // Head, cheek pads, muzzle and jaw.
+ ell(g,fur,0,2.02,.58,.47,.43,.42);
+ ell(g,coatLight,-.27,1.91,.76,.23,.22,.22);ell(g,coatLight,.27,1.91,.76,.23,.22,.22);
+ ell(g,muzzle,0,1.82,.91,.26,.17,.19);
+ ell(g,muzzle,-.105,1.83,.99,.14,.105,.11);ell(g,muzzle,.105,1.83,.99,.14,.105,.11);
+ ell(g,nose,0,1.91,1.09,.07,.045,.045);
+ // Distinct lynx-tipped ears, seated into the skull.
+ for(const s of [-1,1]){
+  const ear=mesh(new THREE.ConeGeometry(.22,.55,5),fur,g,s*.30,2.38,.48);ear.rotation.z=-s*.22;
+  const earIn=mesh(new THREE.ConeGeometry(.115,.34,5),inner,g,s*.30,2.37,.60);earIn.rotation.z=-s*.22;
+  const tuft=mesh(new THREE.ConeGeometry(.055,.25,5),coatLight,g,s*.31,2.57,.51);tuft.rotation.z=-s*.18;
+  // Eyes face forward and slightly outward.
+  ell(g,white,s*.19,2.08,.925,.115,.105,.045);ell(g,eye,s*.19,2.08,.965,.078,.084,.027);ell(g,pupil,s*.19,2.08,.987,.022,.073,.012);
+  ell(g,white,s*.215,2.115,.998,.018,.018,.009);
+  // Whisker roots and fine whiskers.
+  for(let j=0;j<3;j++)tube(g,[[s*.18,1.84,.99],[s*.48,1.86-j*.055,1.02],[s*.78,1.91-j*.11,1.00]],.008,coatLight);
+ }
+ // Four anatomically placed legs: upper limbs overlap torso, lower limbs taper to distinct paws.
+ const legPairs=[
+  [[-.43,.94,.53],[-.47,.40,.60],[-.48,.19,.72]],
+  [[ .43,.94,.53],[ .47,.40,.60],[ .48,.19,.72]],
+  [[-.47,.92,-.62],[-.48,.40,-.68],[-.48,.18,-.52]],
+  [[ .47,.92,-.62],[ .48,.40,-.68],[ .48,.18,-.52]]
+ ];
+ for(const [hip,knee,paw] of legPairs){
+  capsuleBetween(g,fur,hip,knee,.16,9);capsuleBetween(g,fur,knee,paw,.115,9);
+  ell(g,fur,paw[0],paw[1]-.015,paw[2]+.055,.16,.12,.22);
+  for(let t=-1;t<=1;t++)ell(g,coatLight,paw[0]+t*.075,paw[1]-.035,paw[2]+.19,.045,.065,.075);
+ }
+ // Thick, tapered plume tail attached to the rump.
+ const tailPts=[[.18,.88,-.88],[.55,.75,-1.15],[.86,.88,-1.35],[.91,1.23,-1.36],[.72,1.48,-1.22]];
+ const tail=tube(g,tailPts,.17,fur);tail.geometry.computeVertexNormals();parts.tail=tail;
+ // Subtle cheek and chest tufts break the smooth silhouette.
+ for(let i=0;i<7;i++){const s=i%2?1:-1;const t=mesh(new THREE.ConeGeometry(.045,.22,5),coatLight,g,s*(.32+i*.018),1.68-i*.035,.78);t.rotation.z=-s*.5}
+ parts.body=g;parts.kind='cat';
+}
+function buildMacaw(){
+ const g=new THREE.Group();animals.add(g);
+ const white=mat('#f3f0e5',.84),featherLight=mat('#fffdf4',.82),wingShade=mat('#d6d1c5',.9),beak=mat('#24282a',.28),beakLower=mat('#4b5050',.32),eyeRing=mat('#e7e1d3'),eye=mat('#d9b45c',.22),pupil=mat('#111315',.18),feet=mat('#5d5550');
+ // Upright bird silhouette; wing roots are embedded into the torso.
+ ell(g,white,0,1.23,0,.43,.69,.38);
+ ell(g,white,0,1.72,.02,.33,.32,.31);
+ ell(g,white,0,1.92,.08,.29,.27,.28);
+ // Facial skin patch, eyes and hooked parrot beak.
+ ell(g,eyeRing,0,1.84,.31,.25,.19,.07);
+ for(const s of [-1,1]){ell(g,eye,s*.13,1.91,.365,.055,.055,.025);ell(g,pupil,s*.13,1.91,.389,.022,.04,.012)}
+ const upper=mesh(new THREE.ConeGeometry(.17,.43,7),beak,g,0,1.69,.42);upper.rotation.x=-.22;
+ const lower=mesh(new THREE.ConeGeometry(.115,.23,7),beakLower,g,0,1.53,.39);lower.rotation.x=Math.PI+.15;
+ // Broad folded wings with a continuous shoulder mass and layered, overlapping flight feathers.
+ const wings=[];
+ for(const s of [-1,1]){
+  const wing=new THREE.Group();g.add(wing);wing.position.set(s*.28,1.36,-.015);
+  const shoulder=ell(wing,white,s*.10,.04,-.015,.24,.43,.20);shoulder.rotation.z=-s*.12;
+  const covert=ell(wing,featherLight,s*.22,-.12,.055,.19,.34,.12);covert.rotation.z=-s*.20;
+  for(let i=0;i<8;i++){
+   const x=s*(.10+i*.045),y=-.12-i*.075,z=.08;
+   const f=taperedFeather(wing,i%3===0?wingShade:featherLight,[x,y,z],[s*(.30+i*.045),-.58-i*.065,.10],.09);
+   f.rotation.z=-s*.16;
+  }
+  wings.push(wing);
+ }
+ // Long paired tail feathers fan out from the rump, not from the floor.
+ for(let i=0;i<7;i++){const x=(i-3)*.075;const colors=[white,featherLight,wingShade];taperedFeather(g,colors[i%3],[x*.45,.82,-.22],[x*1.5,.20,-1.10-Math.abs(i-3)*.035],.065)}
+ // Perching feet: toes wrap over the branch.
+ const perch=mesh(new THREE.CylinderGeometry(.065,.065,1.65,10),mat('#805b3d'),g,0,.12,.12);perch.rotation.z=Math.PI/2;
+ for(const s of [-1,1]){
+  capsuleBetween(g,feet,[s*.11,.91,.16],[s*.11,.38,.20],.055,7);
+  for(const t of [-1,0,1])tube(g,[[s*.11,.38,.20],[s*.11+t*.075,.24,.34],[s*.11+t*.10,.19,.25]],.025,feet);
+ }
+ parts.wings=wings;parts.kind='bird';
+}
+function buildTurtle(){
+ const g=new THREE.Group();animals.add(g);
+ const skin=mat('#718c67',.92),skinLight=mat('#8da47b',.9),skinDark=mat('#4f6c4e',.95),shell=mat('#354d35',.86),scute=mat('#71804b',.88),scuteEdge=mat('#a3a06a',.88),eye=mat('#171e19',.2);
+ // Plastron and body establish a connected silhouette under the domed carapace.
+ ell(g,skin,0,.62,0,.70,.25,.91);
+ ell(g,mat('#c5a77c'),0,.58,-.02,.59,.12,.76);
+ const dome=mesh(new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI/2),shell,g,0,.76,-.04);dome.scale.set(.79,.62,.91);
+ // Raised central scutes and peripheral scutes follow the curved shell surface.
+ const scutePositions=[[0,1.20,-.04],[0,1.17,.43],[0,1.17,-.50],[-.40,1.10,.28],[.40,1.10,.28],[-.40,1.10,-.36],[.40,1.10,-.36]];
+ for(let i=0;i<scutePositions.length;i++){const [x,y,z]=scutePositions[i];const p=ell(g,i===0?scuteEdge:scute,x,y,z,i===0?.25:.22,.045,i===0?.29:.24);p.rotation.y=x*.5}
+ // Neck extends forward from shell, with a proper head and beak-like mouth.
+ capsuleBetween(g,skin,[0,.72,.56],[0,.78,1.05],.19,10);
+ ell(g,skinLight,0,.82,1.14,.24,.22,.29);
+ for(const s of [-1,1]){ell(g,eye,s*.14,.91,1.33,.038,.043,.025);ell(g,mat('#fff'),s*.15,.93,1.35,.012,.013,.008)}
+ // Four broad tapered flippers overlap the shoulder/hip and sweep outwards.
+ const flippers=[];
+ for(const [s,z,front] of [[-1,.52,true],[1,.52,true],[-1,-.53,false],[1,-.53,false]]){
+  const root=[s*.48,.59,z],mid=[s*.88,.48,z+(front?.12:-.12)],tip=[s*1.22,.39,z+(front?.40:-.38)];
+  const limb=capsuleBetween(g,skin,root,mid,.16,9);limb.scale.z=1.25;
+  const blade=ell(g,skinLight,tip[0],tip[1],tip[2],.24,.105,.43);blade.rotation.y=s*.55;blade.rotation.z=-s*.12;
+  for(let j=0;j<3;j++)ell(g,skinLight,tip[0]+s*(j-1)*.07,tip[1],tip[2]+.28,.07,.055,.13);
+  flippers.push(limb,blade);
+ }
+ // Small tail at the rear.
+ taperedFeather(g,skin,[0,.57,-.72],[0,.48,-1.12],.11);
+ parts.flippers=flippers;parts.kind='turtle';
+}
+function makeFishPattern(base,patchA,patchB){
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=512;const ctx=canvas.getContext('2d');
+ ctx.fillStyle=base;ctx.fillRect(0,0,1024,512);
+ // Soft-edged, irregular patches are painted into the UV texture, not placed as floating geometry.
+ const blobs=[[180,210,90,120,patchA],[360,135,105,85,patchA],[540,250,115,130,patchB],[730,160,100,95,patchA],[880,285,75,115,patchB],[300,390,70,55,patchB]];
+ for(const [x,y,rx,ry,color] of blobs){ctx.save();ctx.translate(x,y);ctx.rotate((x%37)*.01);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-rx*.8,-ry*.2);ctx.bezierCurveTo(-rx*1.1,-ry,rx*.2,-ry*1.2,rx, -ry*.25);ctx.bezierCurveTo(rx*1.2,ry*.4,rx*.2,ry*1.1,-rx*.55,ry*.75);ctx.bezierCurveTo(-rx*1.1,ry*.4,-rx*1.2,0,-rx*.8,-ry*.2);ctx.fill();ctx.restore()}
+ // Fine scale-like arcs keep the body from reading as a flat painted capsule.
+ ctx.strokeStyle='rgba(120,105,80,.12)';ctx.lineWidth=2;for(let y=24;y<512;y+=24){ctx.beginPath();for(let x=0;x<=1024;x+=16){const yy=y+Math.sin(x*.035+y)*4;if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy)}ctx.stroke()}
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=THREE.RepeatWrapping;tex.anisotropy=4;return tex;
+}
+function finMesh(parent,material,points,depth=.025){
+ const shape=new THREE.Shape();shape.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)shape.lineTo(points[i][0],points[i][1]);shape.closePath();
+ const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:.018,bevelThickness:.012});
+ return mesh(geo,material,parent,0,0,0);
+}
+function buildKoi(){
+ const c=coatData();const g=new THREE.Group();animals.add(g);g.position.set(0,.15,-1.75);
+ const bodyMat=new THREE.MeshStandardMaterial({map:makeFishPattern(c[2],c[3],c[4]),roughness:.48,metalness:.02});
+ const body=mesh(new THREE.SphereGeometry(1,32,20),bodyMat,g,0,.95,0);body.scale.set(.43,.34,1.02);
+ // Head tapers from body into a rounded snout; barbels are fine short filaments.
+ ell(g,bodyMat,0,.94,.82,.30,.27,.35);
+ const mouth=ell(g,mat('#6f6256'),0,.82,1.08,.12,.045,.045);
+ for(const s of [-1,1]){ell(g,mat('#171918'),s*.19,1.08,1.08,.035,.04,.025);tube(g,[[s*.13,.82,1.08],[s*.22,.77,1.17],[s*.28,.79,1.20]],.009,mat('#b9a98e'))}
+ // Caudal fin: one forked, connected silhouette.
+ const tailMat=mat(c[3],.72);const tail=finMesh(g,tailMat,[[0,.95,-.82],[-.34,1.22,-1.35],[-.23,.99,-1.22],[0,.94,-1.12],[.23,.99,-1.22],[.34,1.22,-1.35]],.04);tail.rotation.x=.1;
+ // Dorsal and paired pectoral/pelvic fins, attached flush to the body.
+ const dorsal=finMesh(g,tailMat,[[-.18,1.22,-.25],[-.12,1.58,-.48],[0,1.43,-.65],[.14,1.58,-.42],[.18,1.22,-.18]],.025);
+ const fins=[];for(const s of [-1,1]){
+  const p=finMesh(g,mat(c[3],.7),[[s*.30,.82,.35],[s*.72,.70,.10],[s*.66,.60,-.18],[s*.28,.72,-.05]],.025);fins.push(p);
+  const pelvic=finMesh(g,mat(c[4],.72),[[s*.22,.76,-.35],[s*.48,.58,-.62],[s*.40,.54,-.82],[s*.18,.68,-.58]],.02);fins.push(pelvic);
+ }
+ // Aquarium is a contained display, fish remains centered in its water volume.
+ cube(room,mat('#52636a'),0,.38,-1.8,3.2,.12,1.8);
+ const glass=new THREE.MeshPhysicalMaterial({color:'#d9edf0',transparent:true,opacity:.10,roughness:.08,metalness:.04,side:THREE.DoubleSide});
+ const tankGlass=cube(room,glass,0,1.35,-1.8,3.2,1.9,1.8);
+ const water=mesh(new THREE.BoxGeometry(3.0,.045,1.65),mat('#6b9da5',.18,.08),room,0,.62,-1.8);
+ parts.tail=tail;parts.fins=fins;parts.body=body;parts.kind='fish';
+}
+function makePythonPattern(base,mark){
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=256;const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,1024,256);
+ for(let x=-30;x<1080;x+=92){const y=65+(Math.sin(x*.03)*24);ctx.fillStyle=mark;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+20,y-52,x+72,y-52,x+90,y+4);ctx.bezierCurveTo(x+74,y+62,x+24,y+66,x,y);ctx.fill();ctx.fillStyle='rgba(255,235,190,.22)';ctx.beginPath();ctx.ellipse(x+44,y-6,20,8,-.25,0,Math.PI*2);ctx.fill()}
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=THREE.RepeatWrapping;return tex;
+}
+function buildSnake(){
+ const g=new THREE.Group();animals.add(g);const c=coatData();
+ const skin=new THREE.MeshStandardMaterial({map:makePythonPattern(c[2],c[3]),roughness:.58});
+ const belly=mat(c[3],.78),dark=mat(c[4],.62);
+ // A broad, low spiral coil with a raised neck and distinct head; continuous tube mesh.
+ const pts=[];for(let i=0;i<110;i++){const t=i/109,ang=t*Math.PI*4.15,r=.18+t*.82;pts.push(new THREE.Vector3(Math.cos(ang)*r,.34+Math.sin(t*Math.PI*2)*.10,Math.sin(ang)*r))}
+ const curve=new THREE.CatmullRomCurve3(pts);const body=mesh(new THREE.TubeGeometry(curve,220,.155,12,false),skin,g);
+ const neckCurve=new THREE.CatmullRomCurve3([pts[0],new THREE.Vector3(.05,.46,.18),new THREE.Vector3(.18,.67,.23),new THREE.Vector3(.30,.87,.22),new THREE.Vector3(.42,1.02,.19)]);
+ const neck=mesh(new THREE.TubeGeometry(neckCurve,48,.145,12,false),skin,g);
+ ell(g,skin,.42,1.08,.19,.23,.16,.28);
+ // Heat-pit nostrils, eyes and jaw line.
+ for(const s of [-1,1]){ell(g,dark,.42+s*.14,1.15,.34,.04,.045,.025);ell(g,mat('#b8a86c',.25),.42+s*.16,1.13,.34,.055,.045,.035);ell(g,mat('#171613'),.42+s*.16,1.13,.372,.018,.033,.014)}
+ ell(g,belly,.42,.99,.35,.15,.055,.12);
+ parts.body=body;parts.neck=neck;parts.kind='snake';
+}
 function selectAnimal(id){activeAnimal=id;selectedCoat=coatOptions[id]?.[0]?.[0]||'default';const coatSel=$('coat');coatSel.innerHTML='';if(coatOptions[id]){coatSel.parentElement.style.display='grid';for(const c of coatOptions[id]){const op=document.createElement('option');op.value=c[0];op.textContent=c[1];coatSel.append(op)}}else coatSel.parentElement.style.display='none';resetAnimal();({mainecoon:buildMaineCoon,macaw:buildMacaw,turtle:buildTurtle,koi:buildKoi,python:buildSnake}[id])();const data={mainecoon:['Мейн-кун','Крупный длинношёрстный кот','🍗 Сытость'],macaw:['Белый ара «Бананчик»','Белый попугай с выразительным клювом','🌰 Корм'],turtle:['Морская черепаха','Спокойный морской пловец','🦐 Корм'],koi:['Карп кои','Декоративный карп с красно-оранжевыми пятнами','🍃 Корм'],python:['Королевский питон','Спокойная неядовитая змея с характерным рисунком','🐁 Корм']}[id];$('pet-name').textContent=data[0];$('pet-description').textContent=data[1];$('need1-label').textContent=data[2];$('feedback').textContent=data[0]+' осматривает своё пространство.';catAnimationReset();}
 function catAnimationReset(){animTime=0}
 $('animal').addEventListener('change',e=>selectAnimal(e.target.value));$('coat').addEventListener('change',e=>{selectedCoat=e.target.value;resetAnimal();({mainecoon:buildMaineCoon,koi:buildKoi,python:buildSnake}[activeAnimal])?.()});
