@@ -1,19 +1,33 @@
-# SAVORA Pet Room — isolated prototype
+# SAVORA Pet Room — isolated 3D prototype
 
-This is a standalone 3D pet-care prototype. It is intentionally not imported by the SAVORA app and does not modify app navigation, purchases, dreams, points, or local data.
+A standalone Three.js sandbox in `prototype-pet/`. It is not imported by the SAVORA app and does not change app navigation, purchases, dreams, tasks, points, or user data.
 
-## Run
+## Open
 
-Open `index.html` from a local web server or GitHub Pages. The prototype loads Three.js 0.170.0 and OrbitControls from unpkg, so an internet connection is currently required.
+Published with the SAVORA GitHub Pages site at `/prototype-pet/`. Three.js 0.170.0 and OrbitControls are loaded from unpkg, so an internet connection is required.
 
-## Prototype scope
+## Animals
 
-- Stylized 3D cat and a small room built from Three.js geometry.
-- Touch/mouse orbit camera.
-- Feed, pet, play, clean, and sleep interactions.
-- Basic hunger, mood, cleanliness, energy, care points, and level.
-- Local progress saved under `savora-pet-prototype` in browser localStorage.
+- Maine Coon: natural brown tabby / cream fur palette, ruff, ear tufts and tail motion.
+- White macaw “Bananchik”: white plumage, dark beak, wing flapping and perch.
+- Sea turtle: olive shell, flippers and swimming motion.
+- Koi carp: white body with orange-red patches, tail/fins animation in a glass aquarium.
+- Snake: olive scales, pale underside and subtle body motion.
 
-## Not yet part of SAVORA
+These are procedural low-poly prototype models made from Three.js geometry, not final production-quality sculpted assets.
 
-No integration with SAVORA Points, dreams, tasks, or user data. No purchases or monetization. This folder is a sandbox for visual and gameplay iteration before any later integration.
+## Interiors
+
+Six selectable room styles: cozy attic, country cottage, boho workshop, industrial loft, warm Japandi, and cool minimalism. Palette, furniture and decor change with the selected style.
+
+## Lighting
+
+Ambient/daylight changes using the device's local clock (morning, day, sunset, night). Optional colored accent light can be switched on/off and its color selected.
+
+## Interaction
+
+Touch/mouse orbit camera, animal selector, interior selector, lighting controls, care actions, needs, care points, levels and local progress persistence (`savora-pet-prototype`).
+
+## Not integrated
+
+No SAVORA Points synchronization, purchases, tasks, accounts, cloud saves or monetization. This remains a separate prototype until visual quality and gameplay are approved.
