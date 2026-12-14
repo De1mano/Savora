@@ -1,4 +1,5 @@
 name: SAVORA Intelligence Lab Pages
+# Deploy current standalone pet-room build.
 # Also publishes the standalone pet-room prototype under /prototype-pet/.
 
 on:
