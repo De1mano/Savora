@@ -1,114 +1,136 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101323">
-<title>SAVORA Pet Room — Prototype</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#18202a"><title>SAVORA Pet Room — 3D Playground</title>
 <style>
-:root{color-scheme:dark;--bg:#101323;--panel:#1b2035;--panel2:#242b45;--text:#f4f3ff;--muted:#a6abc5;--accent:#a78bfa;--mint:#8ce3c1;--gold:#f4ca79}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34365b 0,#171a2d 42%,var(--bg) 78%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.app{max-width:1100px;margin:auto;padding:20px 18px 34px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{font-weight:800;letter-spacing:.12em;font-size:12px;color:#c9b9ff}.brand b{color:white}.pill{border:1px solid #444967;border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}
-h1{font-size:clamp(25px,5vw,38px);line-height:1.05;margin:8px 0}.sub{color:var(--muted);margin:0 0 18px}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:16px}.stage,.panel{border:1px solid #353b59;background:linear-gradient(145deg,#252a43dd,#171b2ddd);border-radius:24px;overflow:hidden;box-shadow:0 18px 60px #05071155}.stage{position:relative;min-height:480px}.stage canvas{display:block;width:100%;height:100%;min-height:480px;touch-action:pan-y}.stage-label{position:absolute;left:18px;top:16px;pointer-events:none}.stage-label strong{display:block;font-size:16px}.stage-label span{font-size:12px;color:#c2c4d8}.hint{position:absolute;right:16px;bottom:14px;color:#d2d3e4aa;font-size:11px;pointer-events:none}
-.side{display:grid;gap:14px;align-content:start}.panel{padding:17px}.pet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pet-name{font-size:20px;font-weight:750}.level{font-size:11px;color:var(--gold);border:1px solid #66583b;border-radius:99px;padding:5px 9px}
-.meters{display:grid;gap:12px;margin-top:16px}.meter-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:5px}.bar{height:8px;border-radius:99px;background:#111528;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8e7cf1,#b6a5ff);transition:width .35s}.bar.mint i{background:linear-gradient(90deg,#52b99c,#a1ebca)}.bar.gold i{background:linear-gradient(90deg,#c18e43,#f7d58b)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{border:1px solid #464c6d;background:#292f4b;color:white;border-radius:14px;padding:12px 10px;font-weight:650;cursor:pointer;min-height:56px;transition:transform .15s,background .15s}.action:active{transform:scale(.97)}.action span{display:block;font-size:19px;margin-bottom:2px}.action.primary{background:linear-gradient(135deg,#7d68d9,#9b83f4);border-color:#a99af5}.action:disabled{opacity:.4;cursor:not-allowed}
-.note{font-size:12px;color:var(--muted);margin:12px 0 0}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,18px);opacity:0;background:#f3efff;color:#24213a;border-radius:99px;padding:10px 16px;font-weight:700;box-shadow:0 8px 30px #0006;transition:.25s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-.milestone{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}.spark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#3b315d;color:#d9c9ff;font-size:18px;flex:none}
-@media(max-width:760px){.app{padding:14px 12px 26px}.layout{grid-template-columns:1fr}.stage,.stage canvas{min-height:390px}.side{grid-template-columns:1fr}.panel{padding:15px}.top{margin-bottom:12px}}
-@media(min-width:761px){.side{grid-template-columns:1fr}.stage,.stage canvas{height:100%;min-height:620px}}
+:root{color-scheme:dark;--bg:#141b23;--panel:#202a35;--text:#f4f2eb;--muted:#aeb9c3;--accent:#b9a17c;--line:#3a4651}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b4650 0,#202a34 42%,var(--bg) 78%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:1180px;margin:auto;padding:20px 18px 34px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{font-weight:800;letter-spacing:.12em;font-size:12px;color:#d4c2a5}.brand b{color:white}.pill{border:1px solid #53606b;border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.05;margin:8px 0}.sub{color:var(--muted);margin:0 0 18px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:16px}
+.stage,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#293642ee,#19232ddd);border-radius:22px;overflow:hidden;box-shadow:0 18px 60px #05090e66}.stage{position:relative;min-height:490px}.stage canvas{display:block;width:100%;height:100%;min-height:490px;touch-action:pan-y}.stage-label{position:absolute;left:18px;top:16px;pointer-events:none;text-shadow:0 2px 6px #000}.stage-label strong{display:block;font-size:16px}.stage-label span{font-size:12px;color:#f1eee5}.hint{position:absolute;right:16px;bottom:14px;color:#fff9;font-size:11px;pointer-events:none}
+.side{display:grid;gap:13px;align-content:start}.panel{padding:16px}.pet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pet-name{font-size:20px;font-weight:750}.level{font-size:11px;color:#e3c58f;border:1px solid #756044;border-radius:99px;padding:5px 9px}
+.meters{display:grid;gap:10px;margin-top:14px}.meter-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:5px}.bar{height:8px;border-radius:99px;background:#101820;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9a876a,#d7c09a);transition:width .35s}.bar.mint i{background:linear-gradient(90deg,#579b7a,#a8d7b6)}.bar.gold i{background:linear-gradient(90deg,#b38342,#efd08a)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action{border:1px solid #52616d;background:#303e49;color:white;border-radius:13px;padding:10px;font-weight:650;cursor:pointer;min-height:54px}.action:active{transform:scale(.98)}.action span{display:block;font-size:18px;margin-bottom:2px}.action.primary{background:linear-gradient(135deg,#76654d,#a28a67);border-color:#b59b75}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}.controls{display:grid;gap:10px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted);letter-spacing:.04em}.field select{width:100%;background:#17212a;color:var(--text);border:1px solid #52616d;border-radius:11px;padding:10px;font:inherit}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.toggle input{accent-color:#c3a77c;width:19px;height:19px}.light-state{font-size:11px;color:#d5c19c}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,18px);opacity:0;background:#f1ede4;color:#252a2d;border-radius:99px;padding:10px 16px;font-weight:700;box-shadow:0 8px 30px #0006;transition:.25s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.app{padding:14px 12px 26px}.layout{grid-template-columns:1fr}.stage,.stage canvas{min-height:390px}.panel{padding:14px}.top{margin-bottom:12px}}
+@media(min-width:761px){.stage,.stage canvas{height:100%;min-height:650px}}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
-</script>
-</head>
-<body>
-<div class="app">
-  <div class="top"><div class="brand">SAVORA <b>PLAYGROUND</b></div><div class="pill">ОТДЕЛЬНЫЙ ПРОТОТИП · v0.1</div></div>
-  <h1>Маленький мир большого друга</h1>
-  <p class="sub">Ухаживай за питомцем, играй с ним и постепенно обустраивай его комнату.</p>
-  <div class="layout">
-    <section class="stage" aria-label="Трёхмерная комната питомца">
-      <div class="stage-label"><strong>Домик Моти</strong><span>Свободно вращай камеру пальцем</span></div>
-      <div class="hint">3D · ПЕРЕТАСКИВАЙ ДЛЯ ОБЗОРА</div>
-    </section>
-    <aside class="side">
-      <section class="panel">
-        <div class="pet-head"><div><div class="pet-name">Моти</div><div class="note" style="margin:2px 0 0">Любопытный домашний кот</div></div><div class="level" id="level">УРОВЕНЬ 1</div></div>
-        <div class="meters">
-          <div><div class="meter-top"><span>🍗 Сытость</span><b id="hunger-v">76%</b></div><div class="bar gold"><i id="hunger" style="width:76%"></i></div></div>
-          <div><div class="meter-top"><span>💜 Настроение</span><b id="mood-v">82%</b></div><div class="bar"><i id="mood" style="width:82%"></i></div></div>
-          <div><div class="meter-top"><span>✨ Чистота</span><b id="clean-v">91%</b></div><div class="bar mint"><i id="clean" style="width:91%"></i></div></div>
-          <div><div class="meter-top"><span>⚡ Энергия</span><b id="energy-v">68%</b></div><div class="bar"><i id="energy" style="width:68%"></i></div></div>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="pet-head"><strong>Позаботиться о Моти</strong><span class="level" id="points">0 ✦</span></div>
-        <div class="actions" style="margin-top:14px">
-          <button class="action primary" data-action="feed"><span>🥣</span>Покормить</button>
-          <button class="action" data-action="pet"><span>🤍</span>Погладить</button>
-          <button class="action" data-action="play"><span>🧶</span>Поиграть</button>
-          <button class="action" data-action="clean"><span>🫧</span>Убрать</button>
-          <button class="action" data-action="sleep" style="grid-column:1/-1"><span>🌙</span>Уложить спать</button>
-        </div>
-        <p class="note" id="feedback" aria-live="polite">Моти осматривает комнату. Кажется, он ждёт внимания.</p>
-      </section>
-      <section class="panel">
-        <div class="milestone"><div class="spark">✦</div><div><strong style="color:var(--text)">Забота без наказаний</strong><br>Пропущенные дни не обнуляют прогресс. Это прототип будущей игровой системы SAVORA.</div></div>
-      </section>
-    </aside>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script></head>
+<body><div class="app">
+<div class="top"><div class="brand">SAVORA <b>PLAYGROUND</b></div><div class="pill">ОТДЕЛЬНЫЙ 3D-ПРОТОТИП · v0.2</div></div>
+<h1>Мир питомцев</h1><p class="sub">Выбирай животное, интерьер и освещение. Время суток синхронизируется с часами устройства.</p>
+<div class="layout"><section class="stage" aria-label="Трёхмерная комната питомца"><div class="stage-label"><strong id="room-title">Тёплая мансарда</strong><span id="time-label">Освещение по местному времени</span></div><div class="hint">3D · ПОВОРАЧИВАЙ КАМЕРУ ПАЛЬЦЕМ</div></section>
+<aside class="side">
+<section class="panel"><div class="pet-head"><div><div class="pet-name" id="pet-name">Мейн-кун</div><div class="note" id="pet-description" style="margin:2px 0 0">Крупный пушистый кот</div></div><div class="level" id="level">УРОВЕНЬ 1</div></div>
+<div class="meters"><div><div class="meter-top"><span id="need1-label">🍗 Сытость</span><b id="hunger-v">76%</b></div><div class="bar gold"><i id="hunger" style="width:76%"></i></div></div><div><div class="meter-top"><span>💚 Настроение</span><b id="mood-v">82%</b></div><div class="bar"><i id="mood" style="width:82%"></i></div></div><div><div class="meter-top"><span>✨ Уход</span><b id="clean-v">91%</b></div><div class="bar mint"><i id="clean" style="width:91%"></i></div></div><div><div class="meter-top"><span>⚡ Энергия</span><b id="energy-v">68%</b></div><div class="bar"><i id="energy" style="width:68%"></i></div></div></div></section>
+<section class="panel"><div class="pet-head"><strong>Питомец и дом</strong><span class="level" id="points">0 ✦</span></div><div class="controls" style="margin-top:12px">
+<div class="field"><label for="animal">ЖИВОТНОЕ</label><select id="animal"><option value="mainecoon">Мейн-кун</option><option value="macaw">Белый ара «Бананчик»</option><option value="turtle">Морская черепаха</option><option value="koi">Карп кои</option><option value="snake">Змея</option></select></div>
+<div class="field"><label for="interior">ИНТЕРЬЕР</label><select id="interior"><option value="attic">Уютная мансарда</option><option value="cottage">Загородный уют</option><option value="boho">Богемная мастерская</option><option value="loft">Индустриальный лофт</option><option value="japandi">Тёплый Japandi</option><option value="minimal">Холодный минимализм</option></select></div>
+<div class="field-row"><div class="field"><label for="led">ЦВЕТ ПОДСВЕТКИ</label><select id="led"><option value="#f0c58b">Тёплый янтарный</option><option value="#8bc8ff">Ледяной голубой</option><option value="#9be0b2">Мягкий зелёный</option><option value="#d6a5ff">Лавандовый</option><option value="#ff9fa7">Коралловый</option><option value="#ffffff">Белый</option></select></div><div class="field"><label>ПОДСВЕТКА</label><label class="toggle"><span>Вкл / выкл</span><input id="led-toggle" type="checkbox" checked></label></div></div>
+<div class="light-state" id="light-state">Дневной свет · авто</div></div></section>
+<section class="panel"><div class="pet-head"><strong>Уход за питомцем</strong></div><div class="actions" style="margin-top:12px"><button class="action primary" data-action="feed"><span>🥣</span>Покормить</button><button class="action" data-action="pet"><span>🤍</span>Погладить</button><button class="action" data-action="play"><span>🪶</span>Поиграть</button><button class="action" data-action="clean"><span>🫧</span>Уход</button><button class="action" data-action="sleep" style="grid-column:1/-1"><span>🌙</span>Отдых</button></div><p class="note" id="feedback" aria-live="polite">Питомец осматривает новое пространство.</p></section>
+<section class="panel"><div class="note" style="margin:0">Пропущенные дни не обнуляют прогресс. Это отдельная песочница: она пока не связана с балансом очков и данными основной SAVORA.</div></section>
+</aside></div></div><div class="toast" id="toast"></div>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-const stage=document.querySelector('.stage');
-const scene=new THREE.Scene();scene.background=new THREE.Color('#bfc4ed');scene.fog=new THREE.Fog('#bfc4ed',10,22);
-const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(5.8,4.2,7.5);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;stage.insertBefore(renderer.domElement,stage.querySelector('.stage-label'));
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.05,0);controls.enableDamping=true;controls.minDistance=5;controls.maxDistance=11;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.25;controls.enablePan=false;
-scene.add(new THREE.HemisphereLight(0xe9e8ff,0x77718c,2.0));
-const key=new THREE.DirectionalLight(0xffe9ca,3.2);key.position.set(-4,8,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-const fill=new THREE.PointLight(0x9d8cff,35,12);fill.position.set(3,3,1);scene.add(fill);
-const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const cream=mat('#e8d7bd'),white=mat('#fff1dc'),pink=mat('#d98f9f'),dark=mat('#302b3b'),iris=mat('#9b7549'),wood=mat('#a87959'),lav=mat('#8f82d5'),wall=mat('#d8d8f4'),floorMat=mat('#b4a8d9');
-function box(w,h,d,m,x,y,z,r=0){const g=new THREE.BoxGeometry(w,h,d);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;if(r)o.rotation.y=r;scene.add(o);return o}
-function ball(x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
-const floor=box(12,.25,10,floorMat,0,-.13,0);floor.receiveShadow=true;
-box(12,5,.18,wall,0,2.35,-4.9);box(.18,5,10,wall,-5.9,2.35,0);
-box(2.1,1.7,.1,mat('#8b9bd2'),-3,2.6,-4.77);box(1.88,1.48,.08,mat('#b8dcf0'),-3,2.6,-4.68);
-box(.08,1.7,.1,white,-3,2.6,-4.59);box(2.1,.08,.1,white,-3,2.6,-4.59);
-box(2.4,.16,1.55,wood,2.9,.1,-2.5);box(2.35,.18,1.5,mat('#d7b4c6'),2.9,.26,-2.5);
-for(let i=0;i<4;i++)box(.12,.5,.12,wood,2.0+i*.6,-.2,-1.95);
-box(.9,.5,.9,lav,-3,.25,1.7);box(1.0,.12,1.0,mat('#b5a5ef'),-3,.55,1.7);
-const bowl=ball(-1.55,.12,2.25,.48,.14,.38,mat('#8c9bd4'));ball(-1.55,.23,2.25,.32,.035,.25,mat('#d9c8aa'));
-const post=box(.23,1.5,.23,wood,4,.75,-.3);ball(4,1.55,-.3,.34,.18,.34,lav);
-const toy=ball(1.2,.22,2.3,.22,.22,.22,mat('#e5a7bb'));toy.userData.baseY=.22;
-const cat=new THREE.Group();scene.add(cat);
-const torso=ball(0,.85,0,.63,.72,.45,cream);cat.add(torso);
-const chest=ball(0,.83,.34,.37,.48,.2,white);cat.add(chest);
-const head=ball(0,1.78,.08,.57,.52,.48,cream);cat.add(head);
-const earGeo=new THREE.ConeGeometry(.23,.53,4);
-for(const x of [-.38,.38]){const ear=new THREE.Mesh(earGeo,cream);ear.position.set(x,2.19,.04);ear.rotation.z=x<0?.2:-.2;ear.castShadow=true;cat.add(ear);const inner=new THREE.Mesh(new THREE.ConeGeometry(.12,.31,4),pink);inner.position.set(x,2.2,.13);inner.rotation.z=ear.rotation.z;cat.add(inner)}
-for(const x of [-.21,.21]){const eye=ball(x,1.84,.49,.075,.095,.045,dark);cat.add(eye);const glint=ball(x-.02,1.88,.535,.025,.03,.012,white);cat.add(glint)}
-const nose=ball(0,1.66,.55,.07,.05,.04,pink);cat.add(nose);
-for(const x of [-.37,.37]){const cheek=ball(x,1.58,.42,.16,.1,.08,white);cat.add(cheek)}
-for(const x of [-.4,.4])for(const z of [-.24,.3]){const paw=ball(x,.28,z,.19,.28,.19,cream);cat.add(paw)}
-const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.48,.65,-.2),new THREE.Vector3(.85,.55,-.45),new THREE.Vector3(1.05,.9,-.55),new THREE.Vector3(.92,1.2,-.48)]);const tail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,24,.105,12,false),cream);tail.castShadow=true;cat.add(tail);cat.position.set(0,0,.2);
-const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};new ResizeObserver(resize).observe(stage);resize();
-let state={hunger:76,mood:82,clean:91,energy:68,points:0,level:1,last:Date.now()};
-try{const saved=JSON.parse(localStorage.getItem('savora-pet-prototype'));if(saved)state={...state,...saved}}catch{}
-const clamp=n=>Math.max(0,Math.min(100,n));
-function paint(){for(const k of ['hunger','mood','clean','energy']){document.getElementById(k).style.width=state[k]+'%';document.getElementById(k+'-v').textContent=state[k]+'%'}state.level=1+Math.floor(state.points/100);document.getElementById('level').textContent='УРОВЕНЬ '+state.level;document.getElementById('points').textContent=state.points+' ✦';localStorage.setItem('savora-pet-prototype',JSON.stringify(state))}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
-function act(type){const f=document.getElementById('feedback');const cost={feed:0,pet:0,play:16,clean:0,sleep:0}[type];if(state.energy<cost){toast('Моти устал — дай ему отдохнуть');return}
-const changes={feed:{hunger:24,mood:3,clean:-2,energy:2},pet:{mood:13,energy:-2},play:{mood:19,energy:-16,hunger:-5},clean:{clean:30,mood:3},sleep:{energy:34,hunger:-5}}[type];for(const [k,v] of Object.entries(changes))state[k]=clamp(state[k]+v);state.points+=({feed:3,pet:2,play:5,clean:3,sleep:2})[type];const msgs={feed:'Моти с удовольствием поел. Миска снова полная.',pet:'Моти довольно мурлычет и трётся о руку.',play:'Моти гонялся за игрушкой. Отличная охота!',clean:'Комната стала чище и уютнее.',sleep:'Моти свернулся клубочком и спокойно отдыхает.'};f.textContent=msgs[type];cat.userData.action=type;paint();toast('+'+({feed:3,pet:2,play:5,clean:3,sleep:2})[type]+' очка заботы')}
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id),stage=document.querySelector('.stage');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#d5c5a8');scene.fog=new THREE.Fog('#d5c5a8',12,24);
+const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(6.6,4.7,8.5);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;stage.insertBefore(renderer.domElement,stage.querySelector('.stage-label'));
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.15,0);controls.enableDamping=true;controls.minDistance=5;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.22;controls.enablePan=false;
+const hemi=new THREE.HemisphereLight(0xfff1dc,0x64594b,1.7);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe6c2,2.7);sun.position.set(-4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const led=new THREE.PointLight(0xf0c58b,0,10);led.position.set(3.2,2.8,1);scene.add(led);
+const mat=(c,r=.78,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const M={floor:mat('#9a8065'),wall:mat('#c9b99f'),trim:mat('#75614f'),wood:mat('#805c43'),fabric:mat('#b5a18a'),leaf:mat('#456b4b'),metal:mat('#59636a',.35,.55),white:mat('#f1eee4'),black:mat('#272a2c'),brown:mat('#75523a'),cream:mat('#d7c6a9'),orange:mat('#c87538'),pink:mat('#bd927d'),water:mat('#7da7ae',.22,.15)};
+function mesh(g,m,parent,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function ell(parent,m,x,y,z,sx,sy,sz){const o=mesh(new THREE.SphereGeometry(1,28,20),m,parent,x,y,z);o.scale.set(sx,sy,sz);return o}
+function cube(parent,m,x,y,z,sx,sy,sz){const o=mesh(new THREE.BoxGeometry(sx,sy,sz),m,parent,x,y,z);return o}
+function tube(parent,pts,r,m){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return mesh(new THREE.TubeGeometry(curve,48,r,10,false),m,parent)}
+const room=new THREE.Group();scene.add(room);
+let floor,back,left,windowGroup,furniture=[],plantGroup;
+function clearGroup(g){while(g.children.length){const o=g.children.pop();if(o.geometry)o.geometry.dispose()}}
+const interiors={
+attic:{title:'Уютная мансарда',wall:'#c9b99f',floor:'#9a8065',trim:'#75614f',fabric:'#b5a18a',wood:'#805c43',light:'#f0dfc2',clutter:true},
+cottage:{title:'Загородный уют',wall:'#d7d0bb',floor:'#98734f',trim:'#6b573f',fabric:'#a9b59a',wood:'#755239',light:'#f4d7a4',clutter:true},
+boho:{title:'Богемная мастерская',wall:'#c9ad91',floor:'#765b49',trim:'#674c3d',fabric:'#b87955',wood:'#654532',light:'#edc18c',clutter:true},
+loft:{title:'Индустриальный лофт',wall:'#737b7d',floor:'#55595a',trim:'#343b40',fabric:'#74716b',wood:'#544c45',light:'#b8c5d0',clutter:false},
+japandi:{title:'Тёплый Japandi',wall:'#d8d1c1',floor:'#b69a75',trim:'#9a866d',fabric:'#c9bba3',wood:'#a17f59',light:'#f1e4c9',clutter:false},
+minimal:{title:'Холодный минимализм',wall:'#bfc8cc',floor:'#7f8b91',trim:'#65747d',fabric:'#8d9ba1',wood:'#a9b5b8',light:'#cbdbe3',clutter:false}
+};
+function buildRoom(id){const p=interiors[id];for(const g of [room])while(g.children.length){const o=g.children.pop();if(o.geometry)o.geometry.dispose()}
+const fm=mat(p.floor),wm=mat(p.wall),tm=mat(p.trim),wood=mat(p.wood),fabric=mat(p.fabric);
+cube(room,fm,0,-.16,0,12,.3,10);cube(room,wm,0,2.4,-5,12,5,.18);cube(room,wm,-6,2.4,0,.18,5,10);cube(room,tm,0,.03,-4.88,12,.12,.08);
+cube(room,mat(p.light),-3,2.6,-4.86,2.1,1.7,.06);cube(room,mat('#8a9a9c'),-3,2.6,-4.80,1.88,1.48,.04);
+cube(room,wood,2.7,.35,-2.8,2.5,.7,1.3);cube(room,fabric,2.7,.74,-2.8,2.45,.12,1.25);
+for(let i=0;i<4;i++)cube(room,wood,1.65+i*.7,.05,-2.35,.12,.5,.12);
+cube(room,fabric,-3,.34,1.65,1.35,.65,1.15);cube(room,wood,-3,.72,1.65,1.4,.12,1.2);
+if(p.clutter){for(let i=0;i<4;i++){const pot=mesh(new THREE.CylinderGeometry(.13,.18,.28,12),mat('#9d7155'),room,-4.7+i*.42,.14,-4.2);ell(room,mat('#52744e'),-4.7+i*.42,.48,-4.2,.22,.38,.2)}cube(room,mat('#a76d4b'),-1.6,.18,-4.45,.45,.32,.4);cube(room,mat('#d2b88c'),-1.6,.38,-4.45,.42,.08,.37)}
+else{cube(room,mat('#aab4b8'),-4.5,.55,-4.2,.65,1.1,.65);cube(room,mat('#d7dddc'),-4.5,1.15,-4.2,.7,.08,.7);cube(room,wood,3.8,.22,-4.25,1.0,.42,.35)}
+const rug=mesh(new THREE.CylinderGeometry(2.2,2.2,.035,64),fabric,room,-.2,.025,1.1);rug.scale.z=.63;
+const lamp=mesh(new THREE.CylinderGeometry(.06,.22,1.5,16),tm,room,4.6,.75,-3.5);ell(room,mat(p.light),4.6,1.55,-3.5,.35,.28,.35);
+$('room-title').textContent=p.title;scene.background.set(p.wall);scene.fog.color.set(p.wall);hemi.groundColor.set(p.trim);sun.color.set(p.light);led.color.set($('led').value);
+}
+const animals=new THREE.Group();scene.add(animals);let activeAnimal='mainecoon',parts={},animTime=0;
+function resetAnimal(){while(animals.children.length){const o=animals.children.pop();if(o.geometry)o.geometry.dispose()}parts={};}
+function buildMaineCoon(){const g=new THREE.Group();animals.add(g);const fur=mat('#806047'),lightFur=mat('#c3a47e'),cream=mat('#e5d3b6'),dark=mat('#47372d'),eye=mat('#b7a34b',.25),pink=mat('#8e6255');
+ell(g,fur,0,.88,0,.67,.72,.48);ell(g,cream,0,.88,.36,.38,.48,.18);ell(g,fur,0,1.82,.05,.62,.56,.5);
+ell(g,lightFur,0,1.4,.12,.68,.45,.5);for(const x of [-.4,.4]){const ear=mesh(new THREE.ConeGeometry(.19,.62,5),fur,g,x,2.28,-.02);ear.rotation.z=x<0?.2:-.2;mesh(new THREE.ConeGeometry(.09,.37,5),pink,g,x,2.31,.08).rotation.z=ear.rotation.z}
+for(const x of [-.23,.23]){ell(g,eye,x,1.91,.49,.09,.11,.05);ell(g,dark,x,1.91,.535,.025,.085,.015);ell(g,mat('#fff8e9'),x-.025,1.95,.55,.022,.025,.012)}
+ell(g,pink,0,1.7,.57,.07,.045,.04);for(const x of [-.4,.4])ell(g,cream,x,1.61,.42,.18,.12,.09);
+for(const x of [-.43,.43])for(const z of [-.25,.32])ell(g,fur,x,.27,z,.2,.29,.2);
+const tail=tube(g,[[.5,.68,-.25],[.92,.52,-.55],[1.16,.85,-.62],[1.02,1.25,-.5]],.14,fur);parts.tail=tail;
+for(let i=0;i<5;i++){const tuft=mesh(new THREE.ConeGeometry(.045,.28,5),lightFur,g,-.35+i*.17,2.23,.05);tuft.rotation.z=-.2}
+parts.body=g;parts.kind='cat';}
+function buildMacaw(){const g=new THREE.Group();animals.add(g);const white=mat('#f6f4eb'),ivory=mat('#e9e3d6'),beak=mat('#292b2b'),black=mat('#222222'),yellow=mat('#e3c64f');
+ell(g,white,0,1.25,0,.48,.7,.4);ell(g,ivory,0,1.93,.02,.37,.38,.34);ell(g,black,0,1.8,.28,.25,.19,.16);ell(g,beak,0,1.83,.43,.16,.2,.16);
+for(const x of [-.12,.12])ell(g,black,x,1.98,.31,.035,.04,.025);
+const wingL=new THREE.Group(),wingR=new THREE.Group();g.add(wingL,wingR);
+for(const [wing,side] of [[wingL,-1],[wingR,1]]){ell(wing,white,side*.36,1.36,0,.2,.43,.16);for(let i=0;i<5;i++){const feather=mesh(new THREE.ConeGeometry(.075,.6,6),i%2?white:ivory,wing,side*(.35+i*.055),1.05-i*.035,.02);feather.rotation.z=side*.15}}
+const tail=tube(g,[[0,.95,-.2],[0,.35,-.65],[.05,-.2,-.95]],.12,white);parts.wings=[wingL,wingR];parts.kind='bird';
+const perch=mesh(new THREE.CylinderGeometry(.07,.07,1.9,12),mat('#88613e'),g,0,.12,.15);perch.rotation.z=Math.PI/2;
+for(const x of [-.13,.13])tube(g,[[x,.82,.22],[x,.32,.22],[x,.18,.22]],.035,beak);
+}
+function buildTurtle(){const g=new THREE.Group();animals.add(g);const shell=mat('#465b39'),scute=mat('#71804a'),skin=mat('#718c65'),dark=mat('#263b2c'),eye=mat('#171d17');
+ell(g,shell,0,.75,0,.8,.42,.66);ell(g,mat('#35462f'),0,.92,0,.72,.35,.6);
+for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const patch=ell(g,scute,Math.cos(a)*.42,1.03,Math.sin(a)*.34,.22,.07,.19);patch.rotation.y=-a}
+ell(g,skin,0,.77,.68,.29,.25,.42);ell(g,skin,0,.83,1.0,.28,.23,.27);for(const x of [-.14,.14])ell(g,eye,x,.9,1.21,.045,.05,.035,dark);
+const flippers=[];for(const [x,z,rot] of [[-.7,.45,-.5],[.7,.45,.5],[-.7,-.42,.5],[.7,-.42,-.5]]){const f=ell(g,skin,x,.52,z,.23,.1,.52);f.rotation.y=rot;flippers.push(f)}
+parts.flippers=flippers;parts.kind='turtle';}
+function buildKoi(){const g=new THREE.Group();animals.add(g);const white=mat('#f4eee0',.3),orange=mat('#d34b25',.38),red=mat('#a92d22',.35),black=mat('#292b29',.4);
+ell(g,white,0,.92,0,.48,.38,.98);ell(g,white,0,.96,.85,.33,.3,.38);ell(g,white,0,.93,1.12,.23,.2,.2);
+for(const x of [-.16,.16])ell(g,black,x,1.08,1.22,.045,.045,.03);
+const patches=[[-.2,1.2,.25,.22,.2], [.18,1.22,-.28,.22,.23],[-.16,1.24,-.65,.18,.2],[.12,1.2,.72,.15,.18]];for(let i=0;i<patches.length;i++){const [x,y,z,sx,sz]=patches[i];ell(g,i===2?red:orange,x,y,z,sx,.055,sz)}
+const tailL=ell(g,white,-.22,.9,-1.03,.22,.08,.4);tailL.rotation.z=-.3;const tailR=ell(g,white,.22,.9,-1.03,.22,.08,.4);tailR.rotation.z=.3;
+const finL=ell(g,orange,-.48,.72,.2,.28,.07,.42);finL.rotation.z=-.3;const finR=ell(g,orange,.48,.72,.2,.28,.07,.42);finR.rotation.z=.3;
+parts.tail=[tailL,tailR];parts.fins=[finL,finR];parts.kind='fish';}
+function buildSnake(){const g=new THREE.Group();animals.add(g);const skin=mat('#7e8954',.55),belly=mat('#d0c49b',.72),dark=mat('#3f4b31');
+const pts=[];for(let i=0;i<24;i++){const a=i/23*Math.PI*3.3;const r=.18+i/23*.78;pts.push([Math.cos(a)*r,.35+Math.sin(i/23*Math.PI)*.17,Math.sin(a)*r])}
+const body=tube(g,pts,.18,skin);const under=tube(g,pts.map(p=>[p[0],p[1]-.08,p[2]]),.105,belly);ell(g,skin,pts[0][0],.42,pts[0][2],.23,.2,.27);ell(g,dark,pts[0][0]-.12,.49,pts[0][2]+.16,.035,.035,.025);ell(g,dark,pts[0][0]+.12,.49,pts[0][2]+.16,.035,.035,.025);
+for(let i=2;i<22;i+=2){const p=pts[i];const sc=ell(g,dark,p[0],p[1]+.13,p[2],.07,.025,.07);sc.rotation.y=i}
+parts.body=body;parts.kind='snake';parts.snakePts=pts;parts.under=under;}
+function selectAnimal(id){activeAnimal=id;resetAnimal();({mainecoon:buildMaineCoon,macaw:buildMacaw,turtle:buildTurtle,koi:buildKoi,snake:buildSnake}[id])();const data={mainecoon:['Мейн-кун','Крупный длинношёрстный кот','🍗 Сытость'],macaw:['Белый ара «Бананчик»','Белый попугай с выразительным клювом','🌰 Корм'],turtle:['Морская черепаха','Спокойный морской пловец','🦐 Корм'],koi:['Карп кои','Декоративный карп с красно-оранжевыми пятнами','🍃 Корм'],snake:['Змея','Гибкая и любопытная рептилия','🐁 Корм']}[id];$('pet-name').textContent=data[0];$('pet-description').textContent=data[1];$('need1-label').textContent=data[2];$('feedback').textContent=data[0]+' осматривает своё пространство.';catAnimationReset();}
+function catAnimationReset(){animTime=0}
+$('animal').addEventListener('change',e=>selectAnimal(e.target.value));
+$('interior').addEventListener('change',e=>buildRoom(e.target.value));
+$('led').addEventListener('change',e=>{led.color.set(e.target.value)});
+$('led-toggle').addEventListener('change',()=>updateTimeLighting());
+function updateTimeLighting(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;let phase,intensity,sunColor,ambient,bg;
+if(h>=6&&h<10){phase='Утро';intensity=2.2;sunColor='#ffe2bd';ambient=1.65;bg='#d9c8b0'}
+else if(h>=10&&h<17){phase='День';intensity=3.0;sunColor='#fff1d9';ambient=2.0;bg='#d9e0df'}
+else if(h>=17&&h<21){phase='Закат';intensity=1.45;sunColor='#e9a978';ambient=1.0;bg='#8c7770'}
+else{phase='Ночь';intensity=.35;sunColor='#9bb2d0';ambient=.48;bg='#202c3d'}
+sun.intensity=intensity;sun.color.set(sunColor);hemi.intensity=ambient;scene.background.set(bg);scene.fog.color.set(bg);const enabled=$('led-toggle').checked;led.intensity=enabled?26:0;led.distance=enabled?11:0;$('time-label').textContent=phase+' · '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('light-state').textContent=phase+' · '+(enabled?'подсветка включена':'подсветка выключена')+' · авто по времени устройства';}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe(stage);resize();
+let state={hunger:76,mood:82,clean:91,energy:68,points:0,level:1};try{const saved=JSON.parse(localStorage.getItem('savora-pet-prototype'));if(saved)state={...state,...saved}}catch{}
+const clamp=n=>Math.max(0,Math.min(100,n));function paint(){for(const k of ['hunger','mood','clean','energy']){$(k).style.width=state[k]+'%';$(k+'-v').textContent=state[k]+'%'}state.level=1+Math.floor(state.points/100);$('level').textContent='УРОВЕНЬ '+state.level;$('points').textContent=state.points+' ✦';localStorage.setItem('savora-pet-prototype',JSON.stringify(state))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1600)}
+function act(type){const cost=type==='play'?16:0;if(state.energy<cost){toast('Питомцу нужен отдых');return}const delta={feed:{hunger:23,mood:3,clean:-1,energy:2},pet:{mood:12,energy:-1},play:{mood:17,energy:-16,hunger:-4},clean:{clean:28,mood:2},sleep:{energy:32,hunger:-4}}[type];for(const [k,v] of Object.entries(delta))state[k]=clamp(state[k]+v);const earned={feed:3,pet:2,play:5,clean:3,sleep:2}[type];state.points+=earned;const labels={feed:'Питомец поел и доволен.',pet:'Питомец наслаждается вниманием.',play:'Отличная игра! Питомец оживился.',clean:'Уход завершён — питомцу комфортно.',sleep:'Питомец отдыхает и восстанавливает силы.'};$('feedback').textContent=labels[type];paint();toast('+'+earned+' очка заботы')}
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.action)));
-paint();
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();controls.update();cat.position.y=Math.sin(t*2)*.035;cat.rotation.y=Math.sin(t*.55)*.09;if(cat.userData.action==='play'){toy.position.x=1.2+Math.sin(t*8)*.45;toy.position.y=.22+Math.abs(Math.sin(t*8))*.22}renderer.render(scene,camera)}animate();
-</script>
-</body>
-</html>
+selectAnimal('mainecoon');buildRoom('attic');updateTimeLighting();setInterval(updateTimeLighting,60000);paint();
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();controls.update();animTime=t;
+if(parts.kind==='cat'){animals.position.y=Math.sin(t*1.8)*.025;animals.rotation.y=Math.sin(t*.45)*.045;if(parts.tail)parts.tail.rotation.x=Math.sin(t*2.1)*.18}
+if(parts.kind==='bird'){parts.wings[0].rotation.z=Math.sin(t*5)*.32;parts.wings[1].rotation.z=-Math.sin(t*5)*.32;animals.position.y=1.05+Math.sin(t*2)*.035;animals.rotation.y=Math.sin(t*.7)*.07}
+if(parts.kind==='turtle'){parts.flippers.forEach((f,i)=>{f.rotation.z=Math.sin(t*2.2+i*Math.PI)*.35});animals.position.y=Math.sin(t*1.2)*.04;animals.rotation.y=Math.sin(t*.4)*.06}
+if(parts.kind==='fish'){parts.tail.forEach((f,i)=>f.rotation.y=Math.sin(t*4+i)*.5);parts.fins.forEach((f,i)=>f.rotation.z=Math.sin(t*4+i)*.18);animals.position.x=Math.sin(t*.7)*.3;animals.position.y=.95+Math.sin(t*2.1)*.05;animals.rotation.y=Math.sin(t*.7)*.18}
+if(parts.kind==='snake'){animals.rotation.y=Math.sin(t*.65)*.12;animals.position.y=Math.sin(t*1.6)*.025;parts.body.rotation.y=Math.sin(t*1.4)*.08}
+renderer.render(scene,camera)}animate();
+</script></body></html>
