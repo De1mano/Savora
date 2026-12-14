@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "tools/intelligence-lab.html"
+      - "prototype-pet/**"
       - ".github/workflows/intelligence-lab-pages.yml"
   workflow_dispatch:
 
@@ -34,6 +35,8 @@ jobs:
         run: |
           mkdir -p _site
           cp tools/intelligence-lab.html _site/index.html
+          mkdir -p _site/prototype-pet
+          cp -R prototype-pet/. _site/prototype-pet/
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
